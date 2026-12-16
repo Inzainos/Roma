@@ -16,6 +16,22 @@ import urllib.request
 from .loop import Llamada, RespuestaModelo
 
 
+LIMITE_RESPUESTA_BYTES = 4 * 1024 * 1024
+
+
+def _validar_base_url(base_url: str) -> str:
+    """Solo loopback http o https remoto; nada más entra (Ciberseguridad)."""
+    from urllib.parse import urlparse
+
+    partes = urlparse(base_url)
+    host = (partes.hostname or "").lower()
+    if partes.scheme == "http" and host in ("127.0.0.1", "localhost", "::1"):
+        return base_url.rstrip("/")
+    if partes.scheme == "https" and host:
+        return base_url.rstrip("/")
+    raise ValueError(f"base_url no permitida: {base_url!r}")
+
+
 class ErrorAdaptador(Exception):
     pass
 
@@ -116,7 +132,7 @@ class AdaptadorOllama:
         timeout: float = 300.0,
     ):
         self.modelo = modelo
-        self.base_url = base_url.rstrip("/")
+        self.base_url = _validar_base_url(base_url)
         self.num_ctx = num_ctx
         self.temperatura = temperatura
         self.timeout = timeout
@@ -142,7 +158,12 @@ class AdaptadorOllama:
         )
         try:
             with urllib.request.urlopen(peticion, timeout=self.timeout) as resp:
-                datos = json.loads(resp.read().decode("utf-8"))
+                crudo = resp.read(LIMITE_RESPUESTA_BYTES + 1)
+                if len(crudo) > LIMITE_RESPUESTA_BYTES:
+                    raise ErrorAdaptador(
+                        f"respuesta de Ollama supera {LIMITE_RESPUESTA_BYTES} bytes; descartada"
+                    )
+                datos = json.loads(crudo.decode("utf-8"))
         except urllib.error.HTTPError as exc:
             cuerpo_error = exc.read().decode("utf-8", errors="replace")[:500]
             raise ErrorAdaptador(

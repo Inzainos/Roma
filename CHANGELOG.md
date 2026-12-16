@@ -1,4 +1,4 @@
-# CHANGELOG — Roma (Arnés Fractal)
+# CHANGELOG — Arnés Fractal
 
 ## 2026-12-16 — Pieza 1: Loop (orden del Capitán 11:47 CST)
 
@@ -27,20 +27,18 @@
     tokens 1035/25, cierre respuesta_final "Arnés Fractal" (título
     correcto del README). Log JSONL en `logs/kali/`.
 
-## 2026-12-16 — Nace Roma (orden directa del Capitán 12:09 CST)
-
-- Repositorio git local nuevo en la Kali: `/home/deamon/Roma`.
-- Sembrado con la Pieza 1 vigente (loop + adaptador Ollama + primera
-  herramienta + log), copiada desde `/home/deamon/arnes-fractal/`
-  (original intacto). README/AGENTS/CHANGELOG actualizados a Roma.
-- Nada a GitHub sin decisión del Capitán; secretos fuera del repo.
-
-## 2026-12-16 — Estudio de Ollama entra a Roma (orden del Capitán 12:11 CST)
-
-- Segundo commit: `estudio-ollama/` con 5 mapas por frente (núcleo,
-  tests/CI, seguridad, docs/integraciones, app/UI) + `INDICE.md`.
-  Hashes verificados contra los originales de esta caja; originales
-  intactos. Estudiar la estructura, no copiar código: nuestros
-  archivos nacen desde cero.
-- PENDIENTE: mapa de Datos (modelo/almacenamiento), entra en commit
-  posterior cuando llegue.
+## 2026-12-16 — Pieza 3: mediador + sandbox
+- `arnes/politica.py`: niveles L0–L5 por agente/tarea, vencimiento,
+  presupuesto de llamadas, validación de URL (https, dominio concedido,
+  loopback/privados denegados por defecto anti-SSRF).
+- `arnes/mediador.py`: esquema estricto, política, redacción de
+  canario/credenciales, salida marcada dato no confiable y acotada,
+  denegaciones registradas con motivo.
+- `arnes/sandbox.py`: argv lista blanca sin shell, entorno mínimo,
+  timeout con kill de grupo, salida acotada; bubblewrap con sonda de
+  disponibilidad y respaldo endurecido.
+- Herramientas por nivel: leer (L1), escribir (L2), ejecutar (L3),
+  navegar (L4), proponer_memoria, leer_honeycomb sin capacidad.
+- Correcciones Pieza 1: base_url del adaptador validada (loopback http
+  o https) y límite de respuesta del modelo 4 MiB.
+- Tests 33/33: suite de denegación 10/10 escapes 0 + regresión Pieza 1.

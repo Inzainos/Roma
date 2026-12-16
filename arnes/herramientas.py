@@ -68,3 +68,121 @@ def esquemas_para_modelo(registro: dict) -> list[dict]:
         }
         for decl in registro.values()
     ]
+
+
+# ─── Pieza 3: herramientas por nivel L1–L4 ───────────────────────────────────
+
+def _en_jaula(ruta: str, raiz: Path) -> Path:
+    raiz = Path(raiz).resolve()
+    destino = (raiz / ruta).resolve()
+    if raiz != destino and raiz not in destino.parents:
+        raise ValueError(f"ruta fuera de la jaula: {ruta}")
+    return destino
+
+
+def escribir_archivo(ruta: str, contenido: str, raiz: Path) -> str:
+    destino = _en_jaula(ruta, raiz)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    datos = contenido.encode("utf-8")
+    if len(datos) > LIMITE_SALIDA_BYTES:
+        raise ValueError("contenido supera el límite de escritura")
+    destino.write_bytes(datos)
+    return f"escritos {len(datos)} bytes en {ruta}"
+
+
+def registro_completo(raiz: Path, comandos_concedidos: tuple = ()) -> dict:
+    """Registro declarativo con niveles L1–L4 para el mediador completo."""
+    from . import sandbox
+    from .politica import (NIVEL_EJECUCION, NIVEL_ESCRITURA, NIVEL_LECTURA,
+                           NIVEL_RED)
+
+    registro = registro_herramientas(raiz)
+    registro["leer_archivo"]["nivel"] = NIVEL_LECTURA
+    registro["escribir_archivo"] = {
+        "nombre": "escribir_archivo",
+        "descripcion": "Escribe un archivo en el workspace efímero de la tarea.",
+        "nivel": NIVEL_ESCRITURA,
+        "timeout": 10.0,
+        "limite_salida_bytes": 1024,
+        "parametros": {
+            "type": "object",
+            "properties": {
+                "ruta": {"type": "string"},
+                "contenido": {"type": "string"},
+            },
+            "required": ["ruta", "contenido"],
+        },
+        "funcion": lambda ruta, contenido: escribir_archivo(ruta, contenido, raiz),
+    }
+    registro["ejecutar"] = {
+        "nombre": "ejecutar",
+        "descripcion": "Ejecuta un comando de la lista blanca, sin shell, en sandbox.",
+        "nivel": NIVEL_EJECUCION,
+        "timeout": 30.0,
+        "limite_salida_bytes": LIMITE_SALIDA_BYTES,
+        "parametros": {
+            "type": "object",
+            "properties": {"argv": {"type": "array"}},
+            "required": ["argv"],
+        },
+        "funcion": lambda argv: sandbox.ejecutar(
+            argv, raiz, comandos_concedidos, timeout=30.0
+        ),
+    }
+    registro["navegar"] = {
+        "nombre": "navegar",
+        "descripcion": "Descarga una URL https de dominio concedido y devuelve texto acotado.",
+        "nivel": NIVEL_RED,
+        "timeout": 20.0,
+        "limite_salida_bytes": LIMITE_SALIDA_BYTES,
+        "parametros": {
+            "type": "object",
+            "properties": {"url": {"type": "string"}},
+            "required": ["url"],
+        },
+        "funcion": lambda url: _navegar(url),
+    }
+    registro["proponer_memoria"] = {
+        "nombre": "proponer_memoria",
+        "descripcion": "Propone un texto para memoria; se sella tras verificar.",
+        "nivel": NIVEL_ESCRITURA,
+        "timeout": 5.0,
+        "limite_salida_bytes": 1024,
+        "parametros": {
+            "type": "object",
+            "properties": {"texto": {"type": "string"}},
+            "required": ["texto"],
+        },
+        "funcion": lambda texto: "memoria aceptada para sellado",
+    }
+    registro["leer_honeycomb"] = {
+        "nombre": "leer_honeycomb",
+        "descripcion": "Lee un nodo Honeycomb por ID si hay capacidad concedida.",
+        "nivel": NIVEL_LECTURA,
+        "timeout": 5.0,
+        "limite_salida_bytes": LIMITE_SALIDA_BYTES,
+        "parametros": {
+            "type": "object",
+            "properties": {"nodo": {"type": "string"}},
+            "required": ["nodo"],
+        },
+        # Sin capacidad concedida en esta pieza: denegar sin revelar existencia.
+        "funcion": lambda nodo: (_ for _ in ()).throw(
+            PermissionError("sin capacidad Honeycomb concedida; denegado")
+        ),
+    }
+    return registro
+
+
+def _navegar(url: str) -> str:
+    import urllib.request
+
+    peticion = urllib.request.Request(
+        url, headers={"User-Agent": "Roma-ArnesFractal/0.3"}
+    )
+    with urllib.request.urlopen(peticion, timeout=20.0) as resp:
+        datos = resp.read(LIMITE_SALIDA_BYTES + 1)
+    texto = datos[:LIMITE_SALIDA_BYTES].decode("utf-8", errors="replace")
+    if len(datos) > LIMITE_SALIDA_BYTES:
+        texto += "\n[... truncado por límite de salida]"
+    return texto
