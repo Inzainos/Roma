@@ -1,0 +1,185 @@
+"""Pieza 2 (mínima) — Adaptador Ollama del Arnés Fractal.
+
+Ollama es solo runtime de modelos locales: carga el modelo y sirve
+inferencia. No orquesta, no decide herramientas, no guarda estado. Este
+adaptador traduce entre el formato interno del loop y la API nativa
+`/api/chat` de Ollama. Un adaptador por familia de modelo, escrito por
+nosotros; solo stdlib (urllib).
+"""
+
+from __future__ import annotations
+
+import json
+import urllib.error
+import urllib.request
+
+from .loop import Llamada, RespuestaModelo
+
+
+class ErrorAdaptador(Exception):
+    pass
+
+
+def _mensajes_a_ollama(mensajes: list[dict]) -> list[dict]:
+    """Formato interno -> formato Ollama.
+
+    Interno: {"rol": sistema|usuario|asistente|herramienta, "contenido": str,
+              "llamadas": [{"nombre", "argumentos"}], "nombre": str}
+    """
+    roles = {
+        "sistema": "system",
+        "usuario": "user",
+        "asistente": "assistant",
+        "herramienta": "tool",
+    }
+    salida = []
+    for m in mensajes:
+        item = {
+            "role": roles.get(m.get("rol", "usuario"), "user"),
+            "content": m.get("contenido", ""),
+        }
+        if m.get("llamadas"):
+            item["tool_calls"] = [
+                {
+                    "function": {
+                        "name": ll["nombre"],
+                        "arguments": ll["argumentos"],
+                    }
+                }
+                for ll in m["llamadas"]
+            ]
+        if m.get("rol") == "herramienta" and m.get("nombre"):
+            item["tool_name"] = m["nombre"]
+        salida.append(item)
+    return salida
+
+
+def _herramientas_a_ollama(herramientas: list[dict]) -> list[dict]:
+    salida = []
+    for h in herramientas:
+        salida.append(
+            {
+                "type": "function",
+                "function": {
+                    "name": h["nombre"],
+                    "description": h.get("descripcion", ""),
+                    "parameters": h.get(
+                        "parametros",
+                        {"type": "object", "properties": {}, "required": []},
+                    ),
+                },
+            }
+        )
+    return salida
+
+
+def _llamadas_desde_texto(texto: str, nombres_validos: set) -> list[Llamada]:
+    """Respaldo de formato: algunos modelos emiten la llamada como texto JSON
+    en vez de tool_calls estructurado (medido 2026-12-16: qwen2.5-coder:7b
+    vía Ollama respondió el JSON como contenido). El adaptador traduce.
+
+    Estricto para no inventar llamadas: todo el contenido (con cerca de
+    código opcional) debe ser un objeto JSON, o lista de objetos, con
+    "name" de una herramienta declarada y "arguments" objeto.
+    """
+    limpio = texto.strip()
+    if limpio.startswith("```"):
+        lineas = limpio.splitlines()
+        if len(lineas) >= 2 and lineas[-1].strip() == "```":
+            limpio = "\n".join(lineas[1:-1]).strip()
+    if not limpio.startswith(("{", "[")):
+        return []
+    try:
+        datos = json.loads(limpio)
+    except ValueError:
+        return []
+    candidatos = datos if isinstance(datos, list) else [datos]
+    llamadas = []
+    for c in candidatos:
+        if not isinstance(c, dict):
+            return []
+        nombre = c.get("name")
+        argumentos = c.get("arguments")
+        if nombre not in nombres_validos or not isinstance(argumentos, dict):
+            return []
+        llamadas.append(Llamada(nombre=nombre, argumentos=argumentos))
+    return llamadas
+
+
+class AdaptadorOllama:
+    def __init__(
+        self,
+        modelo: str,
+        base_url: str = "http://127.0.0.1:11434",
+        num_ctx: int = 8192,
+        temperatura: float = 0.2,
+        timeout: float = 300.0,
+    ):
+        self.modelo = modelo
+        self.base_url = base_url.rstrip("/")
+        self.num_ctx = num_ctx
+        self.temperatura = temperatura
+        self.timeout = timeout
+
+    def enviar(self, mensajes: list[dict], herramientas: list[dict]) -> RespuestaModelo:
+        cuerpo = {
+            "model": self.modelo,
+            "messages": _mensajes_a_ollama(mensajes),
+            "stream": False,
+            "options": {
+                "num_ctx": self.num_ctx,
+                "temperature": self.temperatura,
+            },
+        }
+        if herramientas:
+            cuerpo["tools"] = _herramientas_a_ollama(herramientas)
+
+        peticion = urllib.request.Request(
+            f"{self.base_url}/api/chat",
+            data=json.dumps(cuerpo).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(peticion, timeout=self.timeout) as resp:
+                datos = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            cuerpo_error = exc.read().decode("utf-8", errors="replace")[:500]
+            raise ErrorAdaptador(
+                f"Ollama HTTP {exc.code} en {self.base_url}: {cuerpo_error}"
+            ) from exc
+        except urllib.error.URLError as exc:
+            raise ErrorAdaptador(f"Ollama no responde en {self.base_url}: {exc}") from exc
+        except (ValueError, UnicodeDecodeError) as exc:
+            raise ErrorAdaptador(f"respuesta de Ollama no es JSON válido: {exc}") from exc
+
+        mensaje = datos.get("message") or {}
+        texto = mensaje.get("content") or ""
+        llamadas = []
+        for tc in mensaje.get("tool_calls") or []:
+            funcion = tc.get("function") or {}
+            argumentos = funcion.get("arguments")
+            if isinstance(argumentos, str):
+                try:
+                    argumentos = json.loads(argumentos)
+                except ValueError:
+                    argumentos = {"_crudo": argumentos}
+            if not isinstance(argumentos, dict):
+                argumentos = {"_crudo": argumentos}
+            llamadas.append(
+                Llamada(nombre=funcion.get("name", ""), argumentos=argumentos)
+            )
+
+        if not llamadas and herramientas:
+            nombres = {h["nombre"] for h in herramientas}
+            desde_texto = _llamadas_desde_texto(texto, nombres)
+            if desde_texto:
+                llamadas = desde_texto
+                texto = ""
+
+        return RespuestaModelo(
+            texto=texto,
+            llamadas=llamadas,
+            tokens_entrada=int(datos.get("prompt_eval_count") or 0),
+            tokens_salida=int(datos.get("eval_count") or 0),
+        )

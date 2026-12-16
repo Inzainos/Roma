@@ -1,0 +1,2 @@
+{"corrida": "humo-4975eb92", "herramientas": ["leer_archivo"], "mensajes": 2, "presupuestos": {"max_llamadas": 8, "max_segundos": 600, "max_tokens": 200000, "max_turnos": 8}, "tipo": "inicio", "ts": "2026-12-16T17:48:34.284646+00:00"}
+{"cierre": "error", "corrida": "humo-4975eb92", "detalle": "adaptador: ErrorAdaptador('Ollama no responde en http://127.0.0.1:11434: HTTP Error 400: Bad Request')", "llamadas": 0, "md5_respuesta": null, "tipo": "cierre", "tokens_entrada": 0, "tokens_salida": 0, "ts": "2026-12-16T17:48:34.570159+00:00", "turnos": 0}

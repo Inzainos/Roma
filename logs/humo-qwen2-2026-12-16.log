@@ -1,0 +1,6 @@
+corrida: humo-83151ab3
+cierre: respuesta_final ()
+turnos: 2  llamadas: 1
+tokens: entrada=1035 salida=25
+log: /home/deamon/arnes-fractal/logs/corrida-humo-83151ab3.jsonl
+respuesta final: 'Arnés Fractal'

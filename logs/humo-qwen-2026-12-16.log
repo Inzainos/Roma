@@ -1,0 +1,6 @@
+corrida: humo-d2db4465
+cierre: respuesta_final ()
+turnos: 1  llamadas: 0
+tokens: entrada=225 salida=20
+log: /home/deamon/arnes-fractal/logs/corrida-humo-d2db4465.jsonl
+respuesta final: '{"name": "leer_archivo", "arguments": {"ruta": "README.md"}}'

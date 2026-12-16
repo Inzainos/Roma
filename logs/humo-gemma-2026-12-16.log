@@ -1,0 +1,6 @@
+corrida: humo-4975eb92
+cierre: error (adaptador: ErrorAdaptador('Ollama no responde en http://127.0.0.1:11434: HTTP Error 400: Bad Request'))
+turnos: 0  llamadas: 0
+tokens: entrada=0 salida=0
+log: /home/deamon/arnes-fractal/logs/corrida-humo-4975eb92.jsonl
+respuesta final: None
