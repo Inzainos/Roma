@@ -34,3 +34,13 @@
   herramienta + log), copiada desde `/home/deamon/arnes-fractal/`
   (original intacto). README/AGENTS/CHANGELOG actualizados a Roma.
 - Nada a GitHub sin decisión del Capitán; secretos fuera del repo.
+
+## 2026-12-16 — Estudio de Ollama entra a Roma (orden del Capitán 12:11 CST)
+
+- Segundo commit: `estudio-ollama/` con 5 mapas por frente (núcleo,
+  tests/CI, seguridad, docs/integraciones, app/UI) + `INDICE.md`.
+  Hashes verificados contra los originales de esta caja; originales
+  intactos. Estudiar la estructura, no copiar código: nuestros
+  archivos nacen desde cero.
+- PENDIENTE: mapa de Datos (modelo/almacenamiento), entra en commit
+  posterior cuando llegue.
