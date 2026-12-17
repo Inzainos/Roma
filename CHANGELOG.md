@@ -42,3 +42,12 @@
 - Correcciones Pieza 1: base_url del adaptador validada (loopback http
   o https) y límite de respuesta del modelo 4 MiB.
 - Tests 33/33: suite de denegación 10/10 escapes 0 + regresión Pieza 1.
+
+## 2026-12-17 — Piezas 6–7: estado y memoria en Honeycomb, cierre fase 1
+- `arnes/honeycomb.py`: cliente del namespace Roma en el panal
+  (`data/roma/`, manifiesto propio), paquetes DMX1 cifrados por bloque,
+  hash sha256 verificado al leer, llave maestra nunca en Roma.
+  Sin Honeycomb alcanzable, Roma se niega a guardar estado.
+- Round-trip verificado entre procesos: escribir estado+memoria,
+  proceso nuevo lee con hash. Primera tarea cerrada con evidencia
+  leída desde Honeycomb (`cierre_fase1_honeycomb.py`).
