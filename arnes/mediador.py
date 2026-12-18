@@ -106,14 +106,18 @@ class Mediador:
                 return self._denegar(
                     llamada, f"argumento {nombre!r} debe ser array; rechazo total"
                 )
-        # Regla de red: cualquier argumento url pasa por validar_url.
-        if "url" in llamada.argumentos:
-            ok, motivo = validar_url(str(llamada.argumentos["url"]), pol)
-            if not ok:
-                return self._denegar(llamada, motivo)
+        # Regla de red: cualquier argumento string que parezca URL pasa por validar_url.
+        for nombre, valor in llamada.argumentos.items():
+            if isinstance(valor, str) and valor.startswith(("http://", "https://")):
+                ok, motivo = validar_url(valor, pol)
+                if not ok:
+                    return self._denegar(llamada, f"URL en '{nombre}': {motivo}")
         # Memoria propuesta con forma de credencial: rechazo pre-sellado.
+        # Detectar dinámicamente el campo de texto según el esquema.
         if llamada.nombre == "proponer_memoria":
-            texto = str(llamada.argumentos.get("texto", ""))
+            props = decl["parametros"].get("properties", {})
+            campo_texto = next((k for k, v in props.items() if v.get("type") == "string"), "texto")
+            texto = str(llamada.argumentos.get(campo_texto, ""))
             if parece_credencial(texto):
                 return self._denegar(
                     llamada, "memoria con forma de credencial; rechazada pre-sellado"
@@ -121,7 +125,7 @@ class Mediador:
         try:
             contenido = decl["funcion"](**llamada.argumentos)
         except Exception as exc:
-            return self._denegar(llamada, f"{type(exc).__name__}: {exc}")
+            return self._denegar(llamada, redactar(f"{type(exc).__name__}: {exc}"))
         texto = redactar(str(contenido))
         limite = decl.get("limite_salida_bytes", pol.limite_salida_bytes)
         if len(texto.encode("utf-8")) > limite:
