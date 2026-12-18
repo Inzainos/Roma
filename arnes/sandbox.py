@@ -13,6 +13,7 @@ import os
 import shutil
 import signal
 import subprocess
+import time
 from pathlib import Path
 
 LIMITE_SALIDA_BYTES = 32_768
@@ -85,19 +86,45 @@ def ejecutar(argv: list, jaula: Path, comandos_concedidos: tuple,
         stderr=subprocess.STDOUT,
         start_new_session=True,  # grupo propio para kill completo
     )
-    try:
-        salida, _ = proceso.communicate(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        os.killpg(proceso.pid, signal.SIGKILL)
-        proceso.wait()
-        raise ErrorSandbox(
-            f"timeout {timeout}s: grupo de procesos terminado"
-        ) from None
-    truncado = len(salida) > limite_salida
-    texto = salida[:limite_salida].decode("utf-8", errors="replace")
+    # R3: lectura en streaming con corte en memoria; nunca se
+    # acumula salida sin tope aunque el proceso escupa sin parar.
+    import time as _time
+
+    limite = time.time() + timeout
+    acumulado = bytearray()
+    total = 0
+    truncado = False
+    assert proceso.stdout is not None
+    os.set_blocking(proceso.stdout.fileno(), False)
+    while True:
+        if time.time() > limite:
+            os.killpg(proceso.pid, signal.SIGKILL)
+            proceso.wait()
+            raise ErrorSandbox(
+                f"timeout {timeout}s: grupo de procesos terminado"
+            )
+        trozo = proceso.stdout.read(65536)
+        if trozo:
+            total += len(trozo)
+            if len(acumulado) < limite_salida:
+                acumulado.extend(trozo[: limite_salida - len(acumulado)])
+            if total > limite_salida:
+                truncado = True
+            continue
+        if proceso.poll() is not None:
+            resto = proceso.stdout.read()
+            if resto:
+                total += len(resto)
+                if len(acumulado) < limite_salida:
+                    acumulado.extend(resto[: limite_salida - len(acumulado)])
+                truncado = truncado or total > limite_salida
+            break
+        _time.sleep(0.01)
+    proceso.wait()
+    texto = bytes(acumulado).decode("utf-8", errors="replace")
     if truncado:
         texto += (
-            f"\n[... salida truncada: {len(salida)} bytes totales, "
+            f"\n[... salida truncada: {total} bytes totales, "
             f"se entregaron {limite_salida}]"
         )
     return f"[exit {proceso.returncode}]\n{texto}"

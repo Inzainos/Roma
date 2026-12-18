@@ -117,3 +117,53 @@ class HoneycombRoma:
 
     def claves(self) -> list:
         return sorted(self.manifiesto["entradas"])
+
+
+class HoneycombHTTP:
+    """Cliente Roma por contrato HTTP /roma/* con auth del llamante.
+
+    Token en archivo 0600 (ROMA_TOKEN_FILE, por defecto el del panal
+    en la Kali); viaja solo en el header X-Roma-Token por loopback,
+    nunca en logs ni en el contenido depositado.
+    """
+
+    def __init__(self, base: str = "http://127.0.0.1:8765",
+                 ruta_token: str | None = None):
+        self.base = base.rstrip("/")
+        ruta = ruta_token or os.environ.get(
+            "ROMA_TOKEN_FILE", "/home/deamon/.config/deamonx/roma-token"
+        )
+        self._token = Path(ruta).read_text(encoding="utf-8").strip()
+        if not self._token:
+            raise ErrorHoneycomb("token Roma vacío; no se llama sin auth")
+
+    def _post(self, ruta: str, cuerpo: dict) -> tuple:
+        import urllib.request
+
+        req = urllib.request.Request(
+            self.base + ruta,
+            data=json.dumps(cuerpo).encode("utf-8"),
+            headers={"Content-Type": "application/json",
+                     "X-Roma-Token": self._token},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                return r.status, json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            return exc.code, json.loads(exc.read().decode("utf-8"))
+
+    def depositar(self, clave: str, objeto, tipo: str = "estado") -> dict:
+        contenido = json.dumps(objeto, ensure_ascii=False, sort_keys=True)
+        codigo, cuerpo = self._post(
+            "/roma/depositar",
+            {"contenido": contenido, "tipo": tipo, "clave": clave},
+        )
+        if codigo != 201:
+            raise ErrorHoneycomb(f"depositar {clave}: HTTP {codigo} {cuerpo}")
+        return cuerpo
+
+    def servir(self, id_hex: str):
+        codigo, cuerpo = self._post("/roma/servir", {"id": id_hex})
+        if codigo != 200:
+            raise ErrorHoneycomb(f"servir {id_hex}: HTTP {codigo} {cuerpo}")
+        return json.loads(cuerpo["contenido"])

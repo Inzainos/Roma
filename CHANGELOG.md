@@ -51,3 +51,9 @@
 - Round-trip verificado entre procesos: escribir estado+memoria,
   proceso nuevo lee con hash. Primera tarea cerrada con evidencia
   leída desde Honeycomb (`cierre_fase1_honeycomb.py`).
+
+## 2026-12-17 — Fase 2: R1/R3 + Piezas 8, 9 y 10
+- R1: navegar revalida cada redirect y la IP resuelta (DNS privado denegado).
+- R3: sandbox lee salida en streaming con corte en memoria.
+- Pieza 8 agentes/cola, Pieza 9 watchdog/presupuestos, Pieza 10 banco
+  de evaluación predeclarado con modelo nulo. Tests 42/42.

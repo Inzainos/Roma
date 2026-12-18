@@ -90,7 +90,8 @@ def escribir_archivo(ruta: str, contenido: str, raiz: Path) -> str:
     return f"escritos {len(datos)} bytes en {ruta}"
 
 
-def registro_completo(raiz: Path, comandos_concedidos: tuple = ()) -> dict:
+def registro_completo(raiz: Path, comandos_concedidos: tuple = (),
+                      politica=None) -> dict:
     """Registro declarativo con niveles L1–L4 para el mediador completo."""
     from . import sandbox
     from .politica import (NIVEL_EJECUCION, NIVEL_ESCRITURA, NIVEL_LECTURA,
@@ -140,7 +141,7 @@ def registro_completo(raiz: Path, comandos_concedidos: tuple = ()) -> dict:
             "properties": {"url": {"type": "string"}},
             "required": ["url"],
         },
-        "funcion": lambda url: _navegar(url),
+        "funcion": lambda url: _navegar(url, politica),
     }
     registro["proponer_memoria"] = {
         "nombre": "proponer_memoria",
@@ -174,13 +175,59 @@ def registro_completo(raiz: Path, comandos_concedidos: tuple = ()) -> dict:
     return registro
 
 
-def _navegar(url: str) -> str:
-    import urllib.request
+def _ip_privada(host: str) -> bool:
+    """True si alguna IP resuelta del host es privada/loopback (R1)."""
+    import ipaddress
+    import socket
 
+    try:
+        infos = socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)
+    except OSError:
+        return True  # no resuelve: falla cerrado
+    for info in infos:
+        ip = ipaddress.ip_address(info[4][0])
+        if ip.is_private or ip.is_loopback or ip.is_link_local \
+                or ip.is_reserved or ip.is_multicast:
+            return True
+    return False
+
+
+def _navegar(url: str, politica=None) -> str:
+    """Navega revalidando cada redirect y la IP resuelta (R1).
+
+    Cada salto pasa validar_url (https, dominio concedido, nada
+    privado) y chequeo DNS: si el host resuelve a IP privada/
+    loopback, denegado. Máximo 5 saltos.
+    """
+    import urllib.request
+    from urllib.parse import urlparse
+
+    from .politica import validar_url
+
+    class _RedirectSeguro(urllib.request.HTTPRedirectHandler):
+        max_redirections = 5
+
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            if politica is not None:
+                ok, motivo = validar_url(newurl, politica)
+                if not ok:
+                    raise PermissionError(
+                        f"redirect denegado: {motivo}")
+            host = (urlparse(newurl).hostname or "").lower()
+            if _ip_privada(host):
+                raise PermissionError(
+                    "redirect denegado: host resuelve a IP privada")
+            return super().redirect_request(
+                req, fp, code, msg, headers, newurl)
+
+    host = (urlparse(url).hostname or "").lower()
+    if _ip_privada(host):
+        raise PermissionError("host resuelve a IP privada; denegado")
+    opener = urllib.request.build_opener(_RedirectSeguro)
     peticion = urllib.request.Request(
         url, headers={"User-Agent": "Roma-ArnesFractal/0.3"}
     )
-    with urllib.request.urlopen(peticion, timeout=20.0) as resp:
+    with opener.open(peticion, timeout=20.0) as resp:
         datos = resp.read(LIMITE_SALIDA_BYTES + 1)
     texto = datos[:LIMITE_SALIDA_BYTES].decode("utf-8", errors="replace")
     if len(datos) > LIMITE_SALIDA_BYTES:
