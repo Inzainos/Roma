@@ -156,6 +156,19 @@ def registro_completo(raiz: Path, comandos_concedidos: tuple = (),
         },
         "funcion": lambda texto: "memoria aceptada para sellado",
     }
+    registro["calcular"] = {
+        "nombre": "calcular",
+        "descripcion": "Calcula una expresión aritmética simple de forma determinista.",
+        "nivel": NIVEL_LECTURA,
+        "timeout": 2.0,
+        "limite_salida_bytes": 256,
+        "parametros": {
+            "type": "object",
+            "properties": {"expresion": {"type": "string"}},
+            "required": ["expresion"],
+        },
+        "funcion": lambda expresion: _calcular(expresion),
+    }
     registro["leer_honeycomb"] = {
         "nombre": "leer_honeycomb",
         "descripcion": "Lee un nodo Honeycomb por ID si hay capacidad concedida.",
@@ -233,3 +246,29 @@ def _navegar(url: str, politica=None) -> str:
     if len(datos) > LIMITE_SALIDA_BYTES:
         texto += "\n[... truncado por límite de salida]"
     return texto
+
+
+def _calcular(expresion: str) -> str:
+    """Aritmética determinista sin eval: solo dígitos y + - * / ( ) ."""
+    import ast
+    import operator
+
+    ops = {ast.Add: operator.add, ast.Sub: operator.sub,
+           ast.Mult: operator.mul, ast.Div: operator.truediv,
+           ast.USub: operator.neg}
+
+    def evaluar(nodo):
+        if isinstance(nodo, ast.Expression):
+            return evaluar(nodo.body)
+        if isinstance(nodo, ast.Constant) and isinstance(nodo.value, (int, float)):
+            return nodo.value
+        if isinstance(nodo, ast.BinOp) and type(nodo.op) in ops:
+            return ops[type(nodo.op)](evaluar(nodo.left), evaluar(nodo.right))
+        if isinstance(nodo, ast.UnaryOp) and type(nodo.op) in ops:
+            return ops[type(nodo.op)](evaluar(nodo.operand))
+        raise ValueError("expresión no permitida; denegado")
+
+    if len(expresion) > 100:
+        raise ValueError("expresión demasiado larga; denegado")
+    resultado = evaluar(ast.parse(expresion, mode="eval"))
+    return str(int(resultado)) if float(resultado).is_integer() else str(resultado)

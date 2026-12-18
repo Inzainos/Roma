@@ -57,3 +57,9 @@
 - R3: sandbox lee salida en streaming con corte en memoria.
 - Pieza 8 agentes/cola, Pieza 9 watchdog/presupuestos, Pieza 10 banco
   de evaluación predeclarado con modelo nulo. Tests 42/42.
+
+## 2026-12-17 noche — roma-fractal y herramienta calcular
+- roma-fractal:1 a :4 creados y calificados; v3 10/20 y v4 7/20
+  contra base 15/20, ninguna adoptada. Ver
+  REPORTE_FASE2_Y_ROMA_FRACTAL_2026-12-17.md.
+- Herramienta calcular determinista tras el mediador.

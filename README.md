@@ -1,6 +1,6 @@
-# Roma — Arnés Fractal
+# Arnés Fractal
 
-Repositorio Roma (orden del Capitán 2026-12-16): motor propio para modelos locales. Archivos propios desde cero; solo los
+Motor propio para modelos locales. Archivos propios desde cero; solo los
 modelos base son de fuera. Base de datos: Honeycomb Grid. Ollama solo como
 runtime de modelos locales, no OpenCode como motor de agente.
 

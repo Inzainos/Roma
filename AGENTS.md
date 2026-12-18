@@ -1,4 +1,4 @@
-# AGENTS.md — Roma (Arnés Fractal)
+# AGENTS.md — Arnés Fractal
 
 - Principio del Capitán: archivos propios desde cero, solo los modelos base
   son de fuera. Base de datos: Honeycomb Grid, no SQLite genérica como
@@ -16,7 +16,3 @@
   con logs de salida en `logs/`.
 - Nada a GitHub, main ni publicación sin decisión del Capitán.
 - Quantum queda con su bot, no tocar.
-
-- Repositorio: Roma, en la Kali (`/home/deamon/Roma`), git local nuevo
-  creado 2026-12-16 por orden directa del Capitán. Nada a GitHub sin
-  decisión del Capitán. Secretos fuera del repo.
