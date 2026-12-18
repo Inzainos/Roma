@@ -5,11 +5,16 @@ inferencia. No orquesta, no decide herramientas, no guarda estado. Este
 adaptador traduce entre el formato interno del loop y la API nativa
 `/api/chat` de Ollama. Un adaptador por familia de modelo, escrito por
 nosotros; solo stdlib (urllib).
+
+Seguridad: `base_url` se valida para permitir solo loopback HTTP o HTTPS
+remoto con host válido. El llamante DEBE confiar en el endpoint; no hay
+validación de certificado ni pinning.
 """
 
 from __future__ import annotations
 
 import json
+import time
 import urllib.error
 import urllib.request
 
@@ -17,10 +22,15 @@ from .loop import Llamada, RespuestaModelo
 
 
 LIMITE_RESPUESTA_BYTES = 4 * 1024 * 1024
+MAX_REINTENTOS = 2
 
 
 def _validar_base_url(base_url: str) -> str:
-    """Solo loopback http o https remoto; nada más entra (Ciberseguridad)."""
+    """Solo loopback http o https remoto; nada más entra (Ciberseguridad).
+    
+    El llamante DEBE confiar en el endpoint: no hay validación de certificado
+    TLS, pinning, ni verificación de identidad más allá de esquema/host.
+    """
     from urllib.parse import urlparse
 
     partes = urlparse(base_url)
@@ -137,14 +147,31 @@ class AdaptadorOllama:
         self.temperatura = temperatura
         self.timeout = timeout
 
-    def enviar(self, mensajes: list[dict], herramientas: list[dict]) -> RespuestaModelo:
+    def enviar(
+        self,
+        mensajes: list[dict],
+        herramientas: list[dict],
+        *,
+        num_ctx: int | None = None,
+        temperatura: float | None = None,
+        timeout: float | None = None,
+    ) -> RespuestaModelo:
+        """Envía a Ollama con reintentos en errores transitorios.
+        
+        Args:
+            mensajes: Lista de mensajes en formato interno
+            herramientas: Lista de herramientas declaradas
+            num_ctx: Override de contexto (default: self.num_ctx)
+            temperatura: Override de temperatura (default: self.temperatura)
+            timeout: Override de timeout en segundos (default: self.timeout)
+        """
         cuerpo = {
             "model": self.modelo,
             "messages": _mensajes_a_ollama(mensajes),
             "stream": False,
             "options": {
-                "num_ctx": self.num_ctx,
-                "temperature": self.temperatura,
+                "num_ctx": num_ctx if num_ctx is not None else self.num_ctx,
+                "temperature": temperatura if temperatura is not None else self.temperatura,
             },
         }
         if herramientas:
@@ -156,23 +183,38 @@ class AdaptadorOllama:
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        try:
-            with urllib.request.urlopen(peticion, timeout=self.timeout) as resp:
-                crudo = resp.read(LIMITE_RESPUESTA_BYTES + 1)
-                if len(crudo) > LIMITE_RESPUESTA_BYTES:
-                    raise ErrorAdaptador(
-                        f"respuesta de Ollama supera {LIMITE_RESPUESTA_BYTES} bytes; descartada"
-                    )
-                datos = json.loads(crudo.decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            cuerpo_error = exc.read().decode("utf-8", errors="replace")[:500]
-            raise ErrorAdaptador(
-                f"Ollama HTTP {exc.code} en {self.base_url}: {cuerpo_error}"
-            ) from exc
-        except urllib.error.URLError as exc:
-            raise ErrorAdaptador(f"Ollama no responde en {self.base_url}: {exc}") from exc
-        except (ValueError, UnicodeDecodeError) as exc:
-            raise ErrorAdaptador(f"respuesta de Ollama no es JSON válido: {exc}") from exc
+        timeout_efectivo = timeout if timeout is not None else self.timeout
+        
+        # Reintento simple: 2 intentos totales (1 original + 1 reintento)
+        ultimo_error = None
+        for intento in range(MAX_REINTENTOS):
+            try:
+                with urllib.request.urlopen(peticion, timeout=timeout_efectivo) as resp:
+                    crudo = resp.read(LIMITE_RESPUESTA_BYTES)
+                    if len(crudo) >= LIMITE_RESPUESTA_BYTES:
+                        raise ErrorAdaptador(
+                            f"respuesta de Ollama supera {LIMITE_RESPUESTA_BYTES} bytes; descartada"
+                        )
+                    datos = json.loads(crudo.decode("utf-8"))
+                break  # éxito
+            except urllib.error.HTTPError as exc:
+                cuerpo_error = exc.read().decode("utf-8", errors="replace")[:500]
+                ultimo_error = ErrorAdaptador(
+                    f"Ollama HTTP {exc.code} en {self.base_url}: {cuerpo_error}"
+                )
+                # No reintentar en 4xx (error cliente), solo 5xx
+                if 400 <= exc.code < 500:
+                    raise ultimo_error from exc
+            except urllib.error.URLError as exc:
+                ultimo_error = ErrorAdaptador(f"Ollama no responde en {self.base_url}: {exc}")
+            except (ValueError, UnicodeDecodeError) as exc:
+                ultimo_error = ErrorAdaptador(f"respuesta de Ollama no es JSON válido: {exc}")
+            
+            if intento < MAX_REINTENTOS - 1:
+                time.sleep(0.5 * (intento + 1))  # backoff 0.5s, 1s
+        else:
+            # Se agotaron reintentos
+            raise ultimo_error from None
 
         mensaje = datos.get("message") or {}
         texto = mensaje.get("content") or ""
