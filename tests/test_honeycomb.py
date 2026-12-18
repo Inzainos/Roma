@@ -9,10 +9,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from arnes.honeycomb import ErrorHoneycomb, HoneycombRoma
 
-PANAL = Path.home() / "workspace" / "deamonx" / "cifrado_bloque.py"
+import os
+PANAL = Path(os.environ.get("ROMA_TEST_PANAL", "/no-existe")) / "cifrado_bloque.py"
 sin_panal = pytest.mark.skipif(
     not PANAL.exists(),
-    reason="panal Honeycomb no está en esta máquina; correr en la Kali",
+    reason="sin ROMA_TEST_PANAL explícito; nunca escribir el respaldo congelado (R-M3)",
 )
 
 
