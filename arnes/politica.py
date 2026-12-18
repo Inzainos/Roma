@@ -46,17 +46,34 @@ class Politica:
 
 
 def _es_privado(host: str) -> bool:
+    """Valida si un host (IP o nombre) es privado/loopback.
+    
+    NOTA: Esta función SOLO valida IPs literales y nombres reservados
+    (.local, sin punto). Para hostnames normales (ej: db.internal),
+    el DNS check DEBE hacerse en la capa de herramienta (_ip_privada
+    en herramientas.py) que resuelve y verifica las IPs reales.
+    
+    Arquitectura: policy = reglas declarativas (dominios concedidos);
+    herramienta = validación dinámica (DNS + IP).
+    """
     if host in ("localhost",):
         return True
     try:
         ip = ipaddress.ip_address(host)
     except ValueError:
+        # No es IP literal: podría ser hostname. Política conservadora:
+        # .local y nombres sin punto (single-label) se tratan como privados.
+        # Hostnames normales (con punto) se dejan pasar; validación real en herramienta.
         return host.endswith(".local") or "." not in host
     return ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved
 
 
 def validar_url(url: str, politica: Politica) -> tuple[bool, str]:
-    """Regla dura de red: https, dominio concedido, nada privado/loopback."""
+    """Regla dura de red: https, dominio concedido, nada privado/loopback.
+    
+    Validación estática: esquema + dominio concedido + IP literal privada.
+    Validación dinámica (DNS): delegada a herramienta _ip_privada().
+    """
     try:
         partes = urlparse(url)
     except ValueError:
@@ -73,4 +90,21 @@ def validar_url(url: str, politica: Politica) -> tuple[bool, str]:
         host.endswith("." + d) for d in concedidos
     ):
         return False, f"dominio no concedido para esta tarea: {host}"
+    return True, "ok"
+
+
+def validar_url_con_dns(url: str, politica: Politica, timeout: float = 5.0) -> tuple[bool, str]:
+    """Valida URL + resuelve DNS y verifica que NO sea IP privada/loopback.
+    
+    Combina validar_url() + _ip_privada() de herramientas.py.
+    Útil para validación completa en un solo paso (ej: antes de navegar).
+    """
+    ok, motivo = validar_url(url, politica)
+    if not ok:
+        return False, motivo
+    # Importar aquí para evitar ciclo
+    from .herramientas import _ip_privada
+    host = (urlparse(url).hostname or "").lower()
+    if _ip_privada(host, timeout=timeout):
+        return False, f"host resuelve a IP privada/loopback: {host}"
     return True, "ok"
