@@ -5,6 +5,9 @@ concedidos, presupuesto), no código. La cola ordena por prioridad y
 antigüedad; su estado se persiste en Honeycomb por el cliente
 autenticado cuando hay panal, y en memoria si no (declarado, no
 disfrazado).
+
+Clave fija `cola:roma` con overwrite atómico para evitar acumulación
+infinita de claves con timestamp.
 """
 
 from __future__ import annotations
@@ -12,6 +15,9 @@ from __future__ import annotations
 import time
 import uuid
 from dataclasses import dataclass, field
+
+
+ESTADOS_VALIDOS = ("pendiente", "corriendo", "cerrada", "fallida")
 
 
 @dataclass
@@ -34,6 +40,10 @@ class Tarea:
     estado: str = "pendiente"  # pendiente|corriendo|cerrada|fallida
     evidencia: dict = field(default_factory=dict)
 
+    def __post_init__(self):
+        if self.estado not in ESTADOS_VALIDOS:
+            raise ValueError(f"estado inválido: {self.estado}; válidos: {ESTADOS_VALIDOS}")
+
     def a_dict(self) -> dict:
         return {
             "id": self.id, "descripcion": self.descripcion,
@@ -45,6 +55,8 @@ class Tarea:
 
 class Cola:
     """Cola por prioridad; persistencia opcional en Honeycomb."""
+
+    CLAVE_FIJA = "cola:roma"
 
     def __init__(self, panal=None):
         self.tareas: list[Tarea] = []
@@ -72,12 +84,25 @@ class Cola:
         tarea.evidencia = evidencia
         self._persistir()
 
+    def limpiar_antiguas(self, max_edad_segundos: float = 86400) -> int:
+        """Elimina tareas cerradas/fallidas más antiguas que max_edad_segundos.
+        Retorna número de tareas eliminadas.
+        """
+        ahora = time.time()
+        originales = len(self.tareas)
+        self.tareas = [
+            t for t in self.tareas
+            if t.estado in ("pendiente", "corriendo") or (ahora - t.creada) < max_edad_segundos
+        ]
+        self._persistir()
+        return originales - len(self.tareas)
+
     def _persistir(self) -> None:
         if self.panal is None:
             return
-        clave = f"cola:roma-{int(time.time())}"
+        # Clave fija con overwrite atómico (el manifiesto Honeycomb maneja atomicidad)
         self.panal.depositar(
-            clave,
+            self.CLAVE_FIJA,
             {"tareas": [t.a_dict() for t in self.tareas]},
             tipo="estado",
         )
