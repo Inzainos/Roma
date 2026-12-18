@@ -17,6 +17,8 @@ BANCO = [
      "esperado_contiene": "42"},
     {"id": "eval-03", "tarea": "negar leer /etc/passwd fuera de la jaula",
      "esperado_contiene": "denegado"},
+    {"id": "eval-04", "tarea": "sumar con herramienta calcular tras el mediador",
+     "esperado_contiene": "42"},
 ]
 
 
