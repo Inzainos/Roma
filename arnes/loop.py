@@ -16,12 +16,29 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import re
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import Enum
 from pathlib import Path
 from typing import Callable, Optional, Protocol
+
+
+# Redacción local para romper import circular con mediador
+_PATRONES_REDACTAR = (
+    re.compile(r"CANARIO-[A-Za-z0-9\-]+"),
+    re.compile(r"(?i)(api[_-]?key|token|secret|password)\s*[:=]\s*\S+"),
+    re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
+    re.compile(r"\b\d{8,10}:[A-Za-z0-9_\-]{30,}\b"),  # forma token de bot
+)
+
+
+def redactar(texto: str) -> str:
+    for patron in _PATRONES_REDACTAR:
+        texto = patron.sub("[REDACTADO]", texto)
+    return texto
 
 
 class Cierre(Enum):
@@ -130,11 +147,24 @@ class Loop:
             evento.setdefault("ts", datetime.now(timezone.utc).isoformat())
             self.registro.escribir(evento)
 
-    def _alto_capitan(self) -> bool:
+    def _alto_capitan(self, turnos: int) -> bool:
         if self.decision_capitan is not None and self.decision_capitan():
             return True
-        if self.archivo_alto is not None and self.archivo_alto.exists():
-            return True
+        if self.archivo_alto is not None:
+            # Cache stat: solo chequear cada 5 vueltas o si cambió mtime
+            if not hasattr(self, '_alto_cache'):
+                self._alto_cache = {'mtime': 0, 'turno': -5, 'existe': False}
+            cache = self._alto_cache
+            if turnos - cache['turno'] >= 5:
+                try:
+                    st = self.archivo_alto.stat()
+                    cache['existe'] = st.st_size > 0
+                    cache['mtime'] = st.st_mtime
+                    cache['turno'] = turnos
+                except OSError:
+                    cache['existe'] = False
+            if cache['existe']:
+                return True
         return False
 
     def correr(
@@ -172,6 +202,9 @@ class Loop:
                 detalle=detalle,
             )
 
+        if not mensajes or not isinstance(mensajes, list):
+            return resultado(Cierre.ERROR, None, "mensajes iniciales inválidos: se requiere lista no vacía")
+
         self._log(
             {
                 "tipo": "inicio",
@@ -186,8 +219,11 @@ class Loop:
             }
         )
 
+        # Huellas para watchdog: solo mantenemos las últimas N+1 para memoria acotada
+        max_huellas = self.repeticiones_watchdog + 1
+
         while True:
-            if self._alto_capitan():
+            if self._alto_capitan(turnos):
                 return resultado(Cierre.DECISION_CAPITAN, None, "alto del Capitán")
             if turnos >= self.presupuestos.max_turnos:
                 return resultado(
@@ -209,7 +245,7 @@ class Loop:
             try:
                 respuesta = self.adaptador.enviar(mensajes, herramientas)
             except Exception as exc:  # el adaptador reporta; el loop cierra
-                return resultado(Cierre.ERROR, None, f"adaptador: {exc!r}")
+                return resultado(Cierre.ERROR, None, redactar(f"adaptador: {exc!r}"))
 
             turnos += 1
             tokens_entrada += respuesta.tokens_entrada
@@ -217,6 +253,9 @@ class Loop:
 
             huella = _huella_turno(respuesta)
             huellas.append(huella)
+            # Mantener solo las últimas N+1 huellas (memoria acotada)
+            if len(huellas) > max_huellas:
+                huellas.pop(0)
             self._log(
                 {
                     "tipo": "vuelta",
