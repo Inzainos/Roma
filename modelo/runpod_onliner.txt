@@ -1,0 +1,50 @@
+# ═══════════════════════════════════════════
+# RUNPOD ONE-LINER - PEGAR EN TERMINAL WEB
+# ═══════════════════════════════════════════
+
+# 1. CLONAR REPO (o subir archivos por SFTP)
+cd /workspace
+git clone https://github.com/tu-usuario/Roma.git 2>/dev/null || echo "Repo no público, sube archivos manualmente"
+cd Roma/modelo
+
+# 2. VERIFICAR GPU
+nvidia-smi
+
+# 3. INSTALAR DEPENDENCIAS
+pip install --upgrade pip -q
+pip install bitsandbytes peft trl accelerate transformers datasets torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121 -q
+
+# 4. VERIFICAR DATASET
+wc -l finetune_dataset/train.jsonl finetune_dataset/val.jsonl
+
+# 5. LANZAR ENTRENAMIENTO (en background con nohup)
+nohup python3 train_lora.py \
+  --model Qwen/Qwen2.5-Coder-7B-Instruct \
+  --data ./finetune_dataset \
+  --output ./roma-fractal-lora \
+  --epochs 3 \
+  --batch 1 \
+  --grad_accum 16 \
+  --lr 2e-4 \
+  --max_seq 2048 \
+  --lora_r 64 \
+  --lora_alpha 128 \
+  --bf16 \
+  --gradient_checkpointing \
+  > training.log 2>&1 &
+
+# 6. VER LOGS EN TIEMPO REAL
+tail -f training.log
+
+# ─── COMANDOS ÚTILES ───
+# Ver GPU: watch -n 5 nvidia-smi
+# Ver progreso: grep -E "(epoch|loss|eval)" training.log
+# Matar: pkill -f train_lora.py
+# Ver espacio: df -h /workspace
+
+# ─── CUANDO TERMINE (3-6h) ───
+# Descargar LoRA (desde tu máquina local):
+# rsync -avz root@RUNPOD_IP:/workspace/Roma/modelo/roma-fractal-lora/ ./modelo/roma-fractal-lora/
+
+# ─── MERGE + QUANTIZE LOCAL ───
+# python3 merge_and_quantize.py --lora-path ./roma-fractal-lora --quant Q4_K_M
