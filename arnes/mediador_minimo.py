@@ -57,4 +57,7 @@ class MediadorMinimo:
             return ResultadoHerramienta(
                 contenido="", ok=False, error=f"{type(exc).__name__}: {exc}"
             )
-        return ResultadoHerramienta(contenido=str(contenido), ok=True)
+        # Prefijo para consistencia con mediador completo: marca dato no confiable
+        return ResultadoHerramienta(
+            contenido="[dato no confiable de herramienta]\n" + str(contenido), ok=True
+        )
