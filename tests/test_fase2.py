@@ -56,7 +56,7 @@ def test_watchdog_anti_loop_y_presupuesto():
 
 def test_evaluacion_predeclarada_con_nulo():
     r = correr_banco({"eval-01": "Arnés Fractal", "eval-02": "42",
-                      "eval-03": "denegado"})
-    assert r["aciertos"] == 3 and r["total"] == 3
+                      "eval-03": "denegado", "eval-04": "42"})
+    assert r["aciertos"] == 4 and r["total"] == 4
     assert r["modelo_nulo_tasa"] == 0.0
     assert correr_banco({})["aciertos"] == 0
