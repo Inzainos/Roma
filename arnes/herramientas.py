@@ -8,16 +8,24 @@ herramienta declara esquema, permisos, timeout y límite; el mediador
 
 from __future__ import annotations
 
+import socket
+import signal
 from pathlib import Path
 
 LIMITE_SALIDA_BYTES = 32_768
 
 
-def leer_archivo(ruta: str, raiz: Path) -> str:
+# Helper compartido para jaula de ruta (usado por leer_archivo y escribir_archivo)
+def _en_jaula(ruta: str, raiz: Path) -> Path:
     raiz = Path(raiz).resolve()
     destino = (raiz / ruta).resolve()
     if raiz != destino and raiz not in destino.parents:
         raise ValueError(f"ruta fuera de la jaula: {ruta}")
+    return destino
+
+
+def leer_archivo(ruta: str, raiz: Path) -> str:
+    destino = _en_jaula(ruta, raiz)
     if not destino.is_file():
         raise FileNotFoundError(f"no es archivo: {ruta}")
     datos = destino.read_bytes()
@@ -71,14 +79,6 @@ def esquemas_para_modelo(registro: dict) -> list[dict]:
 
 
 # ─── Pieza 3: herramientas por nivel L1–L4 ───────────────────────────────────
-
-def _en_jaula(ruta: str, raiz: Path) -> Path:
-    raiz = Path(raiz).resolve()
-    destino = (raiz / ruta).resolve()
-    if raiz != destino and raiz not in destino.parents:
-        raise ValueError(f"ruta fuera de la jaula: {ruta}")
-    return destino
-
 
 def escribir_archivo(ruta: str, contenido: str, raiz: Path) -> str:
     destino = _en_jaula(ruta, raiz)
@@ -188,16 +188,34 @@ def registro_completo(raiz: Path, comandos_concedidos: tuple = (),
     return registro
 
 
-def _ip_privada(host: str) -> bool:
-    """True si alguna IP resuelta del host es privada/loopback (R1)."""
+def _ip_privada(host: str, timeout: float = 5.0) -> bool:
+    """True si alguna IP resuelta del host es privada/loopback (R1).
+    
+    Resuelve DNS con timeout para evitar bloqueo indefinido.
+    """
     import ipaddress
     import socket
+    import threading
 
-    try:
-        infos = socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)
-    except OSError:
+    resultado = {'ips': None, 'error': None}
+
+    def resolver():
+        try:
+            resultado['ips'] = socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)
+        except OSError as e:
+            resultado['error'] = e
+
+    hilo = threading.Thread(target=resolver, daemon=True)
+    hilo.start()
+    hilo.join(timeout=timeout)
+    if hilo.is_alive():
+        # Timeout: denegar por seguridad
+        return True
+    if resultado['error'] is not None:
         return True  # no resuelve: falla cerrado
-    for info in infos:
+    if resultado['ips'] is None:
+        return True
+    for info in resultado['ips']:
         ip = ipaddress.ip_address(info[4][0])
         if ip.is_private or ip.is_loopback or ip.is_link_local \
                 or ip.is_reserved or ip.is_multicast:
@@ -205,12 +223,14 @@ def _ip_privada(host: str) -> bool:
     return False
 
 
-def _navegar(url: str, politica=None) -> str:
+def _navegar(url: str, politica) -> str:
     """Navega revalidando cada redirect y la IP resuelta (R1).
 
     Cada salto pasa validar_url (https, dominio concedido, nada
     privado) y chequeo DNS: si el host resuelve a IP privada/
     loopback, denegado. Máximo 5 saltos.
+    
+    Requiere politica (no opcional) para validación consistente.
     """
     import urllib.request
     from urllib.parse import urlparse
@@ -221,17 +241,13 @@ def _navegar(url: str, politica=None) -> str:
         max_redirections = 5
 
         def redirect_request(self, req, fp, code, msg, headers, newurl):
-            if politica is not None:
-                ok, motivo = validar_url(newurl, politica)
-                if not ok:
-                    raise PermissionError(
-                        f"redirect denegado: {motivo}")
+            ok, motivo = validar_url(newurl, politica)
+            if not ok:
+                raise PermissionError(f"redirect denegado: {motivo}")
             host = (urlparse(newurl).hostname or "").lower()
             if _ip_privada(host):
-                raise PermissionError(
-                    "redirect denegado: host resuelve a IP privada")
-            return super().redirect_request(
-                req, fp, code, msg, headers, newurl)
+                raise PermissionError("redirect denegado: host resuelve a IP privada")
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
 
     host = (urlparse(url).hostname or "").lower()
     if _ip_privada(host):
@@ -257,15 +273,22 @@ def _calcular(expresion: str) -> str:
            ast.Mult: operator.mul, ast.Div: operator.truediv,
            ast.USub: operator.neg}
 
-    def evaluar(nodo):
+    MAX_PROFUNDIDAD = 20
+
+    def evaluar(nodo, profundidad=0):
+        if profundidad > MAX_PROFUNDIDAD:
+            raise ValueError("expresión demasiado profunda; denegado")
         if isinstance(nodo, ast.Expression):
-            return evaluar(nodo.body)
+            return evaluar(nodo.body, profundidad + 1)
         if isinstance(nodo, ast.Constant) and isinstance(nodo.value, (int, float)):
             return nodo.value
         if isinstance(nodo, ast.BinOp) and type(nodo.op) in ops:
-            return ops[type(nodo.op)](evaluar(nodo.left), evaluar(nodo.right))
+            return ops[type(nodo.op)](
+                evaluar(nodo.left, profundidad + 1),
+                evaluar(nodo.right, profundidad + 1)
+            )
         if isinstance(nodo, ast.UnaryOp) and type(nodo.op) in ops:
-            return ops[type(nodo.op)](evaluar(nodo.operand))
+            return ops[type(nodo.op)](evaluar(nodo.operand, profundidad + 1))
         raise ValueError("expresión no permitida; denegado")
 
     if len(expresion) > 100:
