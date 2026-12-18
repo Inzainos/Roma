@@ -38,3 +38,15 @@ python3 humo_ollama.py qwen2.5-coder:7b    # humo en vivo contra Ollama
 - Secretos nunca en prompt, memoria, logs ni dashboard.
 - Un trabajo pesado a la vez en la Kali (CON CALMITA).
 - Nada a GitHub ni publicación sin decisión del Capitán.
+
+## Estado real 2026-12-17
+- Fase 1 cerrada: loop, mediador/sandbox L0–L5, estado/memoria en
+  Honeycomb Grid con namespace Roma, panal primario en la Kali,
+  rutas /roma/* autenticadas en loopback, unidad deamonx-panal.
+- Fase 2 cerrada: agentes/cola, watchdog/presupuestos, banco de
+  evaluación predeclarado, R1/R3 cerrados, tests 42/42.
+- roma-fractal:1 fusión sistema/parámetros adoptada como identidad;
+  :2–:4 QLoRA calificados 10/20 y 7/20 contra base 15/20, no adoptados.
+- Herramienta calcular determinista tras el mediador.
+- Pendiente: Pieza 11 secretos, Pieza 12 dashboard, residuales en
+  RESIDUALES.md.

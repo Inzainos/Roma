@@ -16,3 +16,8 @@
   con logs de salida en `logs/`.
 - Nada a GitHub, main ni publicación sin decisión del Capitán.
 - Quantum queda con su bot, no tocar.
+
+## Actualización 2026-12-17
+- Fases 1 y 2 cerradas y revisadas; panal Kali primario, escrituras
+  solo ahí. roma-fractal:1 es la identidad; afinados QLoRA no
+  adoptados por calificación. Residuales en RESIDUALES.md.
