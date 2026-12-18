@@ -4,3 +4,8 @@ __pycache__/
 .env.*
 *.key
 *.pem
+modelo/adapter-*/
+modelo/*.gguf
+modelo/llama.cpp/
+modelo/.venv-train/
+__pycache__/

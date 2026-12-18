@@ -50,3 +50,8 @@ python3 humo_ollama.py qwen2.5-coder:7b    # humo en vivo contra Ollama
 - Herramienta calcular determinista tras el mediador.
 - Pendiente: Pieza 11 secretos, Pieza 12 dashboard, residuales en
   RESIDUALES.md.
+
+## Tests
+`pytest tests/ -q` — 42/42 con el panal presente. Sin panal en la
+máquina, los 2 tests de Honeycomb se saltan declarados (skip), no
+fallan: el panal primario vive en la Kali.

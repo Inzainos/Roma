@@ -9,7 +9,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from arnes.honeycomb import ErrorHoneycomb, HoneycombRoma
 
+PANAL = Path.home() / "workspace" / "deamonx" / "cifrado_bloque.py"
+sin_panal = pytest.mark.skipif(
+    not PANAL.exists(),
+    reason="panal Honeycomb no está en esta máquina; correr en la Kali",
+)
 
+
+@sin_panal
 def test_round_trip_y_hash():
     panal = HoneycombRoma()
     evidencia = panal.guardar(
@@ -21,6 +28,7 @@ def test_round_trip_y_hash():
     assert panal2.leer("test:round-trip") == {"valor": 42, "texto": "roma"}
 
 
+@sin_panal
 def test_clave_ausente_error_cerrado():
     panal = HoneycombRoma()
     with pytest.raises(ErrorHoneycomb):
