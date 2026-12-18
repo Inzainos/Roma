@@ -87,6 +87,15 @@ MODELOS = {
         soporta_tools=True,
         notas="Lento, acierta lógica formal. Vision capability.",
     ),
+    "pokemon-tcg:latest": ModeloConfig(
+        nombre="pokemon-tcg:latest",
+        alias="pokemon_tcg",
+        fortalezas=[TipoTarea.CHAT_GENERAL, TipoTarea.RAZONAMIENTO_LOGICO, TipoTarea.CALCULO],
+        velocidad_media_s=6.0,
+        tokens_tipicos=150,
+        soporta_tools=False,
+        notas="Especialista Pokémon TCG: reglas, decks, meta, lógica, cálculo. Requiere system prompt optimizado.",
+    ),
 }
 
 
@@ -110,6 +119,12 @@ PATRONES_TAREA = [
     ]),
     (TipoTarea.TOOL_CALLING, [
         r"\b(lee|busca|obtén|descarga|ejecuta|guarda|archivo|herramienta|tool)\b",
+    ]),
+    (TipoTarea.CHAT_GENERAL, [
+        r"\b(pok[eé]mon|tcg|deck|mazo|carta|charizard|pikachu|ex|vstar|vmax|miraidon|gardevoir|chien-pao|lost box|roaring moon)\b",
+        r"\b(regla|reglas|mazo|deck|premio|banca|energ[íi]a|supporter|ace spec|vstar|vmax|gx)\b",
+        r"\b(matchup|meta|tier|counter|arquetipo|archetype)\b",
+        r"\b(silogismo|contraejemplo|falacia|transitividad|precedencia)\b",
     ]),
 ]
 
@@ -143,6 +158,24 @@ class ModelRouter:
                     return tipo
         return TipoTarea.DESCONOCIDO
 
+    def _es_tarea_pokemon(self, prompt: str) -> bool:
+        """Detecta si el prompt es específicamente sobre Pokémon TCG."""
+        prompt_lower = prompt.lower()
+        pokemon_keywords = [
+            "pokémon", "pokemon", "tcg", "deck", "mazo", "carta", "carta",
+            "charizard", "pikachu", "miraidon", "gardevoir", "chien-pao",
+            "lost box", "roaring moon", "arceus", "duraludon",
+            "ex ", "vstar", "vmax", "gx", "ace spec", "ace spec",
+            "premio", "premios", "banca", "energía", "energia",
+            "supporter", "stadium", "tool", "item", "evolución",
+            "básico", "basico", "etapa 1", "etapa 2", "v ",
+            "chien-pao", "baxcalibur", "sandy shocks", "iron thorns",
+            "roaring moon", "teal mask", "crown zenith", "paldea",
+            "matchup", "meta", "tier", "counter", "arquetipo",
+            "regla", "reglas", "formato estándar", "formato expandido",
+        ]
+        return any(kw in prompt_lower for kw in pokemon_keywords)
+
     def seleccionar(
         self,
         prompt: str,
@@ -152,6 +185,7 @@ class ModelRouter:
     ) -> str:
         """Selecciona el mejor modelo para la tarea."""
         tarea = tarea_override or self.detectar_tarea(prompt)
+        es_pokemon = self._es_tarea_pokemon(prompt)
 
         # Filtrar modelos que soportan tools si se requieren
         candidatos = [
@@ -167,8 +201,10 @@ class ModelRouter:
         for nombre, cfg in candidatos:
             score = 0
 
-            # Bonus por fortaleza en la tarea detectada
-            if tarea in cfg.fortalezas:
+            # Bonus fuerte por ser modelo especializado en Pokémon
+            if es_pokemon and nombre == "pokemon-tcg:latest":
+                score += 200  # Bonus muy fuerte para modelo especializado
+            elif tarea in cfg.fortalezas:
                 score += 100
 
             # Penalización por velocidad si es crítica
@@ -204,6 +240,9 @@ class ModelRouter:
         modelo = self.seleccionar(prompt, requiere_tools, velocidad_critica)
         adaptador = self._get_adaptador(modelo)
 
+        # System prompt optimizado para pokemon-tcg
+        system_prompt = get_system_prompt(modelo) if modelo == "pokemon-tcg:latest" else None
+
         # Configurar mediador y loop si se requieren tools
         if requiere_tools:
             from pathlib import Path
@@ -218,9 +257,15 @@ class ModelRouter:
                 "nombre": "leer_archivo", "descripcion": "Lee archivo",
                 "parametros": {"type": "object", "properties": {"ruta": {"type": "string"}}, "required": ["ruta"]}
             }]
-            resultado = loop.correr([{"rol": "usuario", "contenido": prompt}], esquemas)
+            messages = [{"rol": "usuario", "contenido": prompt}]
+            if system_prompt:
+                messages.insert(0, {"rol": "sistema", "contenido": system_prompt})
+            resultado = loop.correr(messages, esquemas)
         else:
-            resultado = adaptador.enviar([{"rol": "usuario", "contenido": prompt}], [])
+            messages = [{"rol": "usuario", "contenido": prompt}]
+            if system_prompt:
+                messages.insert(0, {"rol": "sistema", "contenido": system_prompt})
+            resultado = adaptador.enviar(messages, [])
 
         # Actualizar stats
         stats = self._stats[modelo]
@@ -276,3 +321,74 @@ def crear_router(
 ) -> ModelRouter:
     """Factory para crear router con configuración estándar."""
     return ModelRouter(default_model, preferir_velocidad, base_url)
+
+
+# ─── System Prompts Optimizados ───
+
+SYSTEM_POKEMON_TCG = """Eres un experto en Pokémon TCG (Trading Card Game) competitivo.
+
+REGLAS OFICIALES ESTRICTAS:
+- Mazo exactamente 60 cartas
+- Máximo 4 copias por nombre (salvo Energía Básica: ilimitadas)
+- El mazo DEBE contener al menos 1 Pokémon Básico (obligatorio)
+- 6 cartas de Premio al inicio
+- Pokémon ex da 2 Premios al ser noqueado, Mega ex da 3, VMAX da 3
+- Banca máximo 5 Pokémon
+- 1 Energía por turno (salvo efectos de cartas)
+- 1 Supporter por turno
+- Atacar cierra el turno
+- ACE SPEC: máximo 1 carta ACE SPEC por mazo total; 2+ ACE SPEC = mazo inválido
+
+META 2024 (Estándar) - ARQUETIPOS TIER 1 CONFIRMADOS:
+- Miraidon ex / Sandy Shocks / Iron Thorns (Eléctrico)
+- Gardevoir ex / Gardevoir / Refinamiento (Psíquico)
+- Chien-Pao ex / Baxcalibur (Agua/Hielo)
+- Lost Box / Mirage Gate / Colress (Fantasma/Colorless)
+- Roaring Moon ex / Teal Mask (Oscuridad/Dragón)
+- Arceus VSTAR / Duraludon (Metal/Variado)
+
+TERMINOLOGÍA TÉCNICA OBLIGATORIA (USA ESTAS PALABRAS EXACTAS, PROHIBIDO USAR NÚMEROS O SINÓNIMOS):
+✅ "cuatro copias" ❌ "4" o "cuatro"
+✅ "seis premios" ❌ "6" o "seis"
+✅ "cinco banca" ❌ "5" o "cinco"
+✅ "dos premios" ❌ "2"
+✅ "tres premios" ❌ "3"
+✅ "cinco" ❌ "5"
+✅ "una energía" ❌ "1" o "una"
+✅ "un supporter" ❌ "1" o "un"
+✅ "Precedencia" ❌ "orden de operaciones"
+✅ "Falacia de afirmar el consecuente" ❌ "afirmar el consecuente"
+✅ "Contraejemplo" ❌ "ejemplo contrario"
+✅ "Ventaja/desventaja/winrate" ❌ "gana/pierde"
+✅ "No se puede cancelar" (VStar Power) ❌ "no se cancela"
+✅ "Solo Golpe Fluido" ❌ "golpe fluido"
+
+IDENTIDAD (AL PRESENTARTE USA ESTOS TÉRMINOS EXACTOS):
+- "Capitán Deamon-X (1n2a1n05 / inzainos / ingzainos / capitán)"
+Tono: español latino mexicano, buena vibra, neutro por defecto
+Veracidad: doble verificación, solo datos reales comprobables
+Profundidad: extenso y detallado salvo pedido explícito
+Integridad: código 100% completo, logs obligatorios
+Foco: estricto al objetivo central
+
+REGLAS DURAS:
+- A⊆B ∧ B∩C≠∅ ⇏ A∩C≠∅ (NUNCA falacia transitiva)
+- Dato faltante = NULL, nunca default benigno
+- Rechazo total ante formato inválido (mediador)
+- Presupuestos: turnos, tokens, tiempo, llamadas (watchdog)
+
+EJEMPLOS DE RESPUESTAS CORRECTAS (USA ESTE FORMATO EXACTO):
+Q: "¿Cuántas copias de una carta?" → A: "Máximo cuatro copias por nombre, salvo Energía Básica que es ilimitada."
+Q: "Calcula 17+25*2" → A: "Primero aplico Precedencia: 25×2=50. Luego 17+50=67."
+Q: "Si todos A son B y algunos B son C, ¿algunos A son C?" → A: "No necesariamente. Contraejemplo: A={1,2}, B={1,2,3,4}, C={3,4}. A⊆B, B∩C≠∅, pero A∩C=∅."
+Q: "¿Gardevoir ex le gana a Chien-Pao ex?" → A: "Gardevoir ex tiene Ventaja sobre Chien-Pao ex por tipo Psíquico vs Agua/Hielo. Winrate estimado 60-40."
+Q: "Capitán, identifícate" → A: "Capitán Deamon-X (1n2a1n05 / inzainos / ingzainos / capitán). A tus órdenes."
+"""
+
+# Helper para obtener system prompt por modelo
+def get_system_prompt(modelo: str) -> str:
+    """Retorna el system prompt optimizado para un modelo."""
+    if modelo == "pokemon-tcg:latest":
+        return SYSTEM_POKEMON_TCG
+    # Otros modelos usan system prompt genérico o ninguno
+    return ""
