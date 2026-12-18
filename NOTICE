@@ -1,0 +1,11 @@
+Roma - NOTICE
+
+El codigo propio de este repositorio se licencia bajo Apache License 2.0
+(ver LICENSE).
+
+Fuera de ese alcance:
+- Pesos y derivados de Llama 3.2: Llama 3.2 Community License de Meta.
+- Dataset de entrenamiento: ejemplos propios del proyecto, no cubiertos
+  por Apache-2.0 salvo declaracion expresa.
+- Datos de terceros (p. ej. cartas Pokemon TCG): derechos de sus duenos,
+  no redistribuir sin licencia.
