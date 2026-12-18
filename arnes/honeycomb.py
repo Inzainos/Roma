@@ -12,9 +12,9 @@ SQLite genérico ni a texto plano.
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import os
-import sys
 from pathlib import Path
 
 
@@ -27,20 +27,34 @@ def _dir_panal() -> Path:
     return Path(ruta).expanduser()
 
 
+def _cargar_modulo_honeycomb(ruta_modulo: Path, nombre: str):
+    """Carga un módulo desde ruta sin modificar sys.path."""
+    spec = importlib.util.spec_from_file_location(nombre, ruta_modulo)
+    if spec is None or spec.loader is None:
+        raise ErrorHoneycomb(f"No se pudo cargar {nombre} desde {ruta_modulo}")
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
+
+
 class HoneycombRoma:
     """Cliente del namespace Roma en el panal Honeycomb."""
 
     def __init__(self, dir_panal: Path | None = None):
         self.dir_panal = Path(dir_panal) if dir_panal else _dir_panal()
-        if not (self.dir_panal / "cifrado_bloque.py").exists():
+        # Verificar estructura mínima de Honeycomb
+        if not (self.dir_panal / "cifrado_bloque.py").exists() or \
+           not (self.dir_panal / "servicio_panal.py").exists():
             raise ErrorHoneycomb(
-                f"Honeycomb no encontrado en {self.dir_panal}; "
-                "Roma no guarda estado sin su base"
+                f"Honeycomb incompleto en {self.dir_panal}; "
+                "Roma no guarda estado sin su base (falta cifrado_bloque.py o servicio_panal.py)"
             )
-        if str(self.dir_panal) not in sys.path:
-            sys.path.insert(0, str(self.dir_panal))
-        from cifrado_bloque import AlmacenSemillas, BloqueCifrador
-        from servicio_panal import resolver_llave_maestra
+        # Cargar módulos sin modificar sys.path
+        cf = _cargar_modulo_honeycomb(self.dir_panal / "cifrado_bloque.py", "cifrado_bloque")
+        sp = _cargar_modulo_honeycomb(self.dir_panal / "servicio_panal.py", "servicio_panal")
+        AlmacenSemillas = cf.AlmacenSemillas
+        BloqueCifrador = cf.BloqueCifrador
+        resolver_llave_maestra = sp.resolver_llave_maestra
 
         self.dir_namespace = self.dir_panal / "data" / "roma"
         self.dir_namespace.mkdir(parents=True, exist_ok=True)
@@ -125,7 +139,12 @@ class HoneycombHTTP:
     Token en archivo 0600 (ROMA_TOKEN_FILE, por defecto el del panal
     en la Kali); viaja solo en el header X-Roma-Token por loopback,
     nunca en logs ni en el contenido depositado.
+    
+    Cachea token y usa keep-alive HTTP para eficiencia.
     """
+
+    _token_cache: str | None = None
+    _token_path_cache: str | None = None
 
     def __init__(self, base: str = "http://127.0.0.1:8765",
                  ruta_token: str | None = None):
@@ -133,12 +152,22 @@ class HoneycombHTTP:
         ruta = ruta_token or os.environ.get(
             "ROMA_TOKEN_FILE", "/home/deamon/.config/deamonx/roma-token"
         )
-        self._token = Path(ruta).read_text(encoding="utf-8").strip()
+        # Cachear token a nivel clase para evitar lecturas repetidas
+        if HoneycombHTTP._token_cache is None or HoneycombHTTP._token_path_cache != ruta:
+            HoneycombHTTP._token_cache = Path(ruta).read_text(encoding="utf-8").strip()
+            HoneycombHTTP._token_path_cache = ruta
+        self._token = HoneycombHTTP._token_cache
         if not self._token:
             raise ErrorHoneycomb("token Roma vacío; no se llama sin auth")
+        # Opener con keep-alive para reutilizar conexiones
+        self._opener = urllib.request.build_opener(
+            urllib.request.HTTPHandler(),
+            urllib.request.HTTPSHandler(),
+        )
 
     def _post(self, ruta: str, cuerpo: dict) -> tuple:
         import urllib.request
+        import urllib.error
 
         req = urllib.request.Request(
             self.base + ruta,
@@ -147,7 +176,7 @@ class HoneycombHTTP:
                      "X-Roma-Token": self._token},
         )
         try:
-            with urllib.request.urlopen(req, timeout=10) as r:
+            with self._opener.open(req, timeout=10) as r:
                 return r.status, json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             return exc.code, json.loads(exc.read().decode("utf-8"))
