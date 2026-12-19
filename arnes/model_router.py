@@ -96,6 +96,15 @@ MODELOS = {
         soporta_tools=False,
         notas="Especialista Pokémon TCG: reglas, decks, meta, lógica, cálculo. Requiere system prompt optimizado.",
     ),
+    "roma-fractal-lora:merged": ModeloConfig(
+        nombre="roma-fractal-lora:merged",
+        alias="roma_lora_merged",
+        fortalezas=[TipoTarea.CHAT_GENERAL, TipoTarea.RAZONAMIENTO_LOGICO, TipoTarea.CALCULO, TipoTarea.CODIGO, TipoTarea.TOOL_CALLING],
+        velocidad_media_s=12.0,
+        tokens_tipicos=150,
+        soporta_tools=True,
+        notas="QLoRA mergeado (Colab 2026-12-19): qwen2.5-coder:7b + LoRA r=64/α=128, 4500 ejemplos. Mejor terminología Pokémon TCG. System prompt ya embebido en el Modelfile.",
+    ),
 }
 
 
@@ -202,8 +211,10 @@ class ModelRouter:
             score = 0
 
             # Bonus fuerte por ser modelo especializado en Pokémon
-            if es_pokemon and nombre == "pokemon-tcg:latest":
-                score += 200  # Bonus muy fuerte para modelo especializado
+            if es_pokemon and nombre == "roma-fractal-lora:merged":
+                score += 250  # Modelo mergeado fine-tuneado: mejor que pokemon-tcg base
+            elif es_pokemon and nombre == "pokemon-tcg:latest":
+                score += 200  # Modelo especializado Pokémon
             elif tarea in cfg.fortalezas:
                 score += 100
 
@@ -240,8 +251,8 @@ class ModelRouter:
         modelo = self.seleccionar(prompt, requiere_tools, velocidad_critica)
         adaptador = self._get_adaptador(modelo)
 
-        # System prompt optimizado para pokemon-tcg
-        system_prompt = get_system_prompt(modelo) if modelo == "pokemon-tcg:latest" else None
+        # System prompt optimizado (solo modelos que lo requieren; merged ya lo trae embebido)
+        system_prompt = get_system_prompt(modelo) or None
 
         # Configurar mediador y loop si se requieren tools
         if requiere_tools:
@@ -387,8 +398,14 @@ Q: "Capitán, identifícate" → A: "Capitán Deamon-X (1n2a1n05 / inzainos / in
 
 # Helper para obtener system prompt por modelo
 def get_system_prompt(modelo: str) -> str:
-    """Retorna el system prompt optimizado para un modelo."""
+    """Retorna el system prompt optimizado para un modelo.
+
+    Nota: roma-fractal-lora:merged ya tiene el system prompt embebido en su
+    Modelfile (merge Colab 2026-12-19), no se debe inyectar duplicado.
+    """
     if modelo == "pokemon-tcg:latest":
         return SYSTEM_POKEMON_TCG
+    if modelo == "roma-fractal-lora:merged":
+        return ""  # System prompt ya embebido en el Modelfile del modelo
     # Otros modelos usan system prompt genérico o ninguno
     return ""

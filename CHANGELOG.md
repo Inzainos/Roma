@@ -1,5 +1,31 @@
 # CHANGELOG — Arnés Fractal
 
+## 2026-12-19 — Fine-tune QLoRA mergeado: roma-fractal-lora:merged
+
+- **Colab training**: QLoRA sobre `Qwen/Qwen2.5-Coder-7B-Instruct`
+  (r=64, alpha=128, dropout=0.05, 3 epochs, 4500 ejemplos train / 500 val).
+  Dataset: código 35%, razonamiento 25%, chat Capitán 20%, tool calling 10%,
+  cálculo 10%. ZIP recibido en `modelo/incoming-20261219-lora-colab/`.
+- **Diagnóstico adapter-en-runtime**: el adapter Ollama (`ADAPTER` directive)
+  degeneraba — regurgitaba fragmentos memorizados del dataset y no emitía EOS.
+  Causa: sobre-ajuste (161.5M params LoRA, escala α/r=2.0) aplicado sobre base
+  Q4_K_M; el ruido de cuantización + LoRA grande = logits degenerados.
+- **Solución: merge permanente** con `llama-export-lora` (compilado desde
+  `modelo/llama.cpp/`, build Release CPU-only): base GGUF Q4_K_M (blob Ollama
+  `sha256:60e05f21…`) + adapter f16 → merged f16 (13 GB) → `llama-quantize`
+  Q4_K_M (4.4 GB) → `ollama create roma-fractal-lora:merged`.
+- **Resultado**: sin degeneración. Responde "Máximo cuatro copias por nombre
+  (salvo Energía Básica: ilimitadas)" y "Un Pokémon Mega ex da tres premios"
+  (terminología en palabras como se entrenó), cierra correctamente.
+- `modelo/merge_pipeline.sh`: pipeline reproducible merge→quantize→register→smoke.
+- `modelo/Modelfile.roma-fractal-lora-merged`: system prompt Pokémon TCG
+  embebido (reglas, meta 2024, terminología, identidad Capitán).
+- `arnes/model_router.py`: agregado `roma-fractal-lora:merged` (+250 bonus en
+  tareas Pokémon, por encima de `pokemon-tcg:latest` +200). System prompt NO
+  se inyecta duplicado (ya viene embebido en el Modelfile).
+- `eval_pokemon_tcg.py`: ahora acepta `ROMA_EVAL_MODEL` env para evaluar
+  cualquier modelo registrado.
+
 ## 2026-12-16 — Pieza 1: Loop (orden del Capitán 11:47 CST)
 
 - `arnes/loop.py`: loop del agente con cierres por respuesta final,

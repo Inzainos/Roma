@@ -51,6 +51,20 @@ python3 humo_ollama.py qwen2.5-coder:7b    # humo en vivo contra Ollama
 - Pendiente: Pieza 11 secretos, Pieza 12 dashboard, residuales en
   RESIDUALES.md.
 
+## Modelo propio 2026-12-19 — roma-fractal-lora:merged
+- **Fine-tune QLoRA** sobre `Qwen/Qwen2.5-Coder-7B-Instruct` (r=64, α=128,
+  3 epochs, 4500 ejemplos) entrenado en Google Colab (T4 16GB, gratis).
+- **Merge permanente** (no adapter en runtime): `llama-export-lora` +
+  `llama-quantize` Q4_K_M → `ollama create roma-fractal-lora:merged` (4.4 GB).
+  El adapter-en-runtime degeneraba (sobre-ajuste + cuantización Q4); el merge
+  lo corrige. Pipeline reproducible: `modelo/merge_pipeline.sh`.
+- Dataset: código 35%, razonamiento 25%, chat Capitán 20%, tool calling 10%,
+  cálculo 10%. Generador: `modelo/prepare_finetune.py`.
+- System prompt Pokémon TCG embebido en `modelo/Modelfile.roma-fractal-lora-merged`.
+- Router: `arnes/model_router.py` selecciona este modelo (+250 bonus) para
+  tareas Pokémon TCG; `pokemon-tcg:latest` (+200) como respaldo.
+- Evaluación: `ROMA_EVAL_MODEL=roma-fractal-lora:merged python3 eval_pokemon_tcg.py`.
+
 ## Tests
 `pytest tests/ -q` — 42/42 con el panal presente. Sin panal en la
 máquina, los 2 tests de Honeycomb se saltan declarados (skip), no

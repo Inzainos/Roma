@@ -535,14 +535,16 @@ TEST_CASES = [
 
 
 async def run_evaluation():
+    import os
+    modelo = os.environ.get("ROMA_EVAL_MODEL", "pokemon-tcg:latest")
     print("═══════════════════════════════════════════")
-    print("  EVALUACIÓN POKÉMON-TCG:LATEST (OLLAMA)")
+    print(f"  EVALUACIÓN {modelo} (OLLAMA)")
     print("═══════════════════════════════════════════")
-    print(f"Modelo: pokemon-tcg:latest")
+    print(f"Modelo: {modelo}")
     print(f"Tests: {len(TEST_CASES)}")
     print()
 
-    evaluator = PokemonTCGEvaluator()
+    evaluator = PokemonTCGEvaluator(model=modelo)
     results: List[EvalResult] = []
 
     async with evaluator:
@@ -550,7 +552,12 @@ async def run_evaluation():
             print(f"[{i}/{len(TEST_CASES)}] {test.id} ({test.categoria})...", end=" ", flush=True)
             
             try:
-                system_prompt = """Eres un experto en Pokémon TCG (Trading Card Game). 
+                # ROMA_EVAL_NO_SYSTEM=1 → no enviar system prompt (usar el embebido en el Modelfile del modelo)
+                import os as _os
+                if _os.environ.get("ROMA_EVAL_NO_SYSTEM") == "1":
+                    system_prompt = None
+                else:
+                    system_prompt = """Eres un experto en Pokémon TCG (Trading Card Game). 
 Reglas estrictas: mazo exactamente 60 cartas, máximo 4 copias por nombre (salvo Energía Básica), al menos 1 Pokémon Básico, 6 cartas de Premio.
 Pokémon ex da 2 premios, Mega ex da 3, banca máximo 5, 1 Energía por turno, 1 Supporter por turno, atacar cierra el turno.
 ACE SPEC: máximo 1 carta ACE SPEC por mazo en total; 2 o más ACE SPEC hacen el mazo inválido aunque sean nombres distintos.
