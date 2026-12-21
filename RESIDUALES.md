@@ -1,7 +1,38 @@
-# Residuales Roma — registro único (2026-12-17)
-- TOCTOU en navegar/DNS, clave de cola, banco adversarial.
-- R-M2 llave maestra duplicada / retiro de respaldo: decisión Capitán.
-- Paquete huérfano en data/roma inventariado, sin borrar.
-- Pieza 11 secretos y Pieza 12 dashboard: sin construir.
-- Afinado de pesos parado por esta vía; retomar solo con dataset
-  grande y diverso, banco formal previo.
+# Residuales Roma — registro único (actualizado 2026-12-21)
+
+## Cerrados desde 2026-12-17
+- ~~TOCTOU en navegar/DNS~~ → **CERRADO** (auditoría 2026-12-18): DNS con
+  timeout 5s fail-closed, re-resolución en redirects, `_en_jaula` unificado.
+- ~~Afinado de pesos parado por esta vía~~ → **REANUDADO Y EXITOSO**: v2
+  (r=32/α=64, dataset 4560 ejemplos Colab, dev predeclarado 570) adoptado
+  con GO del Capitán "las 3" el 2026-12-21. Examen20 local: 95%/95%.
+  La vía v1 (r=64, dataset 4.5k repetitivo) SÍ degradó — el rank alto +
+  dataset chico fue la causa; v2 con rank halves y protocolo predeclarado
+  funcionó.
+
+## Vivos (decisión del Capitán)
+- **R-M2** llave maestra duplicada / retiro de respaldo: decisión Capitán.
+- **Paquete huérfano** en data/roma inventariado, sin borrar.
+- **Pieza 11 secretos** y **Pieza 12 dashboard**: sin construir.
+- **Banco adversarial**: pendiente (el dev predeclarado de v2 cubre 10
+  categorías; adversarial específico falta).
+- **Clave de cola**: pendiente.
+
+## Nuevos residuales 2026-12-21
+- **Template `propia_roma_llama3` NO recuperado** (vivía en notebook Colab
+  v2, no en repo): `roma-v2:llama31-8b` funciona con template estándar
+  Llama 3.1 + system prompt Roma (verificado 95% examen20), pero la
+  fidelidad 100% al dev original requiere recuperar el template del
+  historial Colab.
+- **Dev 570 completo no reproducible localmente** (prompts solo en Colab):
+  el examen20 local es el sustituto predeclarado; si se quiere el dev
+  íntegro, hay que re-bajarlo de la sesión Colab o re-generarlo.
+- **Reporte de contenido de herramientas es estocástico** (temp 0.2):
+  base 2-3/3, v2 1-2/3 (con atribución de fuente). Documentado en E2E,
+  no es regresión — es varianza muestreada + disciplina de procedencia.
+- **Runtime models sin suite formal** (`llama3.2:3b`, `qwen2.5-coder:7b`,
+  etc.): solo spot-checks. Son runtime, no artefactos adoptados.
+- **`router_especialistas.py` + `adaptador_peft.py`** (sesión previa del
+  Capitán): versionados desde 2026-12-21 (IDENTIDAD actualizada a
+  roma-v2:qwen7b). El router PEFT carga adapters de cuarentena directo
+  (torch); convive con la ruta merge-Ollama.

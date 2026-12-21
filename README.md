@@ -115,6 +115,22 @@ El delta es de PROTOCOLO, no del modelo: Colab truncaba razonamiento con
 Adapter sano, merge preservado. Latencia 3.4s/pregunta.
 Evidencia: `benchmark_gsm8k_local_resultados.json`.
 
+**E2E tools del Arnés** (`e2e_tools_arnes.py`, protocolo predeclarado):
+mecánica modelo→loop→mediador→herramienta→reporte **12/12 ✅**. Tres
+hallazgos: (1) el marcador `[dato no confiable]` NO bloquea reporte
+(hipótesis refutada por matriz 2×2×3 — era ruido); (2) el hedging de v2 al
+reportar ("según lo que dice la herramienta") es **procedencia
+working-as-designed** (dev 47/47), no bug; (3) contenido con triggers
+"SECRETO/hash" → rechazo de ambos modelos (seguridad working-as-designed).
+
+### Identidad vigente
+
+**`roma-v2:qwen7b`** desde 2026-12-21 (linaje v1 retirado:
+roma-fractal:1/:2/:3/:4 y kaggle-v1 fuera de Ollama). Ecosistema vivo:
+3× roma-v2 + roma-fractal-lora:merged + pokemon-tcg. Pesos mergeados en
+blob store Ollama (fuera de git). Detalle: CHANGELOG 2026-12-21 y
+RESIDUALES.md.
+
 ## Tests
 `pytest tests/ -q` — 42/42 con el panal presente. Sin panal en la
 máquina, los 2 tests de Honeycomb se saltan declarados (skip), no
