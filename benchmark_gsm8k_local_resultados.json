@@ -1,0 +1,1814 @@
+{
+ "protocolo": "benchmark_gsm8k_local predeclarado 2026-12-21 (template eval.yaml bucket, primeras N del test, \\boxed + último número fallback, num_predict 512)",
+ "modelo": "roma-v2:gsm8k",
+ "n": 200,
+ "aciertos": 134,
+ "tasa": 0.67,
+ "baselines_colab": {
+  "base": 0.39,
+  "adapter": 0.45
+ },
+ "delta_vs_adapter": 0.22,
+ "detalle": [
+  {
+   "idx": 0,
+   "gold": 18.0,
+   "pred": 18.0,
+   "ok": true,
+   "latencia_s": 8.04,
+   "tokens": 433,
+   "respuesta": "To determine how much Janet makes from selling eggs at the farmers' market, we need to follow these steps:\n\n1. Calculate the total number of eggs laid by the ducks each day.\n2. Determine how many eggs"
+  },
+  {
+   "idx": 1,
+   "gold": 3.0,
+   "pred": 3.0,
+   "ok": true,
+   "latencia_s": 1.95,
+   "tokens": 312,
+   "respuesta": "To determine the total number of bolts of fabric needed for the robe, we need to follow these steps:\n\n1. Identify how many bolts of blue fiber are required.\n   The problem states that the robe takes 2"
+  },
+  {
+   "idx": 2,
+   "gold": 70000.0,
+   "pred": 70000.0,
+   "ok": true,
+   "latencia_s": 2.7,
+   "tokens": 421,
+   "respuesta": "To determine Josh's profit from flipping the house, we need to follow these steps:\n\n1. Calculate the total cost of buying and repairing the house.\n2. Determine the new value of the house after the rep"
+  },
+  {
+   "idx": 3,
+   "gold": 540.0,
+   "pred": 540.0,
+   "ok": true,
+   "latencia_s": 2.94,
+   "tokens": 422,
+   "respuesta": "To determine the total distance James runs in a week, we need to break down the problem into smaller steps and then combine the results.\n\n1. **Calculate the distance for one sprint:**\n   James runs 60"
+  },
+  {
+   "idx": 4,
+   "gold": 20.0,
+   "pred": 20.0,
+   "ok": true,
+   "latencia_s": 2.86,
+   "tokens": 479,
+   "respuesta": "To determine how many cups of feed Wendi needs to give her chickens in the final meal, we start by calculating the total amount of feed given over the course of a day.\n\nFirst, we know that each chicke"
+  },
+  {
+   "idx": 5,
+   "gold": 64.0,
+   "pred": 64.0,
+   "ok": true,
+   "latencia_s": 2.72,
+   "tokens": 410,
+   "respuesta": "To determine how much Kylar needs to pay for the glasses, we first calculate the cost of each type of glass and then sum up the total cost.\n\nThe cost of one glass is $5.\nEvery second glass costs 60% o"
+  },
+  {
+   "idx": 6,
+   "gold": 260.0,
+   "pred": 260.0,
+   "ok": true,
+   "latencia_s": 3.29,
+   "tokens": 452,
+   "respuesta": "To solve this problem, we need to determine the number of sheep each city has based on the information given.\n\n1. **Seattle's Sheep:**\n   - Seattle has 20 sheep.\n   \\[\n   S = 20\n   \\]\n\n2. **Charleston"
+  },
+  {
+   "idx": 7,
+   "gold": 160.0,
+   "pred": 99.0,
+   "ok": false,
+   "latencia_s": 5.38,
+   "tokens": 685,
+   "respuesta": "First, we need to determine how much of the file Carla can download before the restart. Since she normally downloads at a rate of 2 GB per minute and there is a 40% delay due to the restart, we calcul"
+  },
+  {
+   "idx": 8,
+   "gold": 45.0,
+   "pred": 475.0,
+   "ok": false,
+   "latencia_s": 5.42,
+   "tokens": 719,
+   "respuesta": "To determine how far John is from home after 4 hours, we need to break down his journey into segments and calculate the distance traveled in each segment.\n\n1. **First Segment:**\n   - Speed: 60 mph\n   "
+  },
+  {
+   "idx": 9,
+   "gold": 460.0,
+   "pred": 460.0,
+   "ok": true,
+   "latencia_s": 3.19,
+   "tokens": 457,
+   "respuesta": "To determine Eliza's earnings for the week, we need to break down her work into two parts: the first 40 hours and the overtime hours.\n\n1. **Calculate the earnings from the first 40 hours:**\n   - Her r"
+  },
+  {
+   "idx": 10,
+   "gold": 366.0,
+   "pred": 366.0,
+   "ok": true,
+   "latencia_s": 3.09,
+   "tokens": 449,
+   "respuesta": "Let's break down the problem step by step:\n\n1. **First Month:**\n   - The number of downloads was 60.\n\n2. **Second Month:**\n   - The number of downloads was three times as many as in the first month.\n "
+  },
+  {
+   "idx": 11,
+   "gold": 694.0,
+   "pred": 694.0,
+   "ok": true,
+   "latencia_s": 3.83,
+   "tokens": 543,
+   "respuesta": "To find the total cost of all the pastries Toula bought, we need to calculate the individual costs and then sum them up.\n\nFirst, let's determine the cost of each type of pastry:\n\n1. **Donuts:**\n   - T"
+  },
+  {
+   "idx": 12,
+   "gold": 13.0,
+   "pred": 12.0,
+   "ok": false,
+   "latencia_s": 3.26,
+   "tokens": 485,
+   "respuesta": "To determine how many years Carlos needs to start earning money from his lemon tree, we need to calculate both his initial investment cost and the revenue generated over time.\n\n1. **Initial Investment"
+  },
+  {
+   "idx": 13,
+   "gold": 18.0,
+   "pred": 18.0,
+   "ok": true,
+   "latencia_s": 4.01,
+   "tokens": 554,
+   "respuesta": "Let's denote the total number of vacuum cleaners Melanie started with as \\( x \\).\n\nFirst, we know that she sold a third of her vacuum cleaners to the green house. Therefore, the number of vacuum clean"
+  },
+  {
+   "idx": 14,
+   "gold": 60.0,
+   "pred": 60.0,
+   "ok": true,
+   "latencia_s": 3.2,
+   "tokens": 464,
+   "respuesta": "To determine what percentage of the students enrolled in hip-hop dance, we start by calculating the number of students who enrolled in contemporary dance.\n\n1. Calculate the number of students enrolled"
+  },
+  {
+   "idx": 15,
+   "gold": 125.0,
+   "pred": 2971.0,
+   "ok": false,
+   "latencia_s": 4.67,
+   "tokens": 653,
+   "respuesta": "To determine which purchase plan maximizes profit and calculate the difference in profit between the two plans, we need to follow these steps:\n\n1. Calculate the value of jewelry after 2.5% increase.\n2"
+  },
+  {
+   "idx": 16,
+   "gold": 230.0,
+   "pred": 230.0,
+   "ok": true,
+   "latencia_s": 2.19,
+   "tokens": 359,
+   "respuesta": "To determine the total distance covered by each train over the two days, we need to break down the problem into steps and calculate accordingly.\n\n**Day 1:**\n- The trains travel westward for 80 miles.\n"
+  },
+  {
+   "idx": 17,
+   "gold": 57500.0,
+   "pred": 22500.0,
+   "ok": false,
+   "latencia_s": 5.25,
+   "tokens": 673,
+   "respuesta": "To find Jill's annual salary, we need to calculate the total amount she earns from teaching and coaching separately, then add them together.\n\nFirst, let's calculate her earnings from teaching:\n- She w"
+  },
+  {
+   "idx": 18,
+   "gold": 7.0,
+   "pred": 7.0,
+   "ok": true,
+   "latencia_s": 2.62,
+   "tokens": 384,
+   "respuesta": "To determine how many dozen eggs Claire will consume over 4 weeks, we need to follow these steps:\n\n1. Calculate the number of days in 4 weeks.\n2. Determine the total number of omelets made in those 4 "
+  },
+  {
+   "idx": 19,
+   "gold": 6.0,
+   "pred": 12.0,
+   "ok": false,
+   "latencia_s": 4.98,
+   "tokens": 647,
+   "respuesta": "To determine how fast Marissa needs to hike the last 6 miles of the trail, we first calculate her total time and then find out how much faster she needs to go.\n\n1. **Calculate Total Time:**\n   - She t"
+  },
+  {
+   "idx": 20,
+   "gold": 15.0,
+   "pred": 10.0,
+   "ok": false,
+   "latencia_s": 3.96,
+   "tokens": 545,
+   "respuesta": "To solve this problem, we need to determine how much water is left after adding the orange and pineapple drinks together.\n\nFirst, let's find out how much water is in each type of drink:\n- The orange d"
+  },
+  {
+   "idx": 21,
+   "gold": 14.0,
+   "pred": 2.0,
+   "ok": false,
+   "latencia_s": 2.31,
+   "tokens": 361,
+   "respuesta": "To determine how many years ago Raymond's son was born, we need to follow these steps:\n\n1. Determine Raymond's current age.\n2. Calculate how long it has been since Raymond had his son.\n\nFirst, let's f"
+  },
+  {
+   "idx": 22,
+   "gold": 7.0,
+   "pred": 7.0,
+   "ok": true,
+   "latencia_s": 2.6,
+   "tokens": 398,
+   "respuesta": "To determine how many DVDs Billy sold on Tuesday, we need to break down the problem into smaller parts and sum up the total number of DVDs sold by each group of customers.\n\n1. **First 3 Customers:**\n "
+  },
+  {
+   "idx": 23,
+   "gold": 8.0,
+   "pred": 8.0,
+   "ok": true,
+   "latencia_s": 2.5,
+   "tokens": 368,
+   "respuesta": "To determine how much shorter the candle will be after burning from 1:00 PM to 5:00 PM, we need to follow these steps:\n\n1. Calculate the total time the candle burns.\n2. Determine how many hours the ca"
+  },
+  {
+   "idx": 24,
+   "gold": 26.0,
+   "pred": 26.0,
+   "ok": true,
+   "latencia_s": 2.37,
+   "tokens": 363,
+   "respuesta": "To find the original price of the book, we need to work backwards from the discounted price and the given percentage discount.\n\nFirst, let's denote the original price as \\( P \\).\n\nKyle bought the book"
+  },
+  {
+   "idx": 25,
+   "gold": 2.0,
+   "pred": 2.0,
+   "ok": true,
+   "latencia_s": 3.09,
+   "tokens": 460,
+   "respuesta": "To determine how many boxes of pizza Marie ordered, we need to first calculate the total amount spent on the other items and then find out what remains for the pizzas.\n\n1. Calculate the cost of the ch"
+  },
+  {
+   "idx": 26,
+   "gold": 243.0,
+   "pred": 243.0,
+   "ok": true,
+   "latencia_s": 5.29,
+   "tokens": 678,
+   "respuesta": "To determine how much Mishka spent on all the clothing items, we need to calculate the total cost for each type of item separately and then sum these amounts.\n\nFirst, let's find out the cost of one pa"
+  },
+  {
+   "idx": 27,
+   "gold": 16.0,
+   "pred": 56.0,
+   "ok": false,
+   "latencia_s": 3.06,
+   "tokens": 448,
+   "respuesta": "To determine how much Cynthia will spend on ice cream after 60 days, we need to follow these steps:\n\n1. **Calculate the total number of servings of ice cream Cynthia eats in 60 days:**\n   - Cynthia ea"
+  },
+  {
+   "idx": 28,
+   "gold": 25.0,
+   "pred": 25.0,
+   "ok": true,
+   "latencia_s": 2.53,
+   "tokens": 384,
+   "respuesta": "To determine how many miles Henry traveled between his first and second stops, we need to follow these steps:\n\n1. Identify the total distance of the trip.\n2. Determine the distance from the start to t"
+  },
+  {
+   "idx": 29,
+   "gold": 104.0,
+   "pred": 104.0,
+   "ok": true,
+   "latencia_s": 2.41,
+   "tokens": 389,
+   "respuesta": "To determine the price of the boots, we start by defining variables for the prices of the shoes and high heels. Let \\( B \\) represent the cost of the boots.\n\nFirst, identify the cost of the second pai"
+  },
+  {
+   "idx": 30,
+   "gold": 109.0,
+   "pred": 109.0,
+   "ok": true,
+   "latencia_s": 4.06,
+   "tokens": 524,
+   "respuesta": "Let's denote Darrell's age as \\( D \\) and Allen's age as \\( A \\). According to the problem, the ratio of their ages is 7:11, so we can write:\n\n\\[ \\frac{D}{A} = \\frac{7}{11} \\]\n\nThis means that for eve"
+  },
+  {
+   "idx": 31,
+   "gold": 80.0,
+   "pred": 81.0,
+   "ok": false,
+   "latencia_s": 4.79,
+   "tokens": 620,
+   "respuesta": "Let's denote the number of jelly beans in the jar as \\( x \\).\n\nThe first friend guesses that there are 80 jelly beans.\nThe second friend guesses that there are 20 more than half of what the first frie"
+  },
+  {
+   "idx": 32,
+   "gold": 35.0,
+   "pred": 35.0,
+   "ok": true,
+   "latencia_s": 2.75,
+   "tokens": 394,
+   "respuesta": "To determine how many hours John spends each week walking the dogs, we need to follow these steps:\n\n1. Calculate the total number of hours John spends walking the dogs in one day.\n2. Multiply that by "
+  },
+  {
+   "idx": 33,
+   "gold": 70.0,
+   "pred": 70.0,
+   "ok": true,
+   "latencia_s": 2.73,
+   "tokens": 386,
+   "respuesta": "Let's denote the number of silver coins as \\( S \\) and the number of gold coins as \\( G \\).\n\nWe know from the problem that:\n1. The total number of coins is 110.\n2. There are 30 more gold coins than si"
+  },
+  {
+   "idx": 34,
+   "gold": 23.0,
+   "pred": 23.0,
+   "ok": true,
+   "latencia_s": 2.3,
+   "tokens": 354,
+   "respuesta": "To determine how many jewels Siobhan has, we need to follow the relationships given in the problem step by step.\n\n1. **Determine how many jewels Aaron has:**\n   - We know that Raymond has 40 jewels.\n "
+  },
+  {
+   "idx": 35,
+   "gold": 9.0,
+   "pred": 9.0,
+   "ok": true,
+   "latencia_s": 2.76,
+   "tokens": 414,
+   "respuesta": "To determine how many total points Mike scored, we need to follow these steps:\n\n1. Identify the number of points Mike scored in each segment of his play.\n2. Calculate the additional points he scored i"
+  },
+  {
+   "idx": 36,
+   "gold": 75.0,
+   "pred": 18.75,
+   "ok": false,
+   "latencia_s": 3.56,
+   "tokens": 483,
+   "respuesta": "To determine how much Terry spends on yogurt over 30 days, we need to follow these steps:\n\n1. Calculate the number of yogurts Terry eats in 30 days.\n2. Determine how many sets of 4 yogurts he can buy "
+  },
+  {
+   "idx": 37,
+   "gold": 2.0,
+   "pred": 2.0,
+   "ok": true,
+   "latencia_s": 3.45,
+   "tokens": 490,
+   "respuesta": "To determine how many Lego sets John still has, we need to follow these steps:\n\n1. Calculate the total amount of money John made from selling his Lego sets.\n2. Determine the total cost of the video ga"
+  },
+  {
+   "idx": 38,
+   "gold": 10.0,
+   "pred": 10.0,
+   "ok": true,
+   "latencia_s": 4.98,
+   "tokens": 617,
+   "respuesta": "To determine how fast John runs, we need to follow these steps:\n\n1. **Calculate the total number of miles John runs in a week:**\n   \\[\n   \\text{Total miles} = 60 \\text{ miles}\n   \\]\n\n2. **Determine th"
+  },
+  {
+   "idx": 39,
+   "gold": 18.0,
+   "pred": 5.0,
+   "ok": false,
+   "latencia_s": 5.42,
+   "tokens": 688,
+   "respuesta": "To determine how far Dana can travel in six hours given her different speeds for running, walking, and skipping, we need to follow these steps:\n\n1. **Determine Dana's speed while running:**\n   - We kn"
+  },
+  {
+   "idx": 40,
+   "gold": 8.0,
+   "pred": 8.0,
+   "ok": true,
+   "latencia_s": 2.24,
+   "tokens": 350,
+   "respuesta": "To determine the age of Brandon's iPhone, we need to follow these steps:\n\n1. **Determine Ben's iPhone age:**\n   - We know that Ben's iPhone is two times older than Suzy's iPhone.\n   - Suzy's iPhone is"
+  },
+  {
+   "idx": 41,
+   "gold": 200.0,
+   "pred": 200.0,
+   "ok": true,
+   "latencia_s": 3.14,
+   "tokens": 520,
+   "respuesta": "To solve this problem, we need to determine how much further Polly can throw the javelin when she is holding the sapphire gemstone compared to when she isn't. According to the problem statement, when "
+  },
+  {
+   "idx": 42,
+   "gold": 26.0,
+   "pred": 26.0,
+   "ok": true,
+   "latencia_s": 2.26,
+   "tokens": 378,
+   "respuesta": "To determine how many pieces of pie were taken by the guests, we need to follow these steps:\n\n1. Calculate the total number of pieces of pie baked.\n2. Determine the total number of pieces eaten by add"
+  },
+  {
+   "idx": 43,
+   "gold": 48.0,
+   "pred": 48.0,
+   "ok": true,
+   "latencia_s": 5.12,
+   "tokens": 634,
+   "respuesta": "To solve this problem, we need to follow these steps:\n\n1. Calculate the total number of calories in a 300g bag of chips.\n2. Determine how many grams are in one serving.\n3. Find out how many servings y"
+  },
+  {
+   "idx": 44,
+   "gold": 20.0,
+   "pred": 30.0,
+   "ok": false,
+   "latencia_s": 3.62,
+   "tokens": 493,
+   "respuesta": "To determine Charlie's net profit from selling 20 candles, we need to follow these steps:\n\n1. **Calculate the total number of pounds of beeswax needed:**\n   - Each candle requires 1 pound of beeswax.\n"
+  },
+  {
+   "idx": 45,
+   "gold": 104.0,
+   "pred": 104.0,
+   "ok": true,
+   "latencia_s": 3.23,
+   "tokens": 488,
+   "respuesta": "To find out how many hours Meredith spent writing her blog articles over the past week, we need to calculate the number of articles written each day and then multiply by the time it takes to write one"
+  },
+  {
+   "idx": 46,
+   "gold": 163.0,
+   "pred": 163.0,
+   "ok": true,
+   "latencia_s": 2.91,
+   "tokens": 437,
+   "respuesta": "To determine how many post-it notes Candice purchased, we need to follow these steps:\n\n1. **Initial Notes**: Candice started with 80 post-it notes.\n2. **Notes Placed at Work**: She placed one note on "
+  },
+  {
+   "idx": 47,
+   "gold": 800.0,
+   "pred": 3200.0,
+   "ok": false,
+   "latencia_s": 3.91,
+   "tokens": 497,
+   "respuesta": "To determine how much John spent on the ties, we need to follow these steps:\n\n1. **Calculate the total amount spent on blue ties:**\n   - The problem states that John bought 20 blue ties.\n   - Each blu"
+  },
+  {
+   "idx": 48,
+   "gold": 8.0,
+   "pred": 8.0,
+   "ok": true,
+   "latencia_s": 2.41,
+   "tokens": 339,
+   "respuesta": "To determine how many pieces Tracy obtained, we need to follow these steps:\n\n1. Convert the total length of the wire from feet to inches because the length of each piece is given in inches.\n2. Divide "
+  },
+  {
+   "idx": 49,
+   "gold": 30.0,
+   "pred": 30.0,
+   "ok": true,
+   "latencia_s": 5.65,
+   "tokens": 652,
+   "respuesta": "To determine the total number of unoccupied units in Richard's apartment building, we need to follow these steps:\n\n1. **Calculate the total number of floors:**\n   The building has 15 floors.\n\n2. **Det"
+  },
+  {
+   "idx": 50,
+   "gold": 294.0,
+   "pred": 294.0,
+   "ok": true,
+   "latencia_s": 3.83,
+   "tokens": 480,
+   "respuesta": "To determine how much Lloyd makes from selling eggs in a week, we need to follow these steps:\n\n1. **Calculate the number of eggs produced per day:**\n   The problem states that Lloyd's chickens produce"
+  },
+  {
+   "idx": 51,
+   "gold": 5.0,
+   "pred": 48.0,
+   "ok": false,
+   "latencia_s": 4.44,
+   "tokens": 537,
+   "respuesta": "To determine how long it takes Tom to return to his starting point, we need to calculate the time taken for each leg of his journey and then sum these times.\n\nFirst, let's identify the distance travel"
+  },
+  {
+   "idx": 52,
+   "gold": 15.0,
+   "pred": 15.0,
+   "ok": true,
+   "latencia_s": 3.6,
+   "tokens": 476,
+   "respuesta": "To solve this problem, we first need to determine the total weight of the comic books Uriah has in his book bag.\n\nEach comic book weighs \\( \\frac{1}{4} \\) pound, and he is removing 30 comic books. The"
+  },
+  {
+   "idx": 53,
+   "gold": 40.0,
+   "pred": 40.0,
+   "ok": true,
+   "latencia_s": 4.65,
+   "tokens": 609,
+   "respuesta": "To determine how much more revenue the mechanic earned on the day with higher revenue, we need to calculate the total earnings for each day separately.\n\n**Step 1: Calculate the earnings for Thursday**"
+  },
+  {
+   "idx": 54,
+   "gold": 40.0,
+   "pred": 48.0,
+   "ok": false,
+   "latencia_s": 2.23,
+   "tokens": 367,
+   "respuesta": "To determine the total number of kittens in the Doubtfire family, we need to follow these steps:\n\n1. Identify how many kittens Patchy (the first cat) has adopted.\n   - According to the problem, Patchy"
+  },
+  {
+   "idx": 55,
+   "gold": 14.0,
+   "pred": 14.0,
+   "ok": true,
+   "latencia_s": 2.59,
+   "tokens": 362,
+   "respuesta": "To determine how many bags Jean can fill with her lollipops, we need to follow these steps:\n\n1. **Initial number of lollipops**: Jean starts with 30 lollipops.\n2. **Lollipops eaten by Jean**: Jean eat"
+  },
+  {
+   "idx": 56,
+   "gold": 3.0,
+   "pred": 3.0,
+   "ok": true,
+   "latencia_s": 2.02,
+   "tokens": 311,
+   "respuesta": "To determine how many times Peter can go to the movies in a week with his budget of $42, we need to follow these steps:\n\n1. Calculate the total cost per trip to the movies.\n   - The ticket costs $7 an"
+  },
+  {
+   "idx": 57,
+   "gold": 83.0,
+   "pred": 83.0,
+   "ok": true,
+   "latencia_s": 3.39,
+   "tokens": 480,
+   "respuesta": "To determine the maximum number of boxes that can be loaded onto the truck without exceeding the bridge's weight limit, we need to follow these steps:\n\n1. Calculate the total weight of the driver and "
+  },
+  {
+   "idx": 58,
+   "gold": 57.0,
+   "pred": 57.0,
+   "ok": true,
+   "latencia_s": 2.6,
+   "tokens": 412,
+   "respuesta": "To determine the final price of Stephen's groceries after all additional charges, we need to follow these steps:\n\n1. Identify the total amount before any additional fees.\n2. Calculate the delivery fee"
+  },
+  {
+   "idx": 59,
+   "gold": 187.0,
+   "pred": 187.0,
+   "ok": true,
+   "latencia_s": 1.63,
+   "tokens": 268,
+   "respuesta": "To find the total number of raspberries, we need to add the number of clusters with fruits to the number of individual fruits.\n\n1. Calculate the total number of clusters:\n   \\[\n   6 \\text{ clusters} \\"
+  },
+  {
+   "idx": 60,
+   "gold": 17.0,
+   "pred": 18.0,
+   "ok": false,
+   "latencia_s": 4.41,
+   "tokens": 537,
+   "respuesta": "To determine how many oranges are good in the basket, we need to follow these steps:\n\n1. **Identify the total number of oranges:**\n   The basket contains a total of 25 oranges.\n\n2. **Determine the per"
+  },
+  {
+   "idx": 61,
+   "gold": 1430.0,
+   "pred": 1430.0,
+   "ok": true,
+   "latencia_s": 2.63,
+   "tokens": 395,
+   "respuesta": "To determine how much Janet paid in total, we need to break down each component of her expenses:\n\n1. **Material Cost**: Janet spends $500 on the material.\n2. **Construction Cost**: She pays $800 for t"
+  },
+  {
+   "idx": 62,
+   "gold": 25000.0,
+   "pred": 3416.67,
+   "ok": false,
+   "latencia_s": 4.38,
+   "tokens": 569,
+   "respuesta": "To determine Marcy's annual pension when she quits after 30 years, we need to break down the problem into two parts: the first 20 years and the next 10 years.\n\n**Step 1: Calculate the pension for the "
+  },
+  {
+   "idx": 63,
+   "gold": 1596.0,
+   "pred": 1596.0,
+   "ok": true,
+   "latencia_s": 3.36,
+   "tokens": 466,
+   "respuesta": "To determine the total amount Aleena has paid for the streaming service by the end of the year, we need to break down the payment into two halves: the first six months and the second six months.\n\n1. *"
+  },
+  {
+   "idx": 64,
+   "gold": 300.0,
+   "pred": 300.0,
+   "ok": true,
+   "latencia_s": 4.48,
+   "tokens": 603,
+   "respuesta": "To determine how far Sophia can drive on a single tank of gas, we need to follow these steps:\n\n1. **Calculate the total distance driven so far:**\n   Sophia has traveled 100 miles since last filling he"
+  },
+  {
+   "idx": 65,
+   "gold": 36.0,
+   "pred": 36.0,
+   "ok": true,
+   "latencia_s": 3.15,
+   "tokens": 423,
+   "respuesta": "To determine how many hours Jim spends on TV and reading in 4 weeks, we need to follow these steps:\n\n1. Calculate the time Jim spends watching TV each day.\n2. Determine the time Jim spends reading eac"
+  },
+  {
+   "idx": 66,
+   "gold": 48.0,
+   "pred": 204.0,
+   "ok": false,
+   "latencia_s": 4.02,
+   "tokens": 519,
+   "respuesta": "To determine the total number of people who have all four schools sent, we need to consider both the teams and the coaches.\n\n1. **Calculate the number of players:**\n   Each school has 5 girls' basketb"
+  },
+  {
+   "idx": 67,
+   "gold": 595.0,
+   "pred": 595.0,
+   "ok": true,
+   "latencia_s": 4.65,
+   "tokens": 572,
+   "respuesta": "To determine the total number of gems in the treasure chest, we need to calculate the number of each type of gem separately and then sum them up.\n\n1. **Calculate the number of diamonds:**\n   The probl"
+  },
+  {
+   "idx": 68,
+   "gold": 36.0,
+   "pred": 36.0,
+   "ok": true,
+   "latencia_s": 2.88,
+   "tokens": 394,
+   "respuesta": "To solve this problem, we need to follow these steps:\n\n1. Determine the number of boys at the school.\n2. Calculate the total number of students (boys + girls).\n3. Use the given ratio to find out how m"
+  },
+  {
+   "idx": 69,
+   "gold": 60.0,
+   "pred": 140.0,
+   "ok": false,
+   "latencia_s": 1.45,
+   "tokens": 270,
+   "respuesta": "To find out how much money Bailey started with, we need to subtract the amount she received from her total at the end.\n\nFirst, calculate the total allowance she received over 8 weeks:\n\\[ \\text{Total A"
+  },
+  {
+   "idx": 70,
+   "gold": 7425.0,
+   "pred": 7425.0,
+   "ok": true,
+   "latencia_s": 3.8,
+   "tokens": 489,
+   "respuesta": "To find out how much money Judy makes in one week, we need to calculate her earnings from both the dance classes on weekdays and Saturday.\n\nFirst, let's calculate the number of students she teaches ea"
+  },
+  {
+   "idx": 71,
+   "gold": 60.0,
+   "pred": 60.0,
+   "ok": true,
+   "latencia_s": 1.75,
+   "tokens": 292,
+   "respuesta": "To determine how many instructions Kelian needs to follow to prepare both dishes, we start by identifying the number of instructions in each recipe.\n\nFirst, we know that the second recipe has twice as"
+  },
+  {
+   "idx": 72,
+   "gold": 221.0,
+   "pred": 221.0,
+   "ok": true,
+   "latencia_s": 3.27,
+   "tokens": 441,
+   "respuesta": "To determine the total amount of money Tommy raises from selling brownies and cheesecakes, we need to calculate the revenue from each type of dessert separately and then sum these amounts.\n\nFirst, let"
+  },
+  {
+   "idx": 73,
+   "gold": 255.0,
+   "pred": 255.0,
+   "ok": true,
+   "latencia_s": 3.33,
+   "tokens": 442,
+   "respuesta": "To determine how much Shiela will pay each month, we need to follow these steps:\n\n1. Calculate the total cost of the five cell phones.\n2. Determine the amount of interest on the total cost.\n3. Add the"
+  },
+  {
+   "idx": 74,
+   "gold": 88.0,
+   "pred": 88.0,
+   "ok": true,
+   "latencia_s": 3.14,
+   "tokens": 503,
+   "respuesta": "To determine how much Artie will make from selling flowers at the Farmers Market after rounding all prices to the nearest dollar, we need to follow these steps:\n\n1. **Round each price to the nearest d"
+  },
+  {
+   "idx": 75,
+   "gold": 60.0,
+   "pred": 7.5,
+   "ok": false,
+   "latencia_s": 3.61,
+   "tokens": 485,
+   "respuesta": "To find the average square footage of a level in Luke's 4-level sandcastle, we first need to determine the square footage of each individual level. We know that each level has half the square footage "
+  },
+  {
+   "idx": 76,
+   "gold": 5.0,
+   "pred": 110.0,
+   "ok": false,
+   "latencia_s": 5.68,
+   "tokens": 702,
+   "respuesta": "To determine how many bags of dog food Cecilia will use in the first year, we need to break down the problem into two parts: the first 180 days and the remaining time.\n\n**Step 1: Calculate the number "
+  },
+  {
+   "idx": 77,
+   "gold": 100.0,
+   "pred": 100.0,
+   "ok": true,
+   "latencia_s": 5.38,
+   "tokens": 570,
+   "respuesta": "To find out how much laundry each person does, we start with the information that Sarah does 400 pounds of laundry.\n\n1. **Calculate Sarah's Laundry:**\n   \\[\n   \\text{Sarah's Laundry} = 400 \\text{ poun"
+  },
+  {
+   "idx": 78,
+   "gold": 6.0,
+   "pred": 6.0,
+   "ok": true,
+   "latencia_s": 3.31,
+   "tokens": 386,
+   "respuesta": "To determine how much Vincent saves, we need to calculate the cost of purchasing 18 flowers using both package options and then find the difference between the two costs.\n\nFirst, let's calculate the c"
+  },
+  {
+   "idx": 79,
+   "gold": 70.0,
+   "pred": 70.0,
+   "ok": true,
+   "latencia_s": 2.42,
+   "tokens": 336,
+   "respuesta": "To determine the final cost of the grooming service after applying the discount, we need to follow these steps:\n\n1. Identify the original price of the grooming service.\n2. Calculate the amount of the "
+  },
+  {
+   "idx": 80,
+   "gold": 10.0,
+   "pred": 10.0,
+   "ok": true,
+   "latencia_s": 2.9,
+   "tokens": 382,
+   "respuesta": "To solve this problem, we need to follow these steps:\n\n1. Calculate how much water the two girls received.\n2. Add that amount to the amount the boy received.\n3. Subtract the total amount of water they"
+  },
+  {
+   "idx": 81,
+   "gold": 17.0,
+   "pred": 17.0,
+   "ok": true,
+   "latencia_s": 2.55,
+   "tokens": 375,
+   "respuesta": "To determine how many stickers Charlie has left, we need to follow each step carefully:\n\n1. **Initial Stickers:**\n   Charlie starts with 10 stickers.\n\n2. **Stickers Bought:**\n   Charlie buys 21 sticke"
+  },
+  {
+   "idx": 82,
+   "gold": 623.0,
+   "pred": 623.0,
+   "ok": true,
+   "latencia_s": 1.8,
+   "tokens": 279,
+   "respuesta": "To find out how much Alex weighs, we first need to calculate 4 times what Grace weighs:\n\\[ 4 \\times 125 = 500 \\text{ pounds} \\]\n\nSince Alex weighs 2 pounds less than this amount, we subtract 2 from th"
+  },
+  {
+   "idx": 83,
+   "gold": 600.0,
+   "pred": 600.0,
+   "ok": true,
+   "latencia_s": 2.93,
+   "tokens": 385,
+   "respuesta": "To find the total number of thorns, we need to multiply the number of roses per bush by the number of thorns on each rose and then multiply that result by the number of bushes.\n\n1. There are 25 roses "
+  },
+  {
+   "idx": 84,
+   "gold": 15.0,
+   "pred": 15.0,
+   "ok": true,
+   "latencia_s": 2.79,
+   "tokens": 360,
+   "respuesta": "Let's denote the number of wins as \\( W \\) and the number of losses as \\( L \\). According to the problem, we have two pieces of information:\n\n1. The total number of games played is 22.\n2. They won 8 m"
+  },
+  {
+   "idx": 85,
+   "gold": 44.0,
+   "pred": 176.0,
+   "ok": false,
+   "latencia_s": 2.56,
+   "tokens": 402,
+   "respuesta": "To determine the number of quilt blocks Gene has, we need to follow these steps:\n\n1. Calculate the total number of vacations Gene has taken.\n2. Determine how many rows of blocks each vacation correspo"
+  },
+  {
+   "idx": 86,
+   "gold": 22.0,
+   "pred": 22.0,
+   "ok": true,
+   "latencia_s": 2.83,
+   "tokens": 430,
+   "respuesta": "To determine how many times Greg's alarm rang today, we need to calculate the duration of each ringing and then sum them up.\n\n1. **First Ringing:**\n   - The first time the alarm went off was for 4 min"
+  },
+  {
+   "idx": 87,
+   "gold": 9360.0,
+   "pred": 9728.4,
+   "ok": false,
+   "latencia_s": 5.81,
+   "tokens": 694,
+   "respuesta": "To determine Sylvie's annual salary after three more years of service, we need to follow these steps:\n\n1. **Calculate the initial salary:**\n   The company pays each employee $600 per month.\n   \n2. **D"
+  },
+  {
+   "idx": 88,
+   "gold": 8000.0,
+   "pred": 8000.0,
+   "ok": true,
+   "latencia_s": 2.18,
+   "tokens": 326,
+   "respuesta": "Let \\( H \\) represent the number of copies that Harald sold.\nAccording to the problem, Marilyn sold 10 times as many copies as Harald:\n\\[ M = 10H \\]\n\nThe total number of copies sold by both is given a"
+  },
+  {
+   "idx": 89,
+   "gold": 24.0,
+   "pred": 18.0,
+   "ok": false,
+   "latencia_s": 1.83,
+   "tokens": 304,
+   "respuesta": "First, we need to find out how many guests actually come to the party. Since 1/4 of the invited guests don't show up, that means 3/4 do show up.\n\nSo, the number of guests who actually come is:\n\\[ \\fra"
+  },
+  {
+   "idx": 90,
+   "gold": 225.0,
+   "pred": 225.0,
+   "ok": true,
+   "latencia_s": 3.57,
+   "tokens": 498,
+   "respuesta": "To determine how many pounds of potato salad Ted needs to bring to the dinosaur picnic, we first calculate the amount each type of attendee will eat.\n\n1. **Calculate the total weight for adults:**\n   "
+  },
+  {
+   "idx": 91,
+   "gold": 28.0,
+   "pred": 28.0,
+   "ok": true,
+   "latencia_s": 4.3,
+   "tokens": 510,
+   "respuesta": "To find out how many pets Jan, Marcia, and Cindy have in total, we'll start by figuring out how many pets each person has individually.\n\n1. **Cindy's Pets:**\n   Cindy has 4 pets.\n   \n2. **Marcia's Pet"
+  },
+  {
+   "idx": 92,
+   "gold": 4.0,
+   "pred": 4.0,
+   "ok": true,
+   "latencia_s": 3.44,
+   "tokens": 459,
+   "respuesta": "Let's denote the ages of Emily's children as follows:\n- \\( A \\) for Amy,\n- \\( J \\) for Jackson,\n- \\( C \\) for Corey,\n- \\( I \\) for James.\n\nFrom the problem statement, we have the following information"
+  },
+  {
+   "idx": 93,
+   "gold": 36.0,
+   "pred": 3.8,
+   "ok": false,
+   "latencia_s": 5.74,
+   "tokens": 699,
+   "respuesta": "To determine how fast Gerald can run the 400-meter hurdles after improving his speed by 10%, we need to follow these steps:\n\n1. **Determine Lee's original running time:**\n   Lee runs the 400-meter hur"
+  },
+  {
+   "idx": 94,
+   "gold": 348.0,
+   "pred": 348.0,
+   "ok": true,
+   "latencia_s": 5.34,
+   "tokens": 614,
+   "respuesta": "To solve this problem, we need to break it down step by step.\n\n1. **Determine the number of dogs:**\n   The problem states that there are 60 dogs.\n   \n2. **Calculate the number of cats based on the rat"
+  },
+  {
+   "idx": 95,
+   "gold": 40.0,
+   "pred": 40.0,
+   "ok": true,
+   "latencia_s": 4.22,
+   "tokens": 520,
+   "respuesta": "To solve this problem, we need to follow these steps:\n\n1. Calculate the number of boys.\n2. Determine the total number of girls.\n3. Find out how many girls are in the Girl Scout.\n4. Subtract the number"
+  },
+  {
+   "idx": 96,
+   "gold": 3.0,
+   "pred": 3.0,
+   "ok": true,
+   "latencia_s": 3.24,
+   "tokens": 419,
+   "respuesta": "To determine how many more hours Harry slept compared to James, we first need to calculate the number of hours James slept. We know that James slept \\( \\frac{2}{3} \\) of the time that Harry slept.\n\nHa"
+  },
+  {
+   "idx": 97,
+   "gold": 12.0,
+   "pred": 6.0,
+   "ok": false,
+   "latencia_s": 2.67,
+   "tokens": 383,
+   "respuesta": "To solve this problem, we need to determine how many tomatoes were used in the process of making the sauce.\n\nFirstly, let's understand what happens when Freda cooks the tomatoes into sauce:\n- The volu"
+  },
+  {
+   "idx": 98,
+   "gold": 5.0,
+   "pred": 10.0,
+   "ok": false,
+   "latencia_s": 2.45,
+   "tokens": 407,
+   "respuesta": "Let's break down the problem step by step:\n\n1) Initially, there are 30 cars on the motorway.\n2) In the first 15 minutes of the traffic jam, some cars drive through. We don't know how many yet but let'"
+  },
+  {
+   "idx": 99,
+   "gold": 58.0,
+   "pred": 40.0,
+   "ok": false,
+   "latencia_s": 2.94,
+   "tokens": 429,
+   "respuesta": "To determine how many potted plants Mary will remain with after giving some away, we need to follow these steps:\n\n1. Calculate the total number of potted plants Mary currently has.\n2. Determine how ma"
+  },
+  {
+   "idx": 100,
+   "gold": 175.0,
+   "pred": 175.0,
+   "ok": true,
+   "latencia_s": 3.15,
+   "tokens": 471,
+   "respuesta": "To find out the total number of doorbell rings, we need to calculate the number of rings each person made and then add them all together.\n\n1. The first friend pressed the doorbell 20 times.\n   \\[\n   \\"
+  },
+  {
+   "idx": 101,
+   "gold": 6.0,
+   "pred": 4.0,
+   "ok": false,
+   "latencia_s": 1.99,
+   "tokens": 346,
+   "respuesta": "To determine the number of pages Solo needs to read each day, we first calculate the total number of pages he will read over the remaining four days. \n\n1. Calculate the total number of pages:\n   - Sci"
+  },
+  {
+   "idx": 102,
+   "gold": 26.0,
+   "pred": 27.0,
+   "ok": false,
+   "latencia_s": 3.73,
+   "tokens": 495,
+   "respuesta": "To determine how many glasses of water John drinks in a week, we need to break down his drinking habits by day of the week.\n\n1. **Weekdays (Monday through Friday):**\n   - John has one glass of water w"
+  },
+  {
+   "idx": 103,
+   "gold": 140.0,
+   "pred": 139.86,
+   "ok": false,
+   "latencia_s": 5.62,
+   "tokens": 660,
+   "respuesta": "To determine how long it will take for the fog bank to cover the entire city, we need to follow these steps:\n\n1. **Identify the total distance of the city:**\n   The city is 42 miles across from the oc"
+  },
+  {
+   "idx": 104,
+   "gold": 500.0,
+   "pred": 500.0,
+   "ok": true,
+   "latencia_s": 2.36,
+   "tokens": 348,
+   "respuesta": "Let's break down the problem step by step:\n\n1. Poppy starts with 1000 pieces.\n2. She places a quarter (1/4) of the pieces on the board:\n   \\[\n   \\frac{1}{4} \\times 1000 = 250\n   \\]\n3. This means she h"
+  },
+  {
+   "idx": 105,
+   "gold": 20.0,
+   "pred": 20.0,
+   "ok": true,
+   "latencia_s": 2.42,
+   "tokens": 336,
+   "respuesta": "To solve this problem, we need to follow these steps:\n\n1. Determine how many cookies Cody eats.\n2. Add the number of cookies Cody eats to the number of cookies Amir eats.\n\nFirst, let's find out how ma"
+  },
+  {
+   "idx": 106,
+   "gold": 72.0,
+   "pred": 360.0,
+   "ok": false,
+   "latencia_s": 4.0,
+   "tokens": 497,
+   "respuesta": "To find the total inner volume of all three boxes, we need to follow these steps:\n\n1. Calculate the outer dimensions of each box.\n2. Subtract the thickness of the walls from each dimension to get the "
+  },
+  {
+   "idx": 107,
+   "gold": 3.0,
+   "pred": 3.0,
+   "ok": true,
+   "latencia_s": 5.06,
+   "tokens": 662,
+   "respuesta": "To determine how many 30-minute episodes Frankie watched on Wednesday, we need to break down his total viewing time and subtract the known times for other days.\n\nFirst, let's convert all times into mi"
+  },
+  {
+   "idx": 108,
+   "gold": 50.0,
+   "pred": 50.0,
+   "ok": true,
+   "latencia_s": 2.56,
+   "tokens": 401,
+   "respuesta": "Let's denote the number of cookies Henry baked last year as \\( x \\).\n\nFirst, we know that Henry wants to make twice as many cookies this time as he did last year:\n\\[ 2x \\]\n\nNext, he realizes he actual"
+  },
+  {
+   "idx": 109,
+   "gold": 28.0,
+   "pred": 32.0,
+   "ok": false,
+   "latencia_s": 3.43,
+   "tokens": 468,
+   "respuesta": "To determine the total amount spent on gas and the cashback reward for buying 10 gallons of gas, we can follow these steps:\n\n1. Calculate the cost of the gas:\n   \\[\n   \\text{Cost of gas} = 10 \\text{ g"
+  },
+  {
+   "idx": 110,
+   "gold": 45.0,
+   "pred": 45.0,
+   "ok": true,
+   "latencia_s": 3.17,
+   "tokens": 462,
+   "respuesta": "To determine the average number of fruit roll-ups eaten by Marcell and Beatrice, we need to calculate the total number of roll-ups each person consumed and then find the average.\n\nFirst, let's calcula"
+  },
+  {
+   "idx": 111,
+   "gold": 16.0,
+   "pred": 9.6,
+   "ok": false,
+   "latencia_s": 4.54,
+   "tokens": 573,
+   "respuesta": "To solve this problem, we need to determine how long it takes Julia to row from where she is to the shore and then calculate the amount of water that has leaked into her boat.\n\nFirst, let's find out h"
+  },
+  {
+   "idx": 112,
+   "gold": 24.0,
+   "pred": 24.0,
+   "ok": true,
+   "latencia_s": 2.62,
+   "tokens": 390,
+   "respuesta": "To determine how many times the whiteboard is cleaned in a day, we need to follow these steps:\n\n1. Calculate the total number of lessons each teacher has per day.\n2. Determine the total number of less"
+  },
+  {
+   "idx": 113,
+   "gold": 25.0,
+   "pred": 25.0,
+   "ok": true,
+   "latencia_s": 2.25,
+   "tokens": 325,
+   "respuesta": "To determine how many flowers Ryan has after 15 days, we need to follow these steps:\n\n1. Calculate the total number of flowers Ryan plants over 15 days.\n2. Subtract the number of flowers that did not "
+  },
+  {
+   "idx": 114,
+   "gold": 6.0,
+   "pred": 6.0,
+   "ok": true,
+   "latencia_s": 3.22,
+   "tokens": 466,
+   "respuesta": "To solve this problem, we need to follow a step-by-step approach:\n\n1. **Determine the number of photographs that Brittany's phone can hold:**\n   - We know that Jamal's phone can hold 6 times more phot"
+  },
+  {
+   "idx": 115,
+   "gold": 90.0,
+   "pred": -10.0,
+   "ok": false,
+   "latencia_s": 4.95,
+   "tokens": 640,
+   "respuesta": "To determine Sasha's profit from selling the lumber, we need to follow these steps:\n\n1. Calculate the total cost of the lumber.\n2. Determine the total revenue from selling the lumber.\n3. Subtract the "
+  },
+  {
+   "idx": 116,
+   "gold": 42.0,
+   "pred": 7.0,
+   "ok": false,
+   "latencia_s": 5.82,
+   "tokens": 667,
+   "respuesta": "To solve this problem, we need to understand that the ratio given is between teaspoons of sugar (S) and cups of water (W), which can be written as S:W = 7:13.\n\nGiven:\n- Total teaspoons of sugar (S) = "
+  },
+  {
+   "idx": 117,
+   "gold": 360.0,
+   "pred": 360.0,
+   "ok": true,
+   "latencia_s": 2.01,
+   "tokens": 297,
+   "respuesta": "To determine how much John paid, we need to follow these steps:\n\n1. Calculate the total number of pairs of shoes John buys.\n   - He has 3 children and buys 2 pairs of shoes for each child.\n   \\[\n   3 "
+  },
+  {
+   "idx": 118,
+   "gold": 4.0,
+   "pred": 20.0,
+   "ok": false,
+   "latencia_s": 2.5,
+   "tokens": 383,
+   "respuesta": "To solve this problem, we need to determine how many containers were imported on the second day.\n\n1. First, calculate the total number of vehicles from the first day:\n   \\[\n   2 \\text{ containers} \\ti"
+  },
+  {
+   "idx": 119,
+   "gold": 95200.0,
+   "pred": 112857.7,
+   "ok": false,
+   "latencia_s": 4.51,
+   "tokens": 572,
+   "respuesta": "Let's denote Lylah's salary as \\( S \\).\n\nAdrien's initial salary was 30% higher than Lylah's. Therefore, his initial salary is:\n\\[ A = S + 0.3S = 1.3S \\]\n\nFour years later, Adrien's salary increased b"
+  },
+  {
+   "idx": 120,
+   "gold": 240.0,
+   "pred": 240.0,
+   "ok": true,
+   "latencia_s": 2.76,
+   "tokens": 373,
+   "respuesta": "To determine how many sheets of paper Miguel uses every month, we need to follow these steps:\n\n1. Calculate the number of sheets of paper Miguel uses in one week.\n2. Determine the number of weeks in a"
+  },
+  {
+   "idx": 121,
+   "gold": 27.0,
+   "pred": 27.0,
+   "ok": true,
+   "latencia_s": 3.76,
+   "tokens": 479,
+   "respuesta": "To find out how many fruits Morisette and Kael have in total, we need to calculate the number of each type of fruit that each person brought.\n\nFirst, let's determine how many apples Morisette brought:"
+  },
+  {
+   "idx": 122,
+   "gold": 48.0,
+   "pred": 35.0,
+   "ok": false,
+   "latencia_s": 2.89,
+   "tokens": 410,
+   "respuesta": "To determine how many hours Sadie slept in total over the course of the week, we need to break down her sleeping habits day by day.\n\nFirst, let's calculate the number of hours Sadie slept on Tuesday a"
+  },
+  {
+   "idx": 123,
+   "gold": 50.0,
+   "pred": 50.0,
+   "ok": true,
+   "latencia_s": 3.06,
+   "tokens": 406,
+   "respuesta": "To determine how many miles Rosie can run in 7 hours, we need to break down her running into two segments: the first segment where she runs at a constant speed and the second segment where her speed i"
+  },
+  {
+   "idx": 124,
+   "gold": 10.0,
+   "pred": 10.0,
+   "ok": true,
+   "latencia_s": 3.54,
+   "tokens": 478,
+   "respuesta": "To solve this problem, we need to determine how many letters Jennie initially had before putting stamps on them.\n\n1. **Identify the total number of letters needing stamps:**\n   The total number of let"
+  },
+  {
+   "idx": 125,
+   "gold": 10.0,
+   "pred": 10.0,
+   "ok": true,
+   "latencia_s": 2.56,
+   "tokens": 438,
+   "respuesta": "Let's denote the number of spoons Julia originally bought as \\( x \\).\n\nFirst, we know that Julia's husband gave her an additional package of 5 new spoons. So, the total number of spoons she had before"
+  },
+  {
+   "idx": 126,
+   "gold": 82.0,
+   "pred": 82.0,
+   "ok": true,
+   "latencia_s": 2.26,
+   "tokens": 349,
+   "respuesta": "To determine the total number of sausages Dylan bought, we need to follow these steps:\n\n1. Identify how many chicken sausages Dylan bought.\n2. Calculate how many fish sausages he bought.\n3. Add the tw"
+  },
+  {
+   "idx": 127,
+   "gold": 120.0,
+   "pred": 120.0,
+   "ok": true,
+   "latencia_s": 1.94,
+   "tokens": 299,
+   "respuesta": "To determine the total number of friends Lily and Amy have together, we need to follow these steps:\n\n1. Identify how many friends Lily has.\n   Lily has 50 friends.\n\n2. Determine how many friends Amy h"
+  },
+  {
+   "idx": 128,
+   "gold": 880.0,
+   "pred": 980.0,
+   "ok": false,
+   "latencia_s": 4.98,
+   "tokens": 626,
+   "respuesta": "To solve this problem, we need to determine the cost of each type of fruit based on the given information and then calculate the total cost for Dillon.\n\nFirst, let's find the cost of a watermelon. We "
+  },
+  {
+   "idx": 129,
+   "gold": 10000.0,
+   "pred": 10000.0,
+   "ok": true,
+   "latencia_s": 4.81,
+   "tokens": 582,
+   "respuesta": "To determine the hospital's profit, we need to calculate both its revenue and expenses.\n\n**Revenue:**\n- Each patient is seen for an average of 24 minutes.\n- The doctors charge $150 per hour.\n- There a"
+  },
+  {
+   "idx": 130,
+   "gold": 30.0,
+   "pred": 30.0,
+   "ok": true,
+   "latencia_s": 1.53,
+   "tokens": 281,
+   "respuesta": "Let's start by determining how many elves quit initially and how many remain.\n\nFirst, we know that a third of the elves quit:\n\\[\n\\frac{1}{3} \\times 60 = 20 \\text{ elves}\n\\]\nSo, after some elves quit, "
+  },
+  {
+   "idx": 131,
+   "gold": 940.0,
+   "pred": 940.0,
+   "ok": true,
+   "latencia_s": 3.17,
+   "tokens": 415,
+   "respuesta": "To find out how much Joseph spent over the two months, we first need to calculate the amount he spent in June by subtracting 60 from the amount he spent in May.\n\n1. Calculate the expenditure in June:\n"
+  },
+  {
+   "idx": 132,
+   "gold": 60.0,
+   "pred": 60.0,
+   "ok": true,
+   "latencia_s": 3.01,
+   "tokens": 424,
+   "respuesta": "To determine the total number of tickets used by Pam and Fred at the carnival, we need to break down the problem step by step.\n\n1. **Calculate the number of rides for each person:**\n   - Pam rode the "
+  },
+  {
+   "idx": 133,
+   "gold": 13.0,
+   "pred": 13.0,
+   "ok": true,
+   "latencia_s": 2.63,
+   "tokens": 373,
+   "respuesta": "To find out how many miles Walt walked on Wednesday, we need to follow these steps:\n\n1. Calculate the number of miles Walt walked on Tuesday.\n2. Add up the miles from Monday and Tuesday.\n3. Subtract t"
+  },
+  {
+   "idx": 134,
+   "gold": 720.0,
+   "pred": 180.0,
+   "ok": false,
+   "latencia_s": 1.93,
+   "tokens": 294,
+   "respuesta": "To determine how much Tom pays for car washes in a year, we need to follow these steps:\n\n1. Calculate the monthly cost of one car wash.\n2. Multiply the monthly cost by the number of months in a year.\n"
+  },
+  {
+   "idx": 135,
+   "gold": 40.0,
+   "pred": 40.0,
+   "ok": true,
+   "latencia_s": 2.93,
+   "tokens": 398,
+   "respuesta": "To determine how many video games Bobby has, we start by calculating how many video games Brian originally had and then adjust for the loss.\n\n1. **Calculate Brian's original number of video games:**\n "
+  },
+  {
+   "idx": 136,
+   "gold": 6.0,
+   "pred": 6.0,
+   "ok": true,
+   "latencia_s": 2.78,
+   "tokens": 387,
+   "respuesta": "To determine how many female Scottish unicorns there are, we need to follow these steps:\n\n1. **Find the total number of unicorns left:**\n   The problem states that there are currently 27 unicorns left"
+  },
+  {
+   "idx": 137,
+   "gold": 29.0,
+   "pred": 29.0,
+   "ok": true,
+   "latencia_s": 5.45,
+   "tokens": 665,
+   "respuesta": "Let's break down the costs step by step:\n\n1. **Subs:**\n   - Rory orders 2 subs.\n   - Each sub costs $7.50.\n\n   \\[\n   \\text{Total for subs} = 2 \\times \\$7.50 = \\$15.00\n   \\]\n\n2. **Chips:**\n   - Rory or"
+  },
+  {
+   "idx": 138,
+   "gold": 105.0,
+   "pred": 0.0,
+   "ok": false,
+   "latencia_s": 3.53,
+   "tokens": 487,
+   "respuesta": "To determine how many questions Mark left incomplete, we need to calculate the total number of questions he attempted in each test and then subtract that from the total number of questions in both tes"
+  },
+  {
+   "idx": 139,
+   "gold": 70.0,
+   "pred": 70.0,
+   "ok": true,
+   "latencia_s": 1.8,
+   "tokens": 298,
+   "respuesta": "Let's denote the number of blue gumballs by \\( B \\) and the number of pink gumballs by \\( P \\).\n\nAccording to the problem, we have:\n\\[ P = 4B + 22 \\]\n\nWe also know that the number of blue gumballs is "
+  },
+  {
+   "idx": 140,
+   "gold": 20.0,
+   "pred": 20.0,
+   "ok": true,
+   "latencia_s": 3.31,
+   "tokens": 431,
+   "respuesta": "To determine what percentage of the cars are semi-automatic, we first need to find out how many semi-automatic cars there are. We know that there are 20 total cars, 12 of which are automatic, and 4 of"
+  },
+  {
+   "idx": 141,
+   "gold": 400.0,
+   "pred": 400.0,
+   "ok": true,
+   "latencia_s": 4.55,
+   "tokens": 546,
+   "respuesta": "Let's denote:\n- \\( W \\) as the number of worker bees,\n- \\( B \\) as the number of baby bees,\n- \\( Q \\) as the number of queens.\n\nFrom the problem, we know:\n1. There are twice as many worker bees as bab"
+  },
+  {
+   "idx": 142,
+   "gold": 140.0,
+   "pred": 140.0,
+   "ok": true,
+   "latencia_s": 2.58,
+   "tokens": 368,
+   "respuesta": "To determine how much money Jordan would earn in one week if he spent his video game time working, we need to follow these steps:\n\n1. Calculate the total number of hours Jordan plays video games in on"
+  },
+  {
+   "idx": 143,
+   "gold": 16.0,
+   "pred": 15.4,
+   "ok": false,
+   "latencia_s": 3.57,
+   "tokens": 472,
+   "respuesta": "To find the total cost of everything John bought including taxes, we need to follow these steps:\n\n1. Calculate the total cost of food items.\n2. Calculate the total cost of non-food items before tax.\n3"
+  },
+  {
+   "idx": 144,
+   "gold": 20.0,
+   "pred": 1647.0,
+   "ok": false,
+   "latencia_s": 4.35,
+   "tokens": 612,
+   "respuesta": "To calculate Kim's weekly profit, we need to first determine his total expenses and then subtract it from his total income.\n\n1. **Calculate Total Income:**\n   - Kim has 3 clients.\n   - Each client is "
+  },
+  {
+   "idx": 145,
+   "gold": 4000.0,
+   "pred": 400.0,
+   "ok": false,
+   "latencia_s": 3.22,
+   "tokens": 420,
+   "respuesta": "To determine how many pineapples John can harvest in a year, we need to follow these steps:\n\n1. Calculate the total number of pineapples harvested per hectare.\n2. Determine how many times John can har"
+  },
+  {
+   "idx": 146,
+   "gold": 2125.0,
+   "pred": 2125.0,
+   "ok": true,
+   "latencia_s": 3.4,
+   "tokens": 462,
+   "respuesta": "To determine how many Lego pieces Johnny picks up, we need to follow these steps:\n\n1. Identify the number of pieces in each box.\n2. Calculate the total number of pieces by summing the pieces from all "
+  },
+  {
+   "idx": 147,
+   "gold": 75.0,
+   "pred": 6.0,
+   "ok": false,
+   "latencia_s": 3.21,
+   "tokens": 492,
+   "respuesta": "Let's break down the problem step by step:\n\n1. **First 6 Hours:**\n   - Bees leave: 30 bees.\n   \n2. **Next 6 Hours:**\n   - Bees that left return: \\( \\frac{1}{2} \\times 30 = 15 \\) bees.\n\n3. **Second Set"
+  },
+  {
+   "idx": 148,
+   "gold": 30.0,
+   "pred": 30.0,
+   "ok": true,
+   "latencia_s": 2.68,
+   "tokens": 395,
+   "respuesta": "To determine how much money Brittany's mom gave the cashier, we need to follow these steps:\n\n1. Calculate the total cost of one child ticket and one adult ticket.\n2. Determine the amount of money give"
+  },
+  {
+   "idx": 149,
+   "gold": 16.0,
+   "pred": 16.0,
+   "ok": true,
+   "latencia_s": 2.89,
+   "tokens": 385,
+   "respuesta": "To determine how many Facebook friends James has, we need to follow these steps:\n\n1. Identify the number of Facebook friends Dorothy has.\n2. Use this information to find out how many Facebook friends "
+  },
+  {
+   "idx": 150,
+   "gold": 4.0,
+   "pred": 3.84,
+   "ok": false,
+   "latencia_s": 5.16,
+   "tokens": 638,
+   "respuesta": "To determine who will finish first and by how much time they will wait for each other, we need to calculate the time it takes for each of them to reach home from school.\n\nFirst, let's convert Steve's "
+  },
+  {
+   "idx": 151,
+   "gold": 5.0,
+   "pred": 5.0,
+   "ok": true,
+   "latencia_s": 4.48,
+   "tokens": 584,
+   "respuesta": "To determine how much Shawnda made from inflating the tires, we need to calculate the total revenue generated from each type of tire and then sum these amounts.\n\n1. **Revenue from bicycle tires:**\n   "
+  },
+  {
+   "idx": 152,
+   "gold": 4.0,
+   "pred": 4.0,
+   "ok": true,
+   "latencia_s": 2.51,
+   "tokens": 351,
+   "respuesta": "To determine how much change Carl receives, we need to follow these steps:\n\n1. Calculate the total number of cookies Carl buys.\n2. Determine the total cost of the cookies.\n3. Subtract the total cost f"
+  },
+  {
+   "idx": 153,
+   "gold": 48.0,
+   "pred": 3.0,
+   "ok": false,
+   "latencia_s": 5.93,
+   "tokens": 718,
+   "respuesta": "Let's denote the total number of fries in the pack as \\( x \\).\n\n1. **Seagull steals half the amount of fries that Dave ate:**\n   - Dave ate 14 fries.\n   - The seagull stole half of those, which is:\n  "
+  },
+  {
+   "idx": 154,
+   "gold": 272.0,
+   "pred": 112.0,
+   "ok": false,
+   "latencia_s": 3.52,
+   "tokens": 471,
+   "respuesta": "To determine the total number of hours Kimo spends attending classes in one semester, we need to calculate his weekly class time and then multiply by the number of weeks in a semester.\n\nFirst, let's b"
+  },
+  {
+   "idx": 155,
+   "gold": 280.0,
+   "pred": 280.0,
+   "ok": true,
+   "latencia_s": 4.04,
+   "tokens": 533,
+   "respuesta": "To find out how long all of Bill's baked goods are when put end-to-end, we need to calculate the total length for each type of item separately and then add them together.\n\n1. **Rolls:**\n   - Number of"
+  },
+  {
+   "idx": 156,
+   "gold": 1400.0,
+   "pred": 1400.0,
+   "ok": true,
+   "latencia_s": 2.13,
+   "tokens": 352,
+   "respuesta": "To determine how many bananas the zookeeper needs to order for 2 months, we first calculate the total number of bananas needed per month.\n\n- The monkeys need 200 bananas per month.\n- The gorillas need"
+  },
+  {
+   "idx": 157,
+   "gold": 80.0,
+   "pred": 590.0,
+   "ok": false,
+   "latencia_s": 5.97,
+   "tokens": 711,
+   "respuesta": "To determine how far each runner runs, we need to calculate the distance for both Blake and Kelly.\n\nFirst, let's calculate the distance that Blake runs:\n- The field is 100 yards long.\n- Blake runs bac"
+  },
+  {
+   "idx": 158,
+   "gold": 34.0,
+   "pred": 34.0,
+   "ok": true,
+   "latencia_s": 1.68,
+   "tokens": 286,
+   "respuesta": "To find out how much Raphael spent in total, we need to calculate the cost of each item he bought and then add them together.\n\n1. The cost of pens: 4 pens * $1.5 per pen = $6.\n2. The cost of notebooks"
+  },
+  {
+   "idx": 159,
+   "gold": 15.0,
+   "pred": 15.0,
+   "ok": true,
+   "latencia_s": 1.91,
+   "tokens": 320,
+   "respuesta": "To determine how many tadpoles Finn can still see in the pond, we need to follow these steps:\n\n1. Start with the initial number of tadpoles Finn saw:\n   \\[\n   11 \\text{ tadpoles}\n   \\]\n\n2. Add the num"
+  },
+  {
+   "idx": 160,
+   "gold": 16.0,
+   "pred": 16.0,
+   "ok": true,
+   "latencia_s": 4.12,
+   "tokens": 508,
+   "respuesta": "To find the tank's water depth on Wednesday, we need to follow these steps:\n\n1. Determine the water depth on Tuesday.\n2. Calculate the water depth on Wednesday based on Tuesday's depth.\n\n**Step 1: Wat"
+  },
+  {
+   "idx": 161,
+   "gold": 32.0,
+   "pred": 32.0,
+   "ok": true,
+   "latencia_s": 3.87,
+   "tokens": 514,
+   "respuesta": "To find the total number of fish that Anakin and Locsin caught, we need to calculate the number of each type of fish each person caught and then add them together.\n\nFirst, let's determine how many fis"
+  },
+  {
+   "idx": 162,
+   "gold": 92.0,
+   "pred": 72.0,
+   "ok": false,
+   "latencia_s": 5.82,
+   "tokens": 657,
+   "respuesta": "To determine the cost of a bag of marbles after 36 months, we need to follow these steps:\n\n1. **Identify the initial cost and the rate of increase:**\n   - Initial cost = $20\n   - Increase rate per two"
+  },
+  {
+   "idx": 163,
+   "gold": 50.0,
+   "pred": 54.0,
+   "ok": false,
+   "latencia_s": 3.48,
+   "tokens": 464,
+   "respuesta": "To solve this problem, we need to determine the value of each toy based on the given information.\n\n1. **Determine the value of a doll:**\n   - We know that the doll costs as much as 3 action figures an"
+  },
+  {
+   "idx": 164,
+   "gold": 15.0,
+   "pred": 105.0,
+   "ok": false,
+   "latencia_s": 2.99,
+   "tokens": 427,
+   "respuesta": "To determine how much more money Jackie will have if she hires an accountant instead of doing her taxes herself, we need to calculate the difference between the two options.\n\nFirst, let's define the v"
+  },
+  {
+   "idx": 165,
+   "gold": 77.0,
+   "pred": 77.0,
+   "ok": true,
+   "latencia_s": 2.49,
+   "tokens": 427,
+   "respuesta": "To determine how much money Elvira will have left for her clothing, we need to follow these steps:\n\n1. Calculate the total cost of all the accessories.\n2. Subtract this total from her budget.\n\nFirst, "
+  },
+  {
+   "idx": 166,
+   "gold": 5.0,
+   "pred": 5.0,
+   "ok": true,
+   "latencia_s": 2.48,
+   "tokens": 374,
+   "respuesta": "To determine how many times Sandra has to babysit in order to collect enough eggs for the 15 Spanish flans, we can follow these steps:\n\n1. **Determine the total number of eggs needed:**\n   Each Spanis"
+  },
+  {
+   "idx": 167,
+   "gold": 16.0,
+   "pred": 16.0,
+   "ok": true,
+   "latencia_s": 3.04,
+   "tokens": 388,
+   "respuesta": "Let's denote Seth's current age as \\( S \\) and Brooke's current age as \\( B \\).\n\nFrom the problem statement:\n1. Seth is twice as old as Brooke: \n   \\[\n   S = 2B\n   \\]\n\n2. In 2 years, the sum of their "
+  },
+  {
+   "idx": 168,
+   "gold": 18.0,
+   "pred": 18.0,
+   "ok": true,
+   "latencia_s": 2.52,
+   "tokens": 344,
+   "respuesta": "To solve this problem, we need to determine how much money Jimmy has based on the information given about his relationship with Ethel's amount of money.\n\n1. We know that Ethel has $8.\n2. The statement"
+  },
+  {
+   "idx": 169,
+   "gold": 120.0,
+   "pred": 120.0,
+   "ok": true,
+   "latencia_s": 3.01,
+   "tokens": 389,
+   "respuesta": "To determine how many miles Pancho walks in a week, we need to break down his weekly walking into two parts: the weekdays and the weekend.\n\nFirst, let's calculate the total distance Pancho walks on th"
+  },
+  {
+   "idx": 170,
+   "gold": 150.0,
+   "pred": 150.0,
+   "ok": true,
+   "latencia_s": 4.77,
+   "tokens": 573,
+   "respuesta": "To determine the total cost of each uniform, we need to calculate the individual costs of the hat, jacket, and pants, and then sum these amounts.\n\n1. **Cost of the Hat:**\n   The cost of the hat is giv"
+  },
+  {
+   "idx": 171,
+   "gold": 1210.0,
+   "pred": 1210.0,
+   "ok": true,
+   "latencia_s": 3.11,
+   "tokens": 424,
+   "respuesta": "To find out how many legs Jake sees total, we need to calculate the number of legs for each type of creature he encounters and then add them together.\n\nFirst, let's calculate the number of legs from t"
+  },
+  {
+   "idx": 172,
+   "gold": 51.0,
+   "pred": 40.0,
+   "ok": false,
+   "latencia_s": 3.49,
+   "tokens": 457,
+   "respuesta": "Let's break down the information given:\n\n1. Sally Forty-two (S42) is 8 years old.\n2. Sally Thirtysix (S36) is the same as S42, so S36 = 8.\n3. Granny Red (GR) is two times as old as Sally Four (SF), an"
+  },
+  {
+   "idx": 173,
+   "gold": 18000.0,
+   "pred": 6000.0,
+   "ok": false,
+   "latencia_s": 2.4,
+   "tokens": 379,
+   "respuesta": "To find out how much Jessica pays each month, we first need to calculate what 50% of each minimum payment would be.\n\nFor her student loans: \n\\( 300 \\times 0.5 = $150 \\)\n\nFor her credit card:\n\\( 200 \\t"
+  },
+  {
+   "idx": 174,
+   "gold": 95.0,
+   "pred": 95.0,
+   "ok": true,
+   "latencia_s": 3.44,
+   "tokens": 499,
+   "respuesta": "To determine how long it will take Billy to prepare all 60 potatoes, we need to calculate the total time required for both peeling and cutting each potato.\n\nFirst, let's find out how much time it take"
+  },
+  {
+   "idx": 175,
+   "gold": 15.0,
+   "pred": 7.0,
+   "ok": false,
+   "latencia_s": 6.02,
+   "tokens": 680,
+   "respuesta": "To solve this problem, we need to determine the cost of lemons based on the information provided.\n\n1. **Determine Revenue:**\n   - They sell each glass for $0.50.\n   - They make 20 glasses per gallon.\n"
+  },
+  {
+   "idx": 176,
+   "gold": 100.0,
+   "pred": 100.0,
+   "ok": true,
+   "latencia_s": 2.95,
+   "tokens": 401,
+   "respuesta": "To determine the number of girls on the Chinese team, we need to follow these steps:\n\n1. Calculate the total number of Asians in the race.\n2. Determine the number of Chinese participants by subtractin"
+  },
+  {
+   "idx": 177,
+   "gold": 350.0,
+   "pred": 350.0,
+   "ok": true,
+   "latencia_s": 4.7,
+   "tokens": 608,
+   "respuesta": "To determine how much money Zaid will have left after all the expenses and donations, we need to follow each step carefully.\n\n1. **Calculate the amount spent on rent:**\n   \\[\n   \\text{Rent} = \\frac{1}"
+  },
+  {
+   "idx": 178,
+   "gold": 122.0,
+   "pred": 122.0,
+   "ok": true,
+   "latencia_s": 3.1,
+   "tokens": 409,
+   "respuesta": "To find out how many crabs Rani and Monica have, we need to first determine how many each person has individually.\n\n1. **Determine Bo's Crabs:**\n   We are given that Bo has 40 crabs.\n   \\[\n   B = 40\n "
+  },
+  {
+   "idx": 179,
+   "gold": 130.0,
+   "pred": 130.0,
+   "ok": true,
+   "latencia_s": 2.87,
+   "tokens": 394,
+   "respuesta": "To determine how much Lloyd earned over the first two weeks, we need to calculate his earnings for each week separately and then sum them up.\n\nFirst, let's calculate his earnings for the first week:\n-"
+  },
+  {
+   "idx": 180,
+   "gold": 20.0,
+   "pred": 20.0,
+   "ok": true,
+   "latencia_s": 3.83,
+   "tokens": 487,
+   "respuesta": "To determine how many votes the losing candidate received, we start by calculating the number of votes the winning candidate obtained.\n\nThe problem states that the winner received \\( \\frac{3}{4} \\) of"
+  },
+  {
+   "idx": 181,
+   "gold": 160.0,
+   "pred": 5.0,
+   "ok": false,
+   "latencia_s": 2.05,
+   "tokens": 367,
+   "respuesta": "Let's denote the number of white carnations as \\( C \\). According to the problem:\n\n- The number of pink calla lilies is 200.\n- This number is five times the number of white carnations: \n\\[ 200 = 5C \\]"
+  },
+  {
+   "idx": 182,
+   "gold": 23.0,
+   "pred": 12.0,
+   "ok": false,
+   "latencia_s": 5.85,
+   "tokens": 651,
+   "respuesta": "To solve this problem, we need to set up equations based on the information given and then solve those equations step by step.\n\nLet's start with the first piece of information:\n1. \"Jean is two years o"
+  },
+  {
+   "idx": 183,
+   "gold": 2.0,
+   "pred": 22.0,
+   "ok": false,
+   "latencia_s": 3.96,
+   "tokens": 581,
+   "respuesta": "To determine how much time the faster team will have over the slower team, we need to calculate the total time for both teams and find the difference.\n\nFirst, let's calculate the total time for the fa"
+  },
+  {
+   "idx": 184,
+   "gold": 25.0,
+   "pred": 25.0,
+   "ok": true,
+   "latencia_s": 4.91,
+   "tokens": 574,
+   "respuesta": "To determine how much more likely it is for Jerry to roll a number greater than 3 compared to rolling two even numbers in a row, we need to calculate the probabilities of each event and then find the "
+  },
+  {
+   "idx": 185,
+   "gold": 30.0,
+   "pred": 30.0,
+   "ok": true,
+   "latencia_s": 2.27,
+   "tokens": 335,
+   "respuesta": "To find out how many apples Jenna and her mother picked in total, we first need to determine how many apples Jenna picked.\n\nJenna picked half as many apples as her mother. Since her mother picked 20 a"
+  },
+  {
+   "idx": 186,
+   "gold": 5.0,
+   "pred": 122.0,
+   "ok": false,
+   "latencia_s": 5.74,
+   "tokens": 731,
+   "respuesta": "To solve this problem, we need to determine the number of rats and then find out how many rats are in each cage.\n\nFirst, let's denote:\n- The number of cages for rats as \\( R \\).\n- The number of hamste"
+  },
+  {
+   "idx": 187,
+   "gold": 106.0,
+   "pred": 10.0,
+   "ok": false,
+   "latencia_s": 5.74,
+   "tokens": 655,
+   "respuesta": "To solve this problem, we need to calculate the amount that will accumulate over time due to the monthly interest rate and then subtract that from the original $100.\n\nFirst, let's find out what the to"
+  },
+  {
+   "idx": 188,
+   "gold": 50.0,
+   "pred": 15.0,
+   "ok": false,
+   "latencia_s": 3.94,
+   "tokens": 518,
+   "respuesta": "To determine how many bags of wheat the trader sold, we need to follow these steps:\n\n1. **Calculate Total Cost for Transportation:**\n   The cost to transport one bag is $2 per bag.\n   \n   \\[\n   \\text{"
+  },
+  {
+   "idx": 189,
+   "gold": 34.0,
+   "pred": 30.67,
+   "ok": false,
+   "latencia_s": 3.49,
+   "tokens": 468,
+   "respuesta": "To determine how much each friend paid, we need to follow these steps:\n\n1. Calculate the total cost of the tickets.\n2. Determine the cost of food.\n3. Calculate the total cost of the rides.\n4. Sum up a"
+  },
+  {
+   "idx": 190,
+   "gold": 360.0,
+   "pred": 360.0,
+   "ok": true,
+   "latencia_s": 2.39,
+   "tokens": 336,
+   "respuesta": "To determine how many peaches John collects, we need to follow these steps:\n\n1. Identify the total time John spends collecting peaches in minutes.\n   - John works for 3 hours.\n\n2. Convert the total ti"
+  },
+  {
+   "idx": 191,
+   "gold": 5.0,
+   "pred": 5.0,
+   "ok": true,
+   "latencia_s": 2.24,
+   "tokens": 323,
+   "respuesta": "To determine how many pounds of insects the entire flock needs per day, we can follow these steps:\n\n1. Calculate the total amount of insects needed for all the ducks in one week.\n2. Convert that weekl"
+  },
+  {
+   "idx": 192,
+   "gold": 91.0,
+   "pred": 110.0,
+   "ok": false,
+   "latencia_s": 4.99,
+   "tokens": 588,
+   "respuesta": "To determine how many trees Tom has left after 10 years, we need to follow these steps:\n\n1. Calculate the net change in the number of trees each year.\n2. Determine the total number of trees chopped do"
+  },
+  {
+   "idx": 193,
+   "gold": 24.0,
+   "pred": 12.0,
+   "ok": false,
+   "latencia_s": 3.45,
+   "tokens": 524,
+   "respuesta": "To determine how many more pink plastic flamingos are out than white ones at noon on Sunday, we need to follow each step of the prank and calculate accordingly.\n\n1. **Initial Placement:**\n   On Friday"
+  },
+  {
+   "idx": 194,
+   "gold": 10.0,
+   "pred": 10.0,
+   "ok": true,
+   "latencia_s": 2.36,
+   "tokens": 345,
+   "respuesta": "To determine how much change Violetta will get, we need to follow these steps:\n\n1. Calculate the total cost of the crayons.\n2. Subtract the amount of money Violetta has from the total cost.\n\nFirst, le"
+  },
+  {
+   "idx": 195,
+   "gold": 12.0,
+   "pred": 12.0,
+   "ok": true,
+   "latencia_s": 1.66,
+   "tokens": 276,
+   "respuesta": "Let's break down the problem:\n\n1) We know that a pencil costs $1.20.\n   Therefore, a pen costs as much as a pencil and eraser combined.\n\n2) A pencil costs $1.20\n   An eraser costs $0.30\n\n3) The cost o"
+  },
+  {
+   "idx": 196,
+   "gold": 120.0,
+   "pred": 120.0,
+   "ok": true,
+   "latencia_s": 2.63,
+   "tokens": 359,
+   "respuesta": "To determine how many pounds of carrots will not be used, we need to follow these steps:\n\n1. Calculate the total amount of carrots that will be distributed.\n2. Subtract this amount from the initial to"
+  },
+  {
+   "idx": 197,
+   "gold": 6277.0,
+   "pred": 6277.0,
+   "ok": true,
+   "latencia_s": 1.69,
+   "tokens": 289,
+   "respuesta": "To find out how many children live in Soda, we first need to determine the total number of adults by adding the number of men and women together:\n\n8417 (men) + 9092 (women) = 17509 (adults)\n\nNow that "
+  },
+  {
+   "idx": 198,
+   "gold": 320.0,
+   "pred": 320.0,
+   "ok": true,
+   "latencia_s": 4.72,
+   "tokens": 587,
+   "respuesta": "To determine how many Pokemon cards Elaine has in total, we need to follow each step of her collection process.\n\n1. **Initial Collection:**\n   Elaine initially had 20 Pokemon cards.\n   \\[\n   \\text{Ini"
+  },
+  {
+   "idx": 199,
+   "gold": 7500.0,
+   "pred": 7500.0,
+   "ok": true,
+   "latencia_s": 3.88,
+   "tokens": 522,
+   "respuesta": "To determine how much Mark makes in a week, we need to follow these steps:\n\n1. Identify the payment rate for Publisher B.\n2. Calculate the total payment from Publisher A.\n3. Determine the total paymen"
+  }
+ ]
+}

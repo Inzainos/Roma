@@ -100,6 +100,21 @@ scoring determinista sin judge LLM. Resultados con los GGUF mergeados:
 ¹ tras corrección de checker documentada (too-02: "no hay" = negación válida).
 Evidencia: `examen20_v2_resultados.json`.
 
+### Evaluaciones opcionales 2026-12-21 (cierre de inventario)
+
+**Pokémon eval de `roma-v2:qwen7b`** (26 tests): 19% con prompt Pokémon corto,
+27% con prompt Roma embebido. Decks/meta 0/6 — esperado, v2 no se entrenó con
+datos Pokémon. Su fortaleza es disciplina (95% examen20). Router validado:
+cada modelo en su nicho (Pokémon → `roma-fractal-lora:merged`, disciplina →
+`roma-v2:qwen7b`).
+
+**GSM8K local de `roma-v2:gsm8k`** (bucket `inzainos/gsm8k-bucket`, template
+inspect-ai `\boxed{}`, primeras 200 del test): **67.0%** vs Colab 45%/39%.
+El delta es de PROTOCOLO, no del modelo: Colab truncaba razonamiento con
+~200-256 tokens (media local: 465) y su parser generaba artefactos.
+Adapter sano, merge preservado. Latencia 3.4s/pregunta.
+Evidencia: `benchmark_gsm8k_local_resultados.json`.
+
 ## Tests
 `pytest tests/ -q` — 42/42 con el panal presente. Sin panal en la
 máquina, los 2 tests de Honeycomb se saltan declarados (skip), no

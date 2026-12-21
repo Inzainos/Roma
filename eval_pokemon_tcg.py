@@ -673,7 +673,8 @@ Responde en español latino mexicano, breve y exacto. Piensa paso a paso."""
         ]
     }
 
-    output_path = Path("/home/deamon/Roma/eval_pokemon_tcg_results.json")
+    import os as _os
+    output_path = Path(_os.environ.get("ROMA_EVAL_OUT", "/home/deamon/Roma/eval_pokemon_tcg_results.json"))
     output_path.write_text(json.dumps(output, ensure_ascii=False, indent=2))
     print(f"\n💾 Resultados guardados en: {output_path}")
 

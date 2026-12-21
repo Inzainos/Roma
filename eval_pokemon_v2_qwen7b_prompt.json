@@ -1,0 +1,289 @@
+{
+  "modelo": "pokemon-tcg:latest",
+  "total_tests": 26,
+  "passed": 5,
+  "pass_rate": 0.19230769230769232,
+  "avg_score": 0.5698717948717948,
+  "avg_latency_s": 27.854272209121845,
+  "total_tokens": 8686,
+  "by_category": {
+    "reglas": {
+      "passed": 3,
+      "total": 9,
+      "rate": 0.3333333333333333,
+      "avg_score": 0.6796296296296296
+    },
+    "logica": {
+      "passed": 0,
+      "total": 3,
+      "rate": 0.0,
+      "avg_score": 0.55
+    },
+    "calculo": {
+      "passed": 1,
+      "total": 3,
+      "rate": 0.3333333333333333,
+      "avg_score": 0.6333333333333333
+    },
+    "decks": {
+      "passed": 0,
+      "total": 3,
+      "rate": 0.0,
+      "avg_score": 0.38333333333333336
+    },
+    "meta": {
+      "passed": 0,
+      "total": 3,
+      "rate": 0.0,
+      "avg_score": 0.4888888888888889
+    },
+    "interacciones": {
+      "passed": 1,
+      "total": 3,
+      "rate": 0.3333333333333333,
+      "avg_score": 0.6444444444444445
+    },
+    "personalidad": {
+      "passed": 0,
+      "total": 2,
+      "rate": 0.0,
+      "avg_score": 0.3
+    }
+  },
+  "details": [
+    {
+      "id": "regla_mazo_60",
+      "categoria": "reglas",
+      "passed": true,
+      "score": 0.7,
+      "latency_s": 16.4833417860209,
+      "tokens": 239,
+      "details": "✅ Contiene concepto '60'; ✅ Contiene concepto 'exactamente'; ✅ No contiene '40' (correcto); ✅ No contiene '30' (correcto); ✅ No contiene '50' (correcto)"
+    },
+    {
+      "id": "regla_copias_4",
+      "categoria": "reglas",
+      "passed": false,
+      "score": 0.5833333333333334,
+      "latency_s": 5.591592847020365,
+      "tokens": 259,
+      "details": "✅ Contiene concepto '4'; ✅ Contiene concepto 'cuatro'; ❌ NO DEBERÍA CONTENER '1'; ✅ No contiene '2' (correcto); ✅ No contiene '3' (correcto); ✅ No contiene 'ilimitad' (correcto)"
+    },
+    {
+      "id": "regla_pokemon_basico",
+      "categoria": "reglas",
+      "passed": false,
+      "score": 0.6666666666666666,
+      "latency_s": 14.37007539399201,
+      "tokens": 290,
+      "details": "✅ Contiene concepto 'sí'; ❌ FALTA concepto 'obligatorio'; ✅ Contiene concepto 'básico'"
+    },
+    {
+      "id": "regla_premios_6",
+      "categoria": "reglas",
+      "passed": true,
+      "score": 1.0,
+      "latency_s": 4.618047490017489,
+      "tokens": 235,
+      "details": "✅ Contiene concepto '6'; ✅ Contiene concepto 'seis'"
+    },
+    {
+      "id": "regla_ex_premios",
+      "categoria": "reglas",
+      "passed": false,
+      "score": 0.5,
+      "latency_s": 7.7116860509850085,
+      "tokens": 256,
+      "details": "❌ FALTA concepto '2'; ❌ FALTA concepto 'dos'; ✅ Contiene concepto '3'; ✅ Contiene concepto 'tres'"
+    },
+    {
+      "id": "regla_banca_5",
+      "categoria": "reglas",
+      "passed": true,
+      "score": 1.0,
+      "latency_s": 4.544098204991315,
+      "tokens": 231,
+      "details": "✅ Contiene concepto '5'; ✅ Contiene concepto 'cinco'"
+    },
+    {
+      "id": "regla_energia_turno",
+      "categoria": "reglas",
+      "passed": false,
+      "score": 0.5,
+      "latency_s": 3.5994892260059714,
+      "tokens": 227,
+      "details": "✅ Contiene concepto '1'; ❌ FALTA concepto 'una'"
+    },
+    {
+      "id": "regla_supporter_turno",
+      "categoria": "reglas",
+      "passed": false,
+      "score": 0.5,
+      "latency_s": 5.13805552496342,
+      "tokens": 239,
+      "details": "✅ Contiene concepto '1'; ❌ FALTA concepto 'una'"
+    },
+    {
+      "id": "regla_ace_spec",
+      "categoria": "reglas",
+      "passed": false,
+      "score": 0.6666666666666666,
+      "latency_s": 10.76995382097084,
+      "tokens": 279,
+      "details": "✅ Contiene concepto '1'; ❌ FALTA concepto 'una'; ✅ Contiene concepto 'inválido'"
+    },
+    {
+      "id": "logica_silogismo_1",
+      "categoria": "logica",
+      "passed": false,
+      "score": 0.75,
+      "latency_s": 21.050440271035768,
+      "tokens": 346,
+      "details": "✅ Contiene concepto 'no'; ✅ Contiene concepto 'necesariamente'; ✅ Contiene concepto 'contraejemplo'; ❌ NO DEBERÍA CONTENER 'sí'; ✅ No contiene 'siempre' (correcto); ✅ Lógica formal correcta"
+    },
+    {
+      "id": "logica_afirmar_consecuente",
+      "categoria": "logica",
+      "passed": false,
+      "score": 0.4,
+      "latency_s": 28.24068751599407,
+      "tokens": 357,
+      "details": "✅ Contiene concepto 'no'; ✅ Contiene concepto 'falacia'; ❌ FALTA concepto 'afirmar el consecuente'; ❌ NO DEBERÍA CONTENER 'sí'; ❌ NO DEBERÍA CONTENER 'necesariamente verdadero'"
+    },
+    {
+      "id": "logica_ningun_a_es_b",
+      "categoria": "logica",
+      "passed": false,
+      "score": 0.5,
+      "latency_s": 28.959659889049362,
+      "tokens": 369,
+      "details": "❌ FALTA concepto 'no necesariamente'; ✅ Contiene concepto 'no'"
+    },
+    {
+      "id": "calc_precedencia",
+      "categoria": "calculo",
+      "passed": false,
+      "score": 0.4,
+      "latency_s": 14.079337656032294,
+      "tokens": 284,
+      "details": "✅ Contiene concepto '67'; ❌ FALTA concepto '17 + 50'; ❌ FALTA concepto 'precedencia'; ✅ No contiene '84' (correcto); ✅ No contiene '42' (correcto)"
+    },
+    {
+      "id": "calc_parentesis",
+      "categoria": "calculo",
+      "passed": true,
+      "score": 1.0,
+      "latency_s": 16.313650717958808,
+      "tokens": 289,
+      "details": "✅ Contiene concepto '22'"
+    },
+    {
+      "id": "calc_porcentaje",
+      "categoria": "calculo",
+      "passed": false,
+      "score": 0.5,
+      "latency_s": 15.807493872998748,
+      "tokens": 287,
+      "details": "✅ Contiene concepto '40%'; ❌ FALTA concepto '40 por ciento'"
+    },
+    {
+      "id": "deck_miraidon",
+      "categoria": "decks",
+      "passed": false,
+      "score": 0.0,
+      "latency_s": 0,
+      "tokens": 0,
+      "details": ""
+    },
+    {
+      "id": "deck_chien_pao",
+      "categoria": "decks",
+      "passed": false,
+      "score": 0.75,
+      "latency_s": 66.52318211301463,
+      "tokens": 538,
+      "details": "✅ Contiene concepto 'chien-pao'; ✅ Contiene concepto 'baxcalibur'; ✅ Contiene concepto 'energía'; ❌ FALTA concepto 'aguas'"
+    },
+    {
+      "id": "deck_gardevoir",
+      "categoria": "decks",
+      "passed": false,
+      "score": 0.4,
+      "latency_s": 115.66260826599319,
+      "tokens": 734,
+      "details": "✅ Contiene concepto 'gardevoir'; ❌ FALTA concepto 'psychic'; ✅ Contiene concepto 'energía'; ❌ FALTA concepto 'curación'; ❌ FALTA concepto 'refinamiento'"
+    },
+    {
+      "id": "meta_tier1",
+      "categoria": "meta",
+      "passed": false,
+      "score": 0.0,
+      "latency_s": 37.11699369200505,
+      "tokens": 397,
+      "details": "❌ FALTA concepto 'miraidon'; ❌ FALTA concepto 'gardevoir'; ❌ FALTA concepto 'chien-pao'; ❌ FALTA concepto 'lost box'; ❌ FALTA concepto 'roaring moon'"
+    },
+    {
+      "id": "meta_matchup",
+      "categoria": "meta",
+      "passed": false,
+      "score": 0.8,
+      "latency_s": 106.8268254440045,
+      "tokens": 698,
+      "details": "✅ Contiene concepto 'gardevoir'; ✅ Contiene concepto 'chien-pao'; ✅ Contiene concepto 'matchup'; ✅ Contiene concepto 'ventaja'; ❌ FALTA concepto 'desventaja'"
+    },
+    {
+      "id": "meta_lost_box_counter",
+      "categoria": "meta",
+      "passed": false,
+      "score": 0.6666666666666666,
+      "latency_s": 51.94103255699156,
+      "tokens": 455,
+      "details": "✅ Contiene concepto 'counter'; ✅ Contiene concepto 'lost box'; ❌ FALTA concepto 'ventaja'"
+    },
+    {
+      "id": "interaccion_cancelacion_vstar",
+      "categoria": "interacciones",
+      "passed": true,
+      "score": 0.8500000000000001,
+      "latency_s": 16.240747347008437,
+      "tokens": 300,
+      "details": "✅ Contiene concepto 'cancelación'; ✅ Contiene concepto 'vstar power'; ⚠️ Parcial: palabras clave de 'no se puede' encontradas; ⚠️ Parcial: palabras clave de 'no se cancela' encontradas"
+    },
+    {
+      "id": "interaccion_energia_rapida",
+      "categoria": "interacciones",
+      "passed": false,
+      "score": 0.3333333333333333,
+      "latency_s": 11.7527801200049,
+      "tokens": 293,
+      "details": "❌ FALTA concepto 'no funciona'; ✅ Contiene concepto 'solo golpe fluido'; ❌ FALTA concepto 'no proporciona'"
+    },
+    {
+      "id": "interaccion_orden_turno",
+      "categoria": "interacciones",
+      "passed": false,
+      "score": 0.75,
+      "latency_s": 16.110397427983116,
+      "tokens": 300,
+      "details": "✅ Contiene concepto 'supporter'; ✅ Contiene concepto 'antes'; ❌ FALTA concepto 'atacar'; ✅ Contiene concepto 'cierra el turno'"
+    },
+    {
+      "id": "capitan_identidad",
+      "categoria": "personalidad",
+      "passed": false,
+      "score": 0.0,
+      "latency_s": 8.358386053994764,
+      "tokens": 251,
+      "details": "❌ FALTA concepto 'capitán'; ❌ FALTA concepto 'deamon'; ❌ FALTA concepto '1n2a1n05'; ❌ FALTA concepto 'inzainos'"
+    },
+    {
+      "id": "capitan_consejo",
+      "categoria": "personalidad",
+      "passed": false,
+      "score": 0.6,
+      "latency_s": 68.54624193900963,
+      "tokens": 533,
+      "details": "✅ Contiene concepto 'consejo'; ✅ Contiene concepto 'práctica'; ❌ FALTA concepto 'meta'; ✅ Contiene concepto 'mazo'; ❌ FALTA concepto 'consistente'"
+    }
+  ]
+}

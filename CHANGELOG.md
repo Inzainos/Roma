@@ -1,5 +1,34 @@
 # CHANGELOG — Arnés Fractal
 
+## 2026-12-21 (cuarta tanda) — Evaluaciones opcionales completadas
+
+- **Pokémon eval de `roma-v2:qwen7b`** (26 tests, `eval_pokemon_tcg.py` con
+  `ROMA_EVAL_OUT` configurable para no pisar resultados v1):
+  - prompt Pokémon corto: **19% pass / 57% score** (latencia 27.9s)
+  - prompt Roma embebido: **27% pass / 52% score** (latencia 37.6s)
+  - Decks/meta 0/6 — esperado: v2 NO se entrenó con datos Pokémon. Su fortaleza
+    es disciplina (95% examen20). **Diseño del router validado**: Pokémon →
+    `roma-fractal-lora:merged` (+250), disciplina → `roma-v2:qwen7b`.
+- **Benchmark GSM8K local de `roma-v2:gsm8k`** (`benchmark_gsm8k_local.py`,
+  protocolo predeclarado descargado del bucket público `inzainos/gsm8k-bucket`
+  vía API nativa `huggingface_hub.download_bucket_files`: eval.yaml +
+  test.parquet 1319 preguntas, primeras 200, template inspect-ai `\boxed{}`):
+  - **67.0% (134/200)** vs Colab adapter 45% / base 39%.
+  - **El delta +22pp NO es mejora del modelo — es protocolo**: Colab usó
+    ~193-256 tokens (truncaba el razonamiento paso-a-paso antes del cierre;
+    media local = 465 tok con num_predict 512), parser de Colab producía
+    artefactos (1.96875, 67560.0 vs gold 65960.0) — el local extrae
+    `\boxed{}` primero y último número como fallback. Muestra distinta
+    (primeras 200 vs muestreo Colab no documentado).
+  - Latencia media 3.4s/pregunta (1.5B). **Veredicto: adapter sano, merge
+    preservado; capacidad real ~67% bajo protocolo completo.**
+- Evidencia: `benchmark_gsm8k_local_resultados.json`,
+  `eval_pokemon_v2_qwen7b_prompt.json`, `eval_pokemon_v2_qwen7b_nosystem.json`.
+- **Cierre del inventario de evaluaciones**: todo lo adoptado certificado.
+  Pendientes imposibles localmente (documentados): dev 570 completo (prompts
+  solo en Colab), template `propia_roma_llama3` (id.), benchmark GSM8K con
+  protocolo Colab exacto (template no documentado en el paquete).
+
 ## 2026-12-21 (tercera tanda) — Examen20 local v2: merge+quantize VERIFICADO
 
 - **`examen20_v2.py`**: protocolo PREDECLARADO antes de correr (regla de la
