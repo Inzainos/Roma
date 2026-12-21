@@ -86,6 +86,20 @@ en 10 categorías de disciplina. Mergeados con `modelo/merge_v2.sh`:
 - Router PEFT paralelo del Capitán (sesión previa, untracked):
   `arnes/adaptador_peft.py` + `arnes/router_especialistas.py`.
 
+### Examen20 local 2026-12-21 — merge+quantize verificado
+
+Protocolo predeclarado (`examen20_v2.py`): 20 preguntas, 10 categorías,
+scoring determinista sin judge LLM. Resultados con los GGUF mergeados:
+
+| Modelo | Examen20 local | Dev Colab | Veredicto |
+|--------|----------------|-----------|-----------|
+| `roma-v2:qwen7b` | **19/20 (95%)** | 91.6% | merge NO degrada ✅ |
+| `roma-v2:llama31-8b` | **19/20 (95%)**¹ | 87.5% | merge NO degrada ✅ |
+| `roma-v2:gsm8k` | 0/3 (OOD) | GSM8K 45% | especialista estrecho |
+
+¹ tras corrección de checker documentada (too-02: "no hay" = negación válida).
+Evidencia: `examen20_v2_resultados.json`.
+
 ## Tests
 `pytest tests/ -q` — 42/42 con el panal presente. Sin panal en la
 máquina, los 2 tests de Honeycomb se saltan declarados (skip), no

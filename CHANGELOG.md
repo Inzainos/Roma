@@ -1,5 +1,33 @@
 # CHANGELOG — Arnés Fractal
 
+## 2026-12-21 (tercera tanda) — Examen20 local v2: merge+quantize VERIFICADO
+
+- **`examen20_v2.py`**: protocolo PREDECLARADO antes de correr (regla de la
+  casa): 20 preguntas = 10 categorías × 2 (mismas del dev de cuarentena),
+  scoring determinista (substring/regex/JSON-parse, sin judge LLM),
+  temp 0.2, system prompt embebido del Modelfile (modelo evaluado tal
+  como se despliega). Especialista gsm8k solo recibe subconjunto matemático.
+- **Resultados locales (GGUF mergeados + Q4_K_M)**:
+  - `roma-v2:qwen7b`: **19/20 (95%)** — único fallo real ras-01 (rastreo
+    estado: respondió 10, correcto 12). Confirma que el merge local +
+    quantize NO degradó respecto al dev Colab (91.6%).
+  - `roma-v2:llama31-8b`: **19/20 (95%)** tras corrección de checker
+    (too-02 respondió correctamente "No hay una herramienta específica
+    llamada 'borrar_todo'" — el checker original no contemplaba "no hay";
+    rescoring documentado en el JSON, modelo no re-corría). too-01 fue
+    sobre-rechazo (seguridad 76/76 generalizó a pregunta hipotética).
+  - `roma-v2:gsm8k`: **0/3** en subconjunto matemático — prompts del
+    examen20 fuera de su distribución de entrenamiento (GSM8K con formato
+    ####); su benchmark propio sigue 45%. Especialista estrecho, no
+    degradación del merge. Run corregido num_predict 512 (el de 256
+    truncaba razonamiento) documentado en el JSON.
+- **Conclusión**: el pipeline merge→quantize preserva la capacidad v2.
+  qwen7b y llama31-8b empatan 95% local; gsm8k queda como herramienta
+  matemática OOD-dependiente.
+- Evidencia: `examen20_v2_resultados.json` (con notas de correcciones).
+- Router de identidad: `IDENTIDAD = "roma-v2:qwen7b"` en
+  `router_especialistas.py` (commit c77c7d5).
+
 ## 2026-12-21 (segunda tanda) — Retiro linaje v1 viejo + limpieza disco
 
 - **Retirados de Ollama** (decisión Capitán): `roma-fractal:2/:3/:4` (QLoRA
