@@ -1,5 +1,23 @@
 # CHANGELOG — Arnés Fractal
 
+## 2026-12-21 (segunda tanda) — Retiro linaje v1 viejo + limpieza disco
+
+- **Retirados de Ollama** (decisión Capitán): `roma-fractal:2/:3/:4` (QLoRA
+  calificados 7-10/20, no adoptados) y `roma-fractal:1` +
+  `roma-fractal-kaggle-v1:latest` (misma identidad, digest compartido
+  75330757a522). **Ojo**: `arnes/router_especialistas.py` (sesión previa del
+  Capitán, untracked) referencia `roma-fractal:1` como identidad vigente —
+  ese fallback ahora cae a error hasta que se actualice el archivo.
+- **Liberados ~61GB locales**: `v2_adapters/` (41GB), `roma-fractal-lora-
+  merged-*.gguf` (17.4GB), adapters v1 y `roma-fractal-lora/` safetensors.
+  Los GGUF mergeados viven en el blob store de Ollama (modelos registrados
+  intactos; smoke test post-limpieza ✅).
+- **Vivos**: `roma-v2:qwen7b`, `roma-v2:llama31-8b`, `roma-v2:gsm8k`,
+  `roma-fractal-lora:merged` (campeón Pokémon), `pokemon-tcg:latest`.
+- Fuente de verdad de pesos v2: ZIPs en `modelo/cuarentena/` (re-extraíbles;
+  `merge_v2.sh` regenera los mergeados si se necesitan de nuevo).
+- Push `c1cad7b` + este commit a GitHub.
+
 ## 2026-12-21 — GO Capitán "las 3": adoption Roma-v2 (cuarentena 2026-12-20)
 
 - **Pesos recibidos**: 3 paquetes en `modelo/cuarentena/` (MD5 verificados
