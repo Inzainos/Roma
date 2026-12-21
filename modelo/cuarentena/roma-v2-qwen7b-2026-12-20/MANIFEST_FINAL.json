@@ -1,0 +1,22 @@
+{
+  "adoptar": false,
+  "go_capitan": "2026-12-20 ambas bases",
+  "publicar": false,
+  "resultados": [
+    {
+      "base": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "estado": "FALLO_DEV_BASE",
+      "name": "qwen7b",
+      "rc": 1
+    },
+    {
+      "accion_capitan": "Aceptar licencia en huggingface.co/meta-llama/Llama-3.2-3B-Instruct y guardar token lectura como secreto Colab HF_TOKEN; re-ejecutar celdas 3 y 6",
+      "base": "meta-llama/Llama-3.2-3B-Instruct",
+      "error": "403 Client Error. (Request ID: Root=1-6b287dbf-297760182dc11990235baec5;ee4ab73f-9670-4f06-9ac1-d70cfe772bbb)\n\nCannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/main/config.json.\nAccess to model meta-llama/Llama-3.2-3B-Instruct is restricted and you are not in the authorized list. Visit https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct to ask for access.",
+      "error_tipo": "GatedRepoError",
+      "estado": "BLOQUEADO_GATED",
+      "name": "llama3b"
+    }
+  ],
+  "siguiente": "cuarentena local/Kali; examen20 solo tras dev y protocolo predeclarado"
+}

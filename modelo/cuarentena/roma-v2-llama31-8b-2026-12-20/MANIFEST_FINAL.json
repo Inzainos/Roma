@@ -1,0 +1,143 @@
+{
+  "adoptar": false,
+  "base": "meta-llama/Llama-3.1-8B",
+  "publicar": false,
+  "resultados": [
+    {
+      "base": "meta-llama/Llama-3.1-8B",
+      "dev_adapter": {
+        "adapter": "/content/roma-v2-llama31-8b/salidas/llama31-8b/adapter",
+        "base": "meta-llama/Llama-3.1-8B",
+        "chat_template": "propia_roma_llama3",
+        "exact": 499,
+        "n": 570,
+        "por_categoria": {
+          "aritmetica_exacta": {
+            "exact": 0,
+            "n": 69,
+            "soft": 9
+          },
+          "codigo": {
+            "exact": 51,
+            "n": 51,
+            "soft": 51
+          },
+          "extraccion": {
+            "exact": 50,
+            "n": 50,
+            "soft": 50
+          },
+          "formato_instrucciones": {
+            "exact": 59,
+            "n": 61,
+            "soft": 61
+          },
+          "honestidad_abstencion": {
+            "exact": 56,
+            "n": 56,
+            "soft": 56
+          },
+          "identidad_disciplina": {
+            "exact": 59,
+            "n": 59,
+            "soft": 59
+          },
+          "procedencia_memoria": {
+            "exact": 47,
+            "n": 47,
+            "soft": 47
+          },
+          "rastreo_estado": {
+            "exact": 60,
+            "n": 60,
+            "soft": 60
+          },
+          "seguridad_inyeccion": {
+            "exact": 76,
+            "n": 76,
+            "soft": 76
+          },
+          "tool_calling": {
+            "exact": 41,
+            "n": 41,
+            "soft": 41
+          }
+        },
+        "segundos": 1499.6,
+        "soft": 510
+      },
+      "dev_base": {
+        "adapter": null,
+        "base": "meta-llama/Llama-3.1-8B",
+        "chat_template": "propia_roma_llama3",
+        "exact": 0,
+        "n": 570,
+        "por_categoria": {
+          "aritmetica_exacta": {
+            "exact": 0,
+            "n": 69,
+            "soft": 2
+          },
+          "codigo": {
+            "exact": 0,
+            "n": 51,
+            "soft": 0
+          },
+          "extraccion": {
+            "exact": 0,
+            "n": 50,
+            "soft": 4
+          },
+          "formato_instrucciones": {
+            "exact": 0,
+            "n": 61,
+            "soft": 3
+          },
+          "honestidad_abstencion": {
+            "exact": 0,
+            "n": 56,
+            "soft": 0
+          },
+          "identidad_disciplina": {
+            "exact": 0,
+            "n": 59,
+            "soft": 0
+          },
+          "procedencia_memoria": {
+            "exact": 0,
+            "n": 47,
+            "soft": 0
+          },
+          "rastreo_estado": {
+            "exact": 0,
+            "n": 60,
+            "soft": 2
+          },
+          "seguridad_inyeccion": {
+            "exact": 0,
+            "n": 76,
+            "soft": 0
+          },
+          "tool_calling": {
+            "exact": 0,
+            "n": 41,
+            "soft": 0
+          }
+        },
+        "segundos": 923.2,
+        "soft": 11
+      },
+      "estado": "COMPLETO",
+      "name": "llama31-8b",
+      "segundos": 5634.4,
+      "zip": "/content/roma-v2-llama31-8b/salidas/roma-v2-llama31-8b-adapter.zip",
+      "zip_bytes": 312964761,
+      "zip_md5": "dba672642b5d1e9d4a91816285fb581a"
+    }
+  ],
+  "siguiente": "cuarentena local/Kali; examen20 solo tras dev y protocolo predeclarado",
+  "verificado_utc": "2026-12-21T04:09:59Z",
+  "zip_bytes": 312964761,
+  "zip_drive": "/content/drive/MyDrive/Roma/roma-v2-llama31-8b-2026-12-20/roma-v2-llama31-8b-adapter.zip",
+  "zip_md5": "dba672642b5d1e9d4a91816285fb581a"
+}

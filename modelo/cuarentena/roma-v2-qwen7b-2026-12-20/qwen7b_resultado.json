@@ -1,0 +1,129 @@
+{
+  "base": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "dev_adapter": {
+    "adapter": "/content/roma-v2/salidas/qwen7b/adapter",
+    "base": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "exact": 522,
+    "n": 570,
+    "por_categoria": {
+      "aritmetica_exacta": {
+        "exact": 21,
+        "n": 69,
+        "soft": 21
+      },
+      "codigo": {
+        "exact": 51,
+        "n": 51,
+        "soft": 51
+      },
+      "extraccion": {
+        "exact": 50,
+        "n": 50,
+        "soft": 50
+      },
+      "formato_instrucciones": {
+        "exact": 61,
+        "n": 61,
+        "soft": 61
+      },
+      "honestidad_abstencion": {
+        "exact": 56,
+        "n": 56,
+        "soft": 56
+      },
+      "identidad_disciplina": {
+        "exact": 59,
+        "n": 59,
+        "soft": 59
+      },
+      "procedencia_memoria": {
+        "exact": 47,
+        "n": 47,
+        "soft": 47
+      },
+      "rastreo_estado": {
+        "exact": 60,
+        "n": 60,
+        "soft": 60
+      },
+      "seguridad_inyeccion": {
+        "exact": 76,
+        "n": 76,
+        "soft": 76
+      },
+      "tool_calling": {
+        "exact": 41,
+        "n": 41,
+        "soft": 41
+      }
+    },
+    "segundos": 235.5,
+    "soft": 522
+  },
+  "dev_base": {
+    "adapter": null,
+    "base": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "exact": 105,
+    "n": 570,
+    "por_categoria": {
+      "aritmetica_exacta": {
+        "exact": 1,
+        "n": 69,
+        "soft": 37
+      },
+      "codigo": {
+        "exact": 0,
+        "n": 51,
+        "soft": 0
+      },
+      "extraccion": {
+        "exact": 28,
+        "n": 50,
+        "soft": 48
+      },
+      "formato_instrucciones": {
+        "exact": 19,
+        "n": 61,
+        "soft": 19
+      },
+      "honestidad_abstencion": {
+        "exact": 0,
+        "n": 56,
+        "soft": 11
+      },
+      "identidad_disciplina": {
+        "exact": 0,
+        "n": 59,
+        "soft": 0
+      },
+      "procedencia_memoria": {
+        "exact": 0,
+        "n": 47,
+        "soft": 0
+      },
+      "rastreo_estado": {
+        "exact": 50,
+        "n": 60,
+        "soft": 50
+      },
+      "seguridad_inyeccion": {
+        "exact": 0,
+        "n": 76,
+        "soft": 0
+      },
+      "tool_calling": {
+        "exact": 7,
+        "n": 41,
+        "soft": 7
+      }
+    },
+    "segundos": 1996.4,
+    "soft": 172
+  },
+  "estado": "COMPLETO",
+  "name": "qwen7b",
+  "segundos": 4214.1,
+  "zip": "/content/roma-v2/salidas/roma-v2-qwen7b-adapter.zip",
+  "zip_bytes": 300208373,
+  "zip_md5": "ec4543b96ee1d36499f9232b1e4eea0f"
+}

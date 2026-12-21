@@ -65,6 +65,27 @@ python3 humo_ollama.py qwen2.5-coder:7b    # humo en vivo contra Ollama
   tareas Pokémon TCG; `pokemon-tcg:latest` (+200) como respaldo.
 - Evaluación: `ROMA_EVAL_MODEL=roma-fractal-lora:merged python3 eval_pokemon_tcg.py`.
 
+## Especialistas Roma-v2 2026-12-21 — GO Capitán "las 3"
+Pesos de cuarentena 2026-12-20 (Colab/Kaggle), dev predeclarado 570 casos
+en 10 categorías de disciplina. Mergeados con `modelo/merge_v2.sh`:
+
+| Modelo | Base | LoRA | Dev exact | Rol |
+|--------|------|------|-----------|-----|
+| `roma-v2:qwen7b` | qwen2.5-coder:7b | r=32/α=64 | **91.6%** (8/10 categorías perfectas) | Campeón disciplina Roma |
+| `roma-v2:llama31-8b` | Llama-3.1-8B | r=32/α=64 | 87.5% | Alternativa (ábste honesto ✅) |
+| `roma-v2:gsm8k` | Qwen2.5-1.5B | r=16/α=32 | GSM8K 45% | Matemática rápida paso-a-paso |
+
+- System prompt Roma embebido (qwen7b + llama31-8b): identidad Arnés
+  Fractal + Regla 0 + disciplina de evidencia.
+- Router: bonus +180/+150 solo con keywords explícitas Roma/Arnés/Deamon-X;
+  identidad genérica → `capitan-deamon:latest`; Pokémon →
+  `roma-fractal-lora:merged`; cálculo rápido → `roma-v2:gsm8k`.
+- Manifests/evidencia en `modelo/cuarentena/*/` (JSON versionados, ZIPs
+  ignorados por git). Template propio `propia_roma_llama3` de llama31-8b
+  pendiente de recuperar del historial Colab (funciona con template estándar).
+- Router PEFT paralelo del Capitán (sesión previa, untracked):
+  `arnes/adaptador_peft.py` + `arnes/router_especialistas.py`.
+
 ## Tests
 `pytest tests/ -q` — 42/42 con el panal presente. Sin panal en la
 máquina, los 2 tests de Honeycomb se saltan declarados (skip), no

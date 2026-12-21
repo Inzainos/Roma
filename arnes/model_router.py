@@ -105,6 +105,33 @@ MODELOS = {
         soporta_tools=True,
         notas="QLoRA mergeado (Colab 2026-12-19): qwen2.5-coder:7b + LoRA r=64/α=128, 4500 ejemplos. Mejor terminología Pokémon TCG. System prompt ya embebido en el Modelfile.",
     ),
+    "roma-v2:qwen7b": ModeloConfig(
+        nombre="roma-v2:qwen7b",
+        alias="roma_v2_qwen7b",
+        fortalezas=[TipoTarea.CHAT_GENERAL, TipoTarea.RAZONAMIENTO_LOGICO, TipoTarea.CALCULO, TipoTarea.CODIGO, TipoTarea.TOOL_CALLING],
+        velocidad_media_s=14.0,
+        tokens_tipicos=120,
+        soporta_tools=True,
+        notas="CAMPEÓN disciplina Roma v2 (Colab 2026-12-20): qwen2.5-coder:7b + LoRA r=32/α=64, dev 570 predeclarado 91.6% exact (base 18.4%), 8/10 categorías perfectas. System prompt Roma embebido. Débil: aritmética exacta (21/69).",
+    ),
+    "roma-v2:llama31-8b": ModeloConfig(
+        nombre="roma-v2:llama31-8b",
+        alias="roma_v2_llama31",
+        fortalezas=[TipoTarea.CHAT_GENERAL, TipoTarea.RAZONAMIENTO_LOGICO, TipoTarea.CODIGO, TipoTarea.TOOL_CALLING],
+        velocidad_media_s=16.0,
+        tokens_tipicos=120,
+        soporta_tools=True,
+        notas="Roma v2 sobre Llama-3.1-8B: dev 87.5% exact. Abstención honesta y seguridad inyección perfectas. Débil: aritmética exacta (0/69). Template propio no recuperado; funciona con template estándar Llama 3.1 + system prompt Roma.",
+    ),
+    "roma-v2:gsm8k": ModeloConfig(
+        nombre="roma-v2:gsm8k",
+        alias="roma_v2_gsm8k",
+        fortalezas=[TipoTarea.CALCULO],
+        velocidad_media_s=3.0,
+        tokens_tipicos=150,
+        soporta_tools=False,
+        notas="Especialista matemática GSM8K (Qwen2.5-1.5B, LoRA r=16/α=32): benchmark 39%→45%. Razonamiento paso-a-paso sólido, aritmética básica correcta; problemas horarios/complejos fallan. Rápido (1.5B).",
+    ),
 }
 
 
@@ -185,6 +212,22 @@ class ModelRouter:
         ]
         return any(kw in prompt_lower for kw in pokemon_keywords)
 
+    def _es_tarea_roma(self, prompt: str) -> bool:
+        """Detecta si el prompt invoca EXPLÍCitamente disciplina/identidad Roma.
+
+        Solo keywords explícitos (Roma, Arnés, Deamon-X, Regla 0, etc.).
+        Las preguntas de identidad genéricas ("identifícate", "quién eres")
+        NO activan este bonus — esas son del persona capitan-deamon:latest.
+        """
+        prompt_lower = prompt.lower()
+        roma_keywords = [
+            "roma", "arnés fractal", "arnes fractal", "arnés", "fractal",
+            "deamon-x", "deamonx", "1n2a1n05", "inzainos", "ingzainos",
+            "regla 0", "mediador dispone", "evidencia verificable",
+            "arnes-fractal",
+        ]
+        return any(kw in prompt_lower for kw in roma_keywords)
+
     def seleccionar(
         self,
         prompt: str,
@@ -217,6 +260,13 @@ class ModelRouter:
                 score += 200  # Modelo especializado Pokémon
             elif tarea in cfg.fortalezas:
                 score += 100
+
+            # Bonus disciplina Roma v2: prompts sobre Roma/Arnés/Capitán Deamon
+            if self._es_tarea_roma(prompt) and nombre in ("roma-v2:qwen7b", "roma-v2:llama31-8b"):
+                score += 180 if nombre == "roma-v2:qwen7b" else 150
+            # Bonus matemática rápida: gsm8k para cálculo cuando no es crítica la velocidad
+            if tarea == TipoTarea.CALCULO and nombre == "roma-v2:gsm8k" and not velocidad_critica:
+                score += 60
 
             # Penalización por velocidad si es crítica
             if velocidad_critica or self.preferir_velocidad:

@@ -1,0 +1,1211 @@
+{
+  "accuracy": 0.45,
+  "adapter": "adapter-gsm8k/final",
+  "correct": 90,
+  "details": [
+    {
+      "gold": 36.0,
+      "ok": false,
+      "pred": 11.0,
+      "tokens": 193
+    },
+    {
+      "gold": 189.0,
+      "ok": false,
+      "pred": 1.6875,
+      "tokens": 193
+    },
+    {
+      "gold": 65960.0,
+      "ok": false,
+      "pred": 64900.0,
+      "tokens": 193
+    },
+    {
+      "gold": 30.0,
+      "ok": true,
+      "pred": 30.0,
+      "tokens": 193
+    },
+    {
+      "gold": 25.0,
+      "ok": true,
+      "pred": 25.0,
+      "tokens": 193
+    },
+    {
+      "gold": 6.0,
+      "ok": false,
+      "pred": 7.2,
+      "tokens": 193
+    },
+    {
+      "gold": 100.0,
+      "ok": true,
+      "pred": 100.0,
+      "tokens": 193
+    },
+    {
+      "gold": 650.0,
+      "ok": true,
+      "pred": 650.0,
+      "tokens": 193
+    },
+    {
+      "gold": 6.0,
+      "ok": true,
+      "pred": 6.0,
+      "tokens": 193
+    },
+    {
+      "gold": 144.0,
+      "ok": true,
+      "pred": 144.0,
+      "tokens": 193
+    },
+    {
+      "gold": 10.0,
+      "ok": false,
+      "pred": 3.0,
+      "tokens": 193
+    },
+    {
+      "gold": 25.0,
+      "ok": false,
+      "pred": 53.33,
+      "tokens": 193
+    },
+    {
+      "gold": 220.0,
+      "ok": true,
+      "pred": 220.0,
+      "tokens": 193
+    },
+    {
+      "gold": 11050.0,
+      "ok": true,
+      "pred": 11050.0,
+      "tokens": 193
+    },
+    {
+      "gold": 7300.0,
+      "ok": true,
+      "pred": 7300.0,
+      "tokens": 193
+    },
+    {
+      "gold": 20.0,
+      "ok": false,
+      "pred": 40.0,
+      "tokens": 193
+    },
+    {
+      "gold": 15.0,
+      "ok": true,
+      "pred": 15.0,
+      "tokens": 193
+    },
+    {
+      "gold": 93.0,
+      "ok": false,
+      "pred": 63.0,
+      "tokens": 193
+    },
+    {
+      "gold": 38.0,
+      "ok": false,
+      "pred": 26.0,
+      "tokens": 193
+    },
+    {
+      "gold": 90.0,
+      "ok": false,
+      "pred": 100.0,
+      "tokens": 193
+    },
+    {
+      "gold": 14.0,
+      "ok": true,
+      "pred": 14.0,
+      "tokens": 219
+    },
+    {
+      "gold": 50.0,
+      "ok": false,
+      "pred": 60.0,
+      "tokens": 219
+    },
+    {
+      "gold": 8.0,
+      "ok": false,
+      "pred": 16.0,
+      "tokens": 219
+    },
+    {
+      "gold": 240.0,
+      "ok": false,
+      "pred": 144.0,
+      "tokens": 219
+    },
+    {
+      "gold": 10.0,
+      "ok": true,
+      "pred": 10.0,
+      "tokens": 219
+    },
+    {
+      "gold": 32.0,
+      "ok": true,
+      "pred": 32.0,
+      "tokens": 219
+    },
+    {
+      "gold": 123.0,
+      "ok": false,
+      "pred": 129.0,
+      "tokens": 219
+    },
+    {
+      "gold": 78.0,
+      "ok": false,
+      "pred": 105.0,
+      "tokens": 219
+    },
+    {
+      "gold": 90.0,
+      "ok": true,
+      "pred": 90.0,
+      "tokens": 219
+    },
+    {
+      "gold": 17000.0,
+      "ok": true,
+      "pred": 17000.0,
+      "tokens": 219
+    },
+    {
+      "gold": 9.0,
+      "ok": true,
+      "pred": 9.0,
+      "tokens": 219
+    },
+    {
+      "gold": 2.0,
+      "ok": true,
+      "pred": 2.0,
+      "tokens": 219
+    },
+    {
+      "gold": 10.0,
+      "ok": false,
+      "pred": 6.0,
+      "tokens": 219
+    },
+    {
+      "gold": 6400.0,
+      "ok": false,
+      "pred": 17600.0,
+      "tokens": 219
+    },
+    {
+      "gold": 5.0,
+      "ok": false,
+      "pred": 6.0,
+      "tokens": 219
+    },
+    {
+      "gold": 62.0,
+      "ok": true,
+      "pred": 62.0,
+      "tokens": 219
+    },
+    {
+      "gold": 6.0,
+      "ok": false,
+      "pred": 24.0,
+      "tokens": 219
+    },
+    {
+      "gold": 5.0,
+      "ok": false,
+      "pred": 6.0,
+      "tokens": 219
+    },
+    {
+      "gold": 25.0,
+      "ok": false,
+      "pred": 42.0,
+      "tokens": 219
+    },
+    {
+      "gold": 54.0,
+      "ok": false,
+      "pred": 18.0,
+      "tokens": 219
+    },
+    {
+      "gold": 110.0,
+      "ok": true,
+      "pred": 110.0,
+      "tokens": 197
+    },
+    {
+      "gold": 3160.0,
+      "ok": false,
+      "pred": 6760.0,
+      "tokens": 197
+    },
+    {
+      "gold": 120.0,
+      "ok": true,
+      "pred": 120.0,
+      "tokens": 197
+    },
+    {
+      "gold": 32.0,
+      "ok": true,
+      "pred": 32.0,
+      "tokens": 197
+    },
+    {
+      "gold": 20.0,
+      "ok": false,
+      "pred": 0.0,
+      "tokens": 197
+    },
+    {
+      "gold": 112.0,
+      "ok": false,
+      "pred": 224.0,
+      "tokens": 197
+    },
+    {
+      "gold": 1596.0,
+      "ok": true,
+      "pred": 1596.0,
+      "tokens": 197
+    },
+    {
+      "gold": 10.0,
+      "ok": true,
+      "pred": 10.0,
+      "tokens": 197
+    },
+    {
+      "gold": 5.0,
+      "ok": true,
+      "pred": 5.0,
+      "tokens": 197
+    },
+    {
+      "gold": 284.0,
+      "ok": false,
+      "pred": 124.0,
+      "tokens": 197
+    },
+    {
+      "gold": 26.0,
+      "ok": false,
+      "pred": 54.0,
+      "tokens": 197
+    },
+    {
+      "gold": 448.0,
+      "ok": true,
+      "pred": 448.0,
+      "tokens": 197
+    },
+    {
+      "gold": 48.0,
+      "ok": true,
+      "pred": 48.0,
+      "tokens": 197
+    },
+    {
+      "gold": 71.0,
+      "ok": true,
+      "pred": 71.0,
+      "tokens": 197
+    },
+    {
+      "gold": 5.0,
+      "ok": false,
+      "pred": 7.0,
+      "tokens": 197
+    },
+    {
+      "gold": 50.0,
+      "ok": true,
+      "pred": 50.0,
+      "tokens": 197
+    },
+    {
+      "gold": 9500.0,
+      "ok": false,
+      "pred": 10500.0,
+      "tokens": 197
+    },
+    {
+      "gold": 18.0,
+      "ok": true,
+      "pred": 18.0,
+      "tokens": 197
+    },
+    {
+      "gold": 75.0,
+      "ok": true,
+      "pred": 75.0,
+      "tokens": 197
+    },
+    {
+      "gold": 87.0,
+      "ok": false,
+      "pred": 63.0,
+      "tokens": 197
+    },
+    {
+      "gold": 3.0,
+      "ok": true,
+      "pred": 3.0,
+      "tokens": 150
+    },
+    {
+      "gold": 74.0,
+      "ok": true,
+      "pred": 74.0,
+      "tokens": 150
+    },
+    {
+      "gold": 2.0,
+      "ok": false,
+      "pred": 13.83,
+      "tokens": 150
+    },
+    {
+      "gold": 17.0,
+      "ok": true,
+      "pred": 17.0,
+      "tokens": 150
+    },
+    {
+      "gold": 18.0,
+      "ok": false,
+      "pred": 220.0,
+      "tokens": 150
+    },
+    {
+      "gold": 85.0,
+      "ok": true,
+      "pred": 85.0,
+      "tokens": 150
+    },
+    {
+      "gold": 8.0,
+      "ok": false,
+      "pred": 5.0,
+      "tokens": 150
+    },
+    {
+      "gold": 280.0,
+      "ok": false,
+      "pred": 283.0,
+      "tokens": 150
+    },
+    {
+      "gold": 4.0,
+      "ok": false,
+      "pred": 46.5,
+      "tokens": 150
+    },
+    {
+      "gold": 2.0,
+      "ok": true,
+      "pred": 2.0,
+      "tokens": 150
+    },
+    {
+      "gold": 6.0,
+      "ok": false,
+      "pred": 3.0,
+      "tokens": 150
+    },
+    {
+      "gold": 4800.0,
+      "ok": false,
+      "pred": 5200.0,
+      "tokens": 150
+    },
+    {
+      "gold": 8.0,
+      "ok": true,
+      "pred": 8.0,
+      "tokens": 150
+    },
+    {
+      "gold": 2.0,
+      "ok": false,
+      "pred": 6.5,
+      "tokens": 150
+    },
+    {
+      "gold": 16.0,
+      "ok": true,
+      "pred": 16.0,
+      "tokens": 150
+    },
+    {
+      "gold": 3.0,
+      "ok": true,
+      "pred": 3.0,
+      "tokens": 150
+    },
+    {
+      "gold": 36.0,
+      "ok": true,
+      "pred": 36.0,
+      "tokens": 150
+    },
+    {
+      "gold": 150.0,
+      "ok": false,
+      "pred": 50.0,
+      "tokens": 150
+    },
+    {
+      "gold": 72.0,
+      "ok": false,
+      "pred": 20.0,
+      "tokens": 150
+    },
+    {
+      "gold": 245.0,
+      "ok": false,
+      "pred": 360.0,
+      "tokens": 150
+    },
+    {
+      "gold": 57.0,
+      "ok": false,
+      "pred": 37.0,
+      "tokens": 256
+    },
+    {
+      "gold": 50.0,
+      "ok": false,
+      "pred": 60.0,
+      "tokens": 256
+    },
+    {
+      "gold": 300.0,
+      "ok": true,
+      "pred": 300.0,
+      "tokens": 256
+    },
+    {
+      "gold": 91.0,
+      "ok": true,
+      "pred": 91.0,
+      "tokens": 256
+    },
+    {
+      "gold": 8.0,
+      "ok": true,
+      "pred": 8.0,
+      "tokens": 256
+    },
+    {
+      "gold": 60.0,
+      "ok": false,
+      "pred": 20.0,
+      "tokens": 256
+    },
+    {
+      "gold": 48.0,
+      "ok": false,
+      "pred": 680.0,
+      "tokens": 256
+    },
+    {
+      "gold": 12.0,
+      "ok": true,
+      "pred": 12.0,
+      "tokens": 256
+    },
+    {
+      "gold": 60000.0,
+      "ok": false,
+      "pred": 3000.0,
+      "tokens": 256
+    },
+    {
+      "gold": 70.0,
+      "ok": true,
+      "pred": 70.0,
+      "tokens": 256
+    },
+    {
+      "gold": 180.0,
+      "ok": true,
+      "pred": 180.0,
+      "tokens": 256
+    },
+    {
+      "gold": 8400.0,
+      "ok": false,
+      "pred": 4.0,
+      "tokens": 256
+    },
+    {
+      "gold": 4.0,
+      "ok": true,
+      "pred": 4.0,
+      "tokens": 256
+    },
+    {
+      "gold": 4.0,
+      "ok": true,
+      "pred": 4.0,
+      "tokens": 256
+    },
+    {
+      "gold": 6.0,
+      "ok": false,
+      "pred": 3.0,
+      "tokens": 256
+    },
+    {
+      "gold": 132.0,
+      "ok": true,
+      "pred": 132.0,
+      "tokens": 256
+    },
+    {
+      "gold": 500.0,
+      "ok": false,
+      "pred": 1100.0,
+      "tokens": 256
+    },
+    {
+      "gold": 44.0,
+      "ok": true,
+      "pred": 44.0,
+      "tokens": 256
+    },
+    {
+      "gold": 4.0,
+      "ok": false,
+      "pred": 12.0,
+      "tokens": 256
+    },
+    {
+      "gold": 4.0,
+      "ok": false,
+      "pred": 5.0,
+      "tokens": 256
+    },
+    {
+      "gold": 24.0,
+      "ok": false,
+      "pred": 2.0,
+      "tokens": 139
+    },
+    {
+      "gold": 4.0,
+      "ok": false,
+      "pred": 2.0,
+      "tokens": 139
+    },
+    {
+      "gold": 5.0,
+      "ok": true,
+      "pred": 5.0,
+      "tokens": 139
+    },
+    {
+      "gold": 84.0,
+      "ok": false,
+      "pred": 36.0,
+      "tokens": 139
+    },
+    {
+      "gold": 21.0,
+      "ok": true,
+      "pred": 21.0,
+      "tokens": 139
+    },
+    {
+      "gold": 45.0,
+      "ok": true,
+      "pred": 45.0,
+      "tokens": 139
+    },
+    {
+      "gold": 150.0,
+      "ok": true,
+      "pred": 150.0,
+      "tokens": 139
+    },
+    {
+      "gold": 1080.0,
+      "ok": false,
+      "pred": 270.0,
+      "tokens": 139
+    },
+    {
+      "gold": 2.0,
+      "ok": true,
+      "pred": 2.0,
+      "tokens": 139
+    },
+    {
+      "gold": 25.0,
+      "ok": false,
+      "pred": 12.0,
+      "tokens": 139
+    },
+    {
+      "gold": 762.0,
+      "ok": true,
+      "pred": 762.0,
+      "tokens": 139
+    },
+    {
+      "gold": 35.0,
+      "ok": true,
+      "pred": 35.0,
+      "tokens": 139
+    },
+    {
+      "gold": 70.0,
+      "ok": false,
+      "pred": 300.0,
+      "tokens": 139
+    },
+    {
+      "gold": 16.0,
+      "ok": false,
+      "pred": 24.0,
+      "tokens": 139
+    },
+    {
+      "gold": 5.0,
+      "ok": true,
+      "pred": 5.0,
+      "tokens": 139
+    },
+    {
+      "gold": 17.0,
+      "ok": false,
+      "pred": 4.0,
+      "tokens": 139
+    },
+    {
+      "gold": 21.0,
+      "ok": false,
+      "pred": 609.0,
+      "tokens": 139
+    },
+    {
+      "gold": 3.0,
+      "ok": false,
+      "pred": 2.0,
+      "tokens": 139
+    },
+    {
+      "gold": 450.0,
+      "ok": true,
+      "pred": 450.0,
+      "tokens": 139
+    },
+    {
+      "gold": 2.0,
+      "ok": true,
+      "pred": 2.0,
+      "tokens": 139
+    },
+    {
+      "gold": 10.0,
+      "ok": true,
+      "pred": 10.0,
+      "tokens": 256
+    },
+    {
+      "gold": 4.0,
+      "ok": false,
+      "pred": 7.0,
+      "tokens": 256
+    },
+    {
+      "gold": 4500.0,
+      "ok": true,
+      "pred": 4500.0,
+      "tokens": 256
+    },
+    {
+      "gold": 90.0,
+      "ok": false,
+      "pred": 270.0,
+      "tokens": 256
+    },
+    {
+      "gold": 621.0,
+      "ok": false,
+      "pred": 1200.0,
+      "tokens": 256
+    },
+    {
+      "gold": 79.0,
+      "ok": false,
+      "pred": 34.0,
+      "tokens": 256
+    },
+    {
+      "gold": 48.0,
+      "ok": false,
+      "pred": 240.0,
+      "tokens": 256
+    },
+    {
+      "gold": 110.0,
+      "ok": true,
+      "pred": 110.0,
+      "tokens": 256
+    },
+    {
+      "gold": 147.0,
+      "ok": false,
+      "pred": -13.0,
+      "tokens": 256
+    },
+    {
+      "gold": 24.0,
+      "ok": true,
+      "pred": 24.0,
+      "tokens": 256
+    },
+    {
+      "gold": 48.0,
+      "ok": false,
+      "pred": -120.0,
+      "tokens": 256
+    },
+    {
+      "gold": 168000.0,
+      "ok": false,
+      "pred": 42000.0,
+      "tokens": 256
+    },
+    {
+      "gold": 72.0,
+      "ok": false,
+      "pred": 6.0,
+      "tokens": 256
+    },
+    {
+      "gold": 250.0,
+      "ok": true,
+      "pred": 250.0,
+      "tokens": 256
+    },
+    {
+      "gold": 10.0,
+      "ok": true,
+      "pred": 10.0,
+      "tokens": 256
+    },
+    {
+      "gold": 168.0,
+      "ok": false,
+      "pred": 56.0,
+      "tokens": 256
+    },
+    {
+      "gold": 13.0,
+      "ok": false,
+      "pred": 16.0,
+      "tokens": 256
+    },
+    {
+      "gold": 360.0,
+      "ok": true,
+      "pred": 360.0,
+      "tokens": 256
+    },
+    {
+      "gold": 200.0,
+      "ok": false,
+      "pred": 114.0,
+      "tokens": 256
+    },
+    {
+      "gold": 90.0,
+      "ok": true,
+      "pred": 90.0,
+      "tokens": 256
+    },
+    {
+      "gold": 42.0,
+      "ok": false,
+      "pred": 50.0,
+      "tokens": 135
+    },
+    {
+      "gold": 36.0,
+      "ok": true,
+      "pred": 36.0,
+      "tokens": 135
+    },
+    {
+      "gold": 7.0,
+      "ok": true,
+      "pred": 7.0,
+      "tokens": 135
+    },
+    {
+      "gold": 2.0,
+      "ok": false,
+      "pred": 29.0,
+      "tokens": 135
+    },
+    {
+      "gold": 70.0,
+      "ok": false,
+      "pred": 88.0,
+      "tokens": 135
+    },
+    {
+      "gold": 398.0,
+      "ok": false,
+      "pred": 130.0,
+      "tokens": 135
+    },
+    {
+      "gold": 45.0,
+      "ok": false,
+      "pred": 43.0,
+      "tokens": 135
+    },
+    {
+      "gold": 120.0,
+      "ok": true,
+      "pred": 120.0,
+      "tokens": 135
+    },
+    {
+      "gold": 15.0,
+      "ok": false,
+      "pred": 9.0,
+      "tokens": 135
+    },
+    {
+      "gold": 22.0,
+      "ok": true,
+      "pred": 22.0,
+      "tokens": 135
+    },
+    {
+      "gold": 50.0,
+      "ok": false,
+      "pred": 60.0,
+      "tokens": 135
+    },
+    {
+      "gold": 300.0,
+      "ok": false,
+      "pred": 15.0,
+      "tokens": 135
+    },
+    {
+      "gold": 3.0,
+      "ok": false,
+      "pred": 6.0,
+      "tokens": 135
+    },
+    {
+      "gold": 9.0,
+      "ok": false,
+      "pred": 4.0,
+      "tokens": 135
+    },
+    {
+      "gold": 2325.0,
+      "ok": false,
+      "pred": 5670.0,
+      "tokens": 135
+    },
+    {
+      "gold": 1000.0,
+      "ok": false,
+      "pred": 1800.0,
+      "tokens": 135
+    },
+    {
+      "gold": 21.0,
+      "ok": true,
+      "pred": 21.0,
+      "tokens": 135
+    },
+    {
+      "gold": 1520.0,
+      "ok": true,
+      "pred": 1520.0,
+      "tokens": 135
+    },
+    {
+      "gold": 29.0,
+      "ok": false,
+      "pred": 30.0,
+      "tokens": 135
+    },
+    {
+      "gold": 880.0,
+      "ok": false,
+      "pred": 980.0,
+      "tokens": 135
+    },
+    {
+      "gold": 576.0,
+      "ok": true,
+      "pred": 576.0,
+      "tokens": 187
+    },
+    {
+      "gold": 3.0,
+      "ok": true,
+      "pred": 3.0,
+      "tokens": 187
+    },
+    {
+      "gold": 11.0,
+      "ok": false,
+      "pred": 1.0,
+      "tokens": 187
+    },
+    {
+      "gold": 9.0,
+      "ok": true,
+      "pred": 9.0,
+      "tokens": 187
+    },
+    {
+      "gold": 280.0,
+      "ok": true,
+      "pred": 280.0,
+      "tokens": 187
+    },
+    {
+      "gold": 160.0,
+      "ok": false,
+      "pred": 180.0,
+      "tokens": 187
+    },
+    {
+      "gold": 76.0,
+      "ok": true,
+      "pred": 76.0,
+      "tokens": 187
+    },
+    {
+      "gold": 130000.0,
+      "ok": true,
+      "pred": 130000.0,
+      "tokens": 187
+    },
+    {
+      "gold": 26.0,
+      "ok": false,
+      "pred": 132.0,
+      "tokens": 187
+    },
+    {
+      "gold": 120.0,
+      "ok": true,
+      "pred": 120.0,
+      "tokens": 187
+    },
+    {
+      "gold": 4400.0,
+      "ok": false,
+      "pred": 1240.0,
+      "tokens": 187
+    },
+    {
+      "gold": 104.0,
+      "ok": false,
+      "pred": -11.0,
+      "tokens": 187
+    },
+    {
+      "gold": 195.0,
+      "ok": false,
+      "pred": 225.0,
+      "tokens": 187
+    },
+    {
+      "gold": 16.0,
+      "ok": true,
+      "pred": 16.0,
+      "tokens": 187
+    },
+    {
+      "gold": 15.0,
+      "ok": true,
+      "pred": 15.0,
+      "tokens": 187
+    },
+    {
+      "gold": 1800.0,
+      "ok": true,
+      "pred": 1800.0,
+      "tokens": 187
+    },
+    {
+      "gold": 80.0,
+      "ok": false,
+      "pred": 96000.0,
+      "tokens": 187
+    },
+    {
+      "gold": 1000.0,
+      "ok": true,
+      "pred": 1000.0,
+      "tokens": 187
+    },
+    {
+      "gold": 9.0,
+      "ok": false,
+      "pred": 10.0,
+      "tokens": 187
+    },
+    {
+      "gold": 9.0,
+      "ok": false,
+      "pred": 225.0,
+      "tokens": 187
+    },
+    {
+      "gold": 33.0,
+      "ok": true,
+      "pred": 33.0,
+      "tokens": 256
+    },
+    {
+      "gold": 250.0,
+      "ok": false,
+      "pred": 850.0,
+      "tokens": 256
+    },
+    {
+      "gold": 7425.0,
+      "ok": false,
+      "pred": 270.0,
+      "tokens": 256
+    },
+    {
+      "gold": 1110.0,
+      "ok": true,
+      "pred": 1110.0,
+      "tokens": 256
+    },
+    {
+      "gold": 19.0,
+      "ok": false,
+      "pred": 63.0,
+      "tokens": 256
+    },
+    {
+      "gold": 235.0,
+      "ok": false,
+      "pred": 475.0,
+      "tokens": 256
+    },
+    {
+      "gold": 55.0,
+      "ok": false,
+      "pred": 96.0,
+      "tokens": 256
+    },
+    {
+      "gold": 3.0,
+      "ok": false,
+      "pred": 13.0,
+      "tokens": 256
+    },
+    {
+      "gold": 112.0,
+      "ok": false,
+      "pred": 320.0,
+      "tokens": 256
+    },
+    {
+      "gold": 96.0,
+      "ok": true,
+      "pred": 96.0,
+      "tokens": 256
+    },
+    {
+      "gold": 17500.0,
+      "ok": false,
+      "pred": 6750.0,
+      "tokens": 256
+    },
+    {
+      "gold": 480.0,
+      "ok": false,
+      "pred": 45.0,
+      "tokens": 256
+    },
+    {
+      "gold": 100.0,
+      "ok": false,
+      "pred": 380.0,
+      "tokens": 256
+    },
+    {
+      "gold": 8.0,
+      "ok": true,
+      "pred": 8.0,
+      "tokens": 256
+    },
+    {
+      "gold": 25.0,
+      "ok": true,
+      "pred": 25.0,
+      "tokens": 256
+    },
+    {
+      "gold": 280.0,
+      "ok": true,
+      "pred": 280.0,
+      "tokens": 256
+    },
+    {
+      "gold": 2.0,
+      "ok": false,
+      "pred": 1.33,
+      "tokens": 256
+    },
+    {
+      "gold": 1875.0,
+      "ok": false,
+      "pred": 1500.0,
+      "tokens": 256
+    },
+    {
+      "gold": 50.0,
+      "ok": false,
+      "pred": 36.0,
+      "tokens": 256
+    },
+    {
+      "gold": -3.0,
+      "ok": false,
+      "pred": 4.0,
+      "tokens": 256
+    }
+  ],
+  "n": 200,
+  "seconds": 314.312,
+  "tok_s": 126.5,
+  "tokens": 39760
+}

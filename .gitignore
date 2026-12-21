@@ -9,3 +9,16 @@ modelo/*.gguf
 modelo/llama.cpp/
 modelo/.venv-train/
 __pycache__/
+
+# Pesos y artefactos grandes (NO entran a git — viven en Ollama/blob store local).
+# Excepción: modelo/cuarentena/ SÍ conserva sus MANIFEST/resultado JSON (evidencia);
+# los *.zip dentro quedan ignorados por la regla global.
+modelo/v2_adapters/
+modelo/incoming-*/
+modelo/roma-fractal-lora/
+*.safetensors
+*.gguf
+*.zip
+
+# Logs de corrida (JSONL append-only local)
+logs/

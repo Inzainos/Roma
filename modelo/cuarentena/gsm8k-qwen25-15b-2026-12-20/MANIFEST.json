@@ -1,0 +1,37 @@
+{
+  "benchmark_test_sample": 200,
+  "bucket": "hf://buckets/inzainos/gsm8k-bucket",
+  "config": "main",
+  "files": {
+    "README.md": {
+      "bytes": 7935,
+      "md5": "7e214a4f87623c42173ec7587f8158dc"
+    },
+    "eval.yaml": {
+      "bytes": 920,
+      "md5": "6afc8753c77ebf4cd0b73085079f83b1"
+    },
+    "main/test-00000-of-00001.parquet": {
+      "bytes": 419088,
+      "md5": "204963167ec69cd5d500ecd79f6950e3"
+    },
+    "main/train-00000-of-00001.parquet": {
+      "bytes": 2306545,
+      "md5": "979c9d17cd5753bc11d745e945289382"
+    },
+    "socratic/test-00000-of-00001.parquet": {
+      "bytes": 486995,
+      "md5": "3485330f1cf2bc327f9f5d4488dc8e2c"
+    },
+    "socratic/train-00000-of-00001.parquet": {
+      "bytes": 2677259,
+      "md5": "45e6fb4e209b6bd1de65e5d7b96fc5d8"
+    }
+  },
+  "overlap_questions": 0,
+  "test_total": 1319,
+  "train_on_test": false,
+  "train_total": 7473,
+  "train_used": 6973,
+  "val_from_train": 500
+}

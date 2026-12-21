@@ -1,5 +1,48 @@
 # CHANGELOG — Arnés Fractal
 
+## 2026-12-21 — GO Capitán "las 3": adoption Roma-v2 (cuarentena 2026-12-20)
+
+- **Pesos recibidos**: 3 paquetes en `modelo/cuarentena/` (MD5 verificados
+  contra manifests: qwen7b `ec4543b9…`, llama31-8b `dba67264…`). Entrenados
+  Colab/Kaggle 2026-12-20, dev predeclarado de 570 casos en 10 categorías
+  de disciplina (código, extracción, formato, honestidad/abstención,
+  identidad, procedencia/memoria, rastreo de estado, seguridad inyección,
+  tool calling, aritmética exacta).
+- **Resultados dev**: `roma-v2-qwen7b` **522/570 exact (91.6%)** vs base
+  105/570 (18.4%) — 8/10 categorías perfectas, débil solo aritmética
+  exacta (21/69). `roma-v2-llama31-8b` **499/570 (87.5%)** vs base 0/570 —
+  débil aritmética exacta (0/69). `gsm8k-qwen25-1.5b` 45% vs base 39%.
+- **Configs**: v2 r=32/α=64 (mitad del rank de v1 r=64/α=128 — confirma
+  diagnóstico de sobre-ajuste v1); gsm8k r=16/α=32.
+- **Merge pipeline** (`modelo/merge_v2.sh`, reutiliza `merge_pipeline.sh`):
+  convert_lora_to_gguf → llama-export-lora → llama-quantize Q4_K_M →
+  ollama create. Registrados: `roma-v2:qwen7b` (4.4GB),
+  `roma-v2:llama31-8b` (4.6GB), `roma-v2:gsm8k` (941MB).
+- **Fix gated repo**: `meta-llama/Llama-3.1-8B` es gated en HF (401);
+  `convert_lora_to_gguf.py` needs config del base → se reconstruyó
+  `config.json` desde shapes del adapter (hidden 4096, inter 14336,
+  32 capas, 32 heads×128, 8 KV×128 — verificado contra safetensors).
+- **Fix script**: `merge_v2.sh` tragaba exit codes por pipes (falso
+  "registrado" con GGUF de 0 bytes); ahora chequea `-s` y exit codes.
+- **System prompt Roma embebido** en Modelfiles de qwen7b y llama31-8b
+  (identidad Arnés Fractal + Regla 0 + disciplina). Smoke tests vía API:
+  identidad ✅, 17+25*2=67 ✅, abstención honesta ante censo 2027 inventado ✅.
+- **Template propio `propia_roma_llama3` NO recuperado** (vivía en notebook
+  Colab v2, no en repo): llama31-8b funciona con template estándar Llama 3.1
+  + system prompt Roma (verificado en smoke test). Pendiente recuperar del
+  historial Colab si se quiere fidelidad 100% al dev.
+- **Router** (`arnes/model_router.py`): +3 modelos v2; bonus +180/+150 para
+  prompts que invocan EXPLÍCITAMENTE Roma/Arnés/Deamon-X/Regla 0
+  (`_es_tarea_roma`); identidad genérica ("¿quién eres?") sigue yendo a
+  `capitan-deamon:latest`; Pokémon sigue a `roma-fractal-lora:merged` (+250);
+  gsm8k +60 en CALCULO no-crítico (1.5B rápido).
+- **`.gitignore`**: cuarentena/v2_adapters/incoming/roma-fractal-lora/logs
+  ignorados (pesos viven en Ollama blob store); manifests JSON de cuarentena
+  SÍ se conservan (evidencia); `*.zip`/`*.gguf`/`*.safetensors` globales.
+- **Archivos del Capitán no tocados** (untracked, sesión previa):
+  `arnes/adaptador_peft.py`, `arnes/router_especialistas.py` — router PEFT
+  paralelo para especialistas en cuarentena (convive con el merge-Ollama).
+
 ## 2026-12-19 — Fine-tune QLoRA mergeado: roma-fractal-lora:merged
 
 - **Colab training**: QLoRA sobre `Qwen/Qwen2.5-Coder-7B-Instruct`
