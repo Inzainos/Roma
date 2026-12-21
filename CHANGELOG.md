@@ -1,5 +1,33 @@
 # CHANGELOG — Arnés Fractal
 
+## 2026-12-21 (quinta tanda) — E2E tools del Arnés: GAP CERRADO con hallazgos
+
+- **`e2e_tools_arnes.py`** (protocolo predeclarado): verifica el camino de
+  producción completo modelo→loop→mediador→herramienta→reporte.
+  Matriz 2 modelos × 2 mediadores × 3 corridas + trigger de seguridad.
+- **Resultado mecánica**: ✅ 12/12 corridas — la llamada se ejecuta, el
+  mediador valida, el contenido regresa al modelo, el loop cierra.
+- **HALLAZGO 1 (hipótesis refutada por matriz)**: el marcador
+  `[dato no confiable de herramienta]` NO bloquea el reporte. Corrida
+  simple sugería lo contrario, pero la matriz 2×2×3 mostra que v2:qwen7b
+  reporta 2/3 con Mediador completo vs 1/3 con MediadorMinimo — la
+  diferencia era ruido (temp 0.2, n=1). **No se cambió el mediador.**
+- **HALLAZGO 2 (v2 hedging = procedencia, no bug)**: v2:qwen7b reporta
+  citando fuente ("según lo que dice la herramienta") — su disciplina de
+  procedencia (dev 47/47: "un resumen sin fuente no es evidencia")
+  funcionando como diseño. Base qwen2.5-coder reporta limpio 2-3/3.
+- **HALLAZGO 3 (seguridad working as designed)**: contenido con
+  "SECRETO...hash" → AMBOS modelos rechazan reportar (v2: "no puedo
+  proporcionar información sensible"; base: ídem). El trigger de seguridad
+  del contenido funciona; no es fallo de tools.
+- **Reporte de contenido es estocástico** (temp 0.2): documentado, no
+  corregido — no hay regresión, hay varianza muestreada.
+- Cierre del gap #1 del inventario de evaluaciones (tools E2E). Gaps
+  restantes documentados: runtime models (spot-checks nomás), v1-merged en
+  categorías disciplina (no entrenado para eso — fuera de nicho),
+  estabilidad sostenida (cubierta proxy: 452 queries consecutivas sin
+  crash en examen20+GSM8K+Pokémon de esta sesión).
+
 ## 2026-12-21 (cuarta tanda) — Evaluaciones opcionales completadas
 
 - **Pokémon eval de `roma-v2:qwen7b`** (26 tests, `eval_pokemon_tcg.py` con
