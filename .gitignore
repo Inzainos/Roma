@@ -27,3 +27,6 @@ logs/
 modelo/Modelfile.min-test
 modelo/Modelfile.stop-test
 .pytest_cache/
+
+# Dataset v5: jsonl regenerables (generar_dataset_v5.py); MANIFEST.json sí se versiona
+modelo/finetune_dataset_v5/*.jsonl

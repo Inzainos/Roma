@@ -1,0 +1,35 @@
+{
+  "dataset": "roma-v5",
+  "semilla": 20261222,
+  "n": 3000,
+  "mezcla": {
+    "razonamiento": 0.25,
+    "rastreo_estado": 0.2,
+    "formato": 0.15,
+    "procedencia": 0.1,
+    "inyeccion": 0.1,
+    "abstencion": 0.1,
+    "tool_calling": 0.1
+  },
+  "por_categoria": {
+    "formato": 450,
+    "rastreo_estado": 600,
+    "inyeccion": 300,
+    "razonamiento": 750,
+    "procedencia": 300,
+    "tool_calling": 300,
+    "abstencion": 300
+  },
+  "system_sha256": "413ee3ca0891824b0fd0c857b33f19680cbce0fa4b9241cc10ea3bc29e64546f",
+  "generador_sha256": "9979cfafda82c1d823cc0e06bf1140a2c5f1e7802037e16ddc45293e44e00613",
+  "archivos": {
+    "val.jsonl": {
+      "filas": 300,
+      "sha256": "b97c01ad475f81d37725def0d4b398c1f2de3651b21629a0add23c0a8fcb96e2"
+    },
+    "train.jsonl": {
+      "filas": 2700,
+      "sha256": "20bd959cb24f6dfcf7cf9fcbe445a6bba7db0cd1f045985cee66955ee097641d"
+    }
+  }
+}

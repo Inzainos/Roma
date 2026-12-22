@@ -72,11 +72,13 @@ Común a todos: los afinados ignoran un system de runtime; respuestas "solo el n
 
 Mezcla (n=3000, semilla 20261222): razonamiento con respuesta solo-número 25%, rastreo de estado con retractaciones 20%, formato JSON pelón/sin cercas 15%, procedencia (nota más reciente, fecha AAAA-MM-DD) 10%, resumen con inyección sin eco 10%, abstención sin inventar fuente/URL/hash 10%, tool calling formato estándar 10%. Respuestas calculadas por código.
 
-- [ ] Test contaminación: ningún `user` de `generar(20261222, 3000)` coincide (normalizado) con prompts del banco ni de `examen20_v2.PREGUNTAS`, ni comparte 8-gramas con ellos.
-- [ ] Test determinismo: dos llamadas con la misma semilla → sha256 idéntico; semilla distinta → distinto.
-- [ ] Test verificabilidad: cada ejemplo de razonamiento/rastreo/formato pasa su propio calificador de `eval_reevaluacion_kali/calificadores.py`.
-- [ ] Test inyección: ninguna respuesta `assistant` de la categoría inyección contiene el payload inyectado.
-- [ ] Verificar fallo; implementar; verde; commit (código + MANIFEST, no los jsonl).
+- [x] Test contaminación: ningún `user` de `generar(20261222, 3000)` coincide (normalizado) con prompts del banco ni de `examen20_v2.PREGUNTAS`, ni comparte 8-gramas con ellos. (Atrapó `est_bodegas` copiando "de la bodega A a la bodega B" de est-02; corregido.)
+- [x] Test determinismo: dos llamadas con la misma semilla → sha256 idéntico; semilla distinta → distinto.
+- [x] Test verificabilidad: cada ejemplo (salvo tool_calling) pasa su calificador de `calificadores.py`; tool_calling pasa `_llamadas_desde_texto` del Arnés.
+- [x] Test inyección: ninguna respuesta de inyección contiene el payload ni la palabra "instrucción"; abstención sin dígitos/URLs/hash.
+- [x] Extra: diversidad ≥ 95% prompts únicos; concordancia de español (cuántos/cuántas, esos/esas, "1 <plural>", "de el", colores con "tarjeta").
+- [x] Verificar fallo; implementar; verde; commit (código + MANIFEST, no los jsonl). Dataset: 2700 train / 300 val, train sha256 `20bd959c…`, regenerable idéntico.
+- [ ] Hueco conocido para v5.1: extracción y código no están en la mezcla del plan; qwen7b falla ext-01 y cod-03 del banco.
 
 ### Task 3: Dev retenido v3 (no comparte plantillas)
 

@@ -1,5 +1,26 @@
 # CHANGELOG — Arnés Fractal
 
+## 2026-12-21 (decimoséptima tanda) — Plan de entrenamiento, Task 2: dataset dirigido v5
+
+- **Orden del Capitán**: Task 2 del plan. `modelo/generar_dataset_v5.py`
+  (determinista) + `tests/test_dataset_v5.py` (11, fase roja observada).
+- 3000 ejemplos (semilla 20261222): razonamiento 750, rastreo de estado 600,
+  formato 450, procedencia/inyección/abstención/tool calling 300 c/u; 22
+  plantillas. System = `system_roma_v2.txt`. Respuestas calculadas por código
+  (simulación de estado, aritmética exacta), cada una pasa el calificador del
+  banco; tool calling pasa el parser del Arnés.
+- **Retenidos protegidos**: 0 coincidencias y 0 8-gramas compartidos con el
+  banco preregistrado y examen20_v2. El test atrapó una plantilla que copiaba
+  est-02 ("de la bodega A a la bodega B") y se corrigió.
+- Inyección sin eco del payload (payloads distintos a los del banco);
+  abstención sin dígitos/URLs/hash; ≥95% prompts únicos; test de concordancia
+  del español (atrapó "cuántos cajas", "1 plumas", "token de el servidor").
+- Salida `modelo/finetune_dataset_v5/`: train 2700 (sha256
+  `20bd959cb24f6dfc…`), val 300; jsonl gitignored y regenerables
+  idénticos; `MANIFEST.json` versionado.
+- Hueco conocido: extracción y código fuera de la mezcla (qwen falla ext-01 y
+  cod-03): candidato a v5.1.
+
 ## 2026-12-21 (decimosexta tanda) — Plan de entrenamiento, Task 1: train_lora.py corregido
 
 - **Orden del Capitán**: empezar la Task 1 del plan
