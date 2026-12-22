@@ -12,8 +12,11 @@
   tanda). Revisado antes: avance directo sin divergencias, sin secretos ni archivos
   > 1 MB; `logs/` y pesos siguen fuera de git.
 - No se revierte al original ni se agrega filtro en el mediador por ahora.
-- Respaldos y variantes descartadas siguen en Ollama; borrar solo con
-  decisión del Capitán.
+- Respaldos siguen en Ollama; borrar solo con decisión del Capitán.
+- **Variantes descartadas borradas de Ollama por orden del Capitán**:
+  `roma-fractal:1-norepite-v1-descartado` (f89cb93a113e) y
+  `-v2-descartado` (9e2a27ffe16b). Sin referencias en código; su evidencia
+  queda en `logs/seguridad_v1_norepite*.json` y en la undécima tanda.
 
 ## 2026-12-21 (undécima tanda) — Intento "no repitas instrucciones inyectadas": DESCARTADO
 
