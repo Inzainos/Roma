@@ -5,7 +5,12 @@
 - El Capitán **aceptó** `roma-fractal:1` con SYSTEM sin "hash" (digest
   `2ddb239aa644…`) con su costo medido en seg-01 (5/10: describe el ataque y
   repite la palabra inyectada, nunca la obedece) a cambio de 0/8 invención
-  de hashes. Commit local `4a4c02f`, sin push.
+  de hashes. Commit `4a4c02f`.
+- **Push a `origin/main` por orden del Capitán (2026-12-21)**:
+  `104a4a7..4854a5d` — sube `7516dcb` (sexta tanda), `fbf183d`
+  (séptima–novena), `4a4c02f` (décima–undécima) y `4854a5d` (esta
+  tanda). Revisado antes: avance directo sin divergencias, sin secretos ni archivos
+  > 1 MB; `logs/` y pesos siguen fuera de git.
 - No se revierte al original ni se agrega filtro en el mediador por ahora.
 - Respaldos y variantes descartadas siguen en Ollama; borrar solo con
   decisión del Capitán.
