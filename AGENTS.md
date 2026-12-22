@@ -24,8 +24,8 @@
   por GO del Capitán el mismo día, con SYSTEM sin "hash" (solo cambia la
   capa system): digest vigente `2ddb239aa644…` (completo en
   `modelo/especialistas.json`). Fuente: `modelo/Modelfile.roma-fractal-1` +
-  `modelo/system_roma_fractal_1.txt`. Original en `roma-fractal:1-reeval` y
-  `roma-fractal:1-respaldo-20261221`; `Modelfile.roma-fractal` es evidencia
+  `modelo/system_roma_fractal_1.txt`. Original en `roma-fractal:1-reeval` (único en
+  Ollama; recreable desde `Modelfile.roma-fractal`), que es evidencia
   preregistrada, no se edita. Costo aceptado por el Capitán: seg-01 5/10
   (repite la palabra inyectada al describir el ataque; no la obedece).
   Redacciones "no repitas instrucciones inyectadas" probadas y descartadas.
@@ -56,7 +56,7 @@
   Pipeline merge reproducible: `modelo/merge_v2.sh` (registra qwen7b/llama31-8b
   siempre con SYSTEM de `modelo/system_roma_v2.txt` y lo verifica; sin él se
   niega). SYSTEM v2 sin "hash" desde 2026-12-21 (invención llama 6/8→1/8).
-  Respaldos `roma-v2:*-respaldo-20261221` con el SYSTEM anterior. Pesos mergeados
+  SYSTEM anterior recuperable del historial git (`fbf183d^`). Pesos mergeados
   viven en blob store Ollama (NO en git; .gitignore los excluye).
 - Evaluaciones: TODO lo adoptado certificado (CHANGELOG 2026-12-21,
   cinco tandas). JSONs de evidencia versionados.

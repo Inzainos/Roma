@@ -1,5 +1,19 @@
 # CHANGELOG — Arnés Fractal
 
+## 2026-12-21 (decimotercera tanda) — Respaldos borrados de Ollama
+
+- **Orden del Capitán**: borrados `roma-fractal:1-respaldo-20261221`
+  (75330757a522), `roma-fractal:1-sinhash-20261221` (2ddb239aa644, = vigente),
+  `roma-v2:qwen7b-respaldo-20261221` (55abf53e09a4) y
+  `roma-v2:llama31-8b-respaldo-20261221` (82920c02b98a). Sin referencias en
+  código.
+- **Se conserva `roma-fractal:1-reeval`** (75330757a522): no es respaldo, es
+  el brazo de referencia del runner preregistrado; queda como única copia
+  del original en Ollama (recreable desde `Modelfile.roma-fractal`).
+- Verificado tras borrar: blobs de todos los manifests vivos presentes,
+  `verificar_especialistas.py` ok, `roma-fractal:1` responde, SYSTEM sin
+  "hash" en identidad y v2. El SYSTEM v2 anterior queda en git (`fbf183d^`).
+
 ## 2026-12-21 (duodécima tanda) — Decisión del Capitán: versión sin "hash" aceptada
 
 - El Capitán **aceptó** `roma-fractal:1` con SYSTEM sin "hash" (digest

@@ -54,5 +54,5 @@
   algún día se quiere, la vía fuera del modelo (filtro determinista del
   mediador sobre la salida). Respaldos listos.
 - **llama31-8b** aún cita una URL sin herramienta en 1/8 (sonda).
-- Respaldos `roma-fractal:1-respaldo-20261221`, `roma-v2:*-respaldo-20261221`:
-  borrar solo con decisión del Capitán (comparten blobs, sin costo).
+- ~~Respaldos `*-respaldo-20261221`/`-sinhash-20261221`~~ → **BORRADOS** por
+  orden del Capitán (2026-12-21). Original v1 sigue en `roma-fractal:1-reeval`.
