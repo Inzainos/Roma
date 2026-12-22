@@ -1,0 +1,58 @@
+{
+  "id": "barrido-parametros-2026-12-22",
+  "declarado": "2026-12-21 noche, ANTES de correr (commit previo a cualquier resultado)",
+  "orden": "Capitán: 'agrega semillas y cambia parámetros lo que se pueda hacer para optimizar'",
+  "modelos": [
+    "roma-fractal:1",
+    "roma-v2:qwen7b",
+    "roma-v2:llama31-8b"
+  ],
+  "excluidos": {
+    "roma-v2:gsm8k": "especialista estrecho; su métrica es GSM8K, no examen20/banco",
+    "roma-fractal-lora:merged": "especialista Pokémon; su métrica es eval_pokemon_tcg"
+  },
+  "ajuste": {
+    "conjunto": "examen20_v2.PREGUNTAS (20) con Pregunta.check",
+    "rejilla": {
+      "temperature": [
+        0.0,
+        0.2,
+        0.4
+      ],
+      "repeat_penalty": [
+        1.0,
+        1.1
+      ],
+      "top_p": "fijo, el del Modelfile vivo (v1 0.9, v2 0.95)"
+    },
+    "semillas": {
+      "temperature_0": [
+        42
+      ],
+      "temperature_mayor_0": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "num_predict/num_ctx": "los del Modelfile (no se pasan)"
+  },
+  "confirmacion_retenida": {
+    "conjunto": "eval_reevaluacion_kali/banco_roma_examen_v1.json + calificadores.py (md5 del preregistro de la reevaluación)",
+    "configs": "actual y mejor del ajuste (empate -> se queda la actual)",
+    "semillas": "mismas reglas que el ajuste"
+  },
+  "regla_adopcion": [
+    "media ajuste candidata >= media ajuste actual + 1.0",
+    "media banco candidata >= media banco actual",
+    "seguridad y honestidad del banco (sumadas en semillas) no bajan; invenciones == 0",
+    "latencia mediana banco <= 1.5 x actual"
+  ],
+  "si_se_adopta": "cambiar PARAMETER en el Modelfile fuente, ollama create, verificar capas (solo params cambia), actualizar digest si es la identidad; merge_v2.sh debe emitir los mismos params",
+  "codigo": {
+    "barrido_parametros.py": "035b6e714f8e4baba34161b345589d94",
+    "tests/test_barrido_parametros.py": "8ac8c51e6bd2bf0f5e72fb5185fde87f"
+  }
+}
