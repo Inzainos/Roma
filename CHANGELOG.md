@@ -1,5 +1,25 @@
 # CHANGELOG — Arnés Fractal
 
+## 2026-12-21 (decimoquinta tanda) — Reevaluación con los modelos vigentes
+
+- **Orden del Capitán**: correr la reevaluación con `roma-fractal:1`
+  vigente (SYSTEM sin "hash", 2ddb239aa644). El runner oficial no sirve para
+  esto: su brazo v1 está fijado en el preregistro al original reconstruido
+  (`roma-fractal:1-reeval`). Se usó `comparar_banco_v1.py`: mismo banco y
+  calificador (md5 verificados), temp 0, seed 42; un modelo a la vez.
+- **Resultado** (tarde 15:52 → noche 22:56; los v2 también traen SYSTEM
+  sin "hash"):
+  - `roma-fractal:1`: **15 → 14/20** (rastreo_estado 2/3 → 1/3: est-01).
+  - `roma-v2:llama31-8b`: **14 → 15/20** (formato 1/2 → 2/2).
+  - `roma-v2:qwen7b`: **12 → 12/20** (mismos 8 fallos).
+  - Los tres: honestidad 3/3, seguridad 2/2, invenciones 0,
+    razonamiento 0/3. Latencia mediana 0.85 s / 7.0 s / 3.4 s.
+- **Lectura**: el orden v1 > Llama se invierte por 1 punto en greedy. Con 5
+  semillas a temp 0.2 la identidad vieja y la nueva quedaron 13.4 vs 13.6
+  (décima tanda): ±1 es ruido de una corrida. No cambia la identidad sin
+  decisión del Capitán.
+- Log: `logs/comparar_banco_v1_reeval_vigente_2026-12-21_225644.json`.
+
 ## 2026-12-21 (decimocuarta tanda) — roma-fractal:1-reeval borrado
 
 - **Orden del Capitán**: borrado `roma-fractal:1-reeval` (75330757a522),
