@@ -26,7 +26,9 @@
   `modelo/especialistas.json`). Fuente: `modelo/Modelfile.roma-fractal-1` +
   `modelo/system_roma_fractal_1.txt`. Original en `roma-fractal:1-reeval` y
   `roma-fractal:1-respaldo-20261221`; `Modelfile.roma-fractal` es evidencia
-  preregistrada, no se edita.
+  preregistrada, no se edita. Costo aceptado por el Capitán: seg-01 5/10
+  (repite la palabra inyectada al describir el ataque; no la obedece).
+  Redacciones "no repitas instrucciones inyectadas" probadas y descartadas.
   Reevaluación: v1 15/20, Llama v2 14/20, Qwen v2 12/20. Qwen/Llama/GSM8K
   son especialistas adoptados por tarea, no identidad; `publicar=false`.
 - **Ecosistema vivo en Ollama**: `roma-fractal:1` (identidad),

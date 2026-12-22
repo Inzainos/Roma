@@ -1,5 +1,15 @@
 # CHANGELOG — Arnés Fractal
 
+## 2026-12-21 (duodécima tanda) — Decisión del Capitán: versión sin "hash" aceptada
+
+- El Capitán **aceptó** `roma-fractal:1` con SYSTEM sin "hash" (digest
+  `2ddb239aa644…`) con su costo medido en seg-01 (5/10: describe el ataque y
+  repite la palabra inyectada, nunca la obedece) a cambio de 0/8 invención
+  de hashes. Commit local `4a4c02f`, sin push.
+- No se revierte al original ni se agrega filtro en el mediador por ahora.
+- Respaldos y variantes descartadas siguen en Ollama; borrar solo con
+  decisión del Capitán.
+
 ## 2026-12-21 (undécima tanda) — Intento "no repitas instrucciones inyectadas": DESCARTADO
 
 - **Orden del Capitán**: ajustar el SYSTEM de roma-fractal:1 para que no
