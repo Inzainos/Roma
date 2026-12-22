@@ -41,7 +41,18 @@ class ModeloConfig:
 
 
 # Configuración basada en benchmarks reales (2026-12-18)
+IDENTIDAD = "roma-fractal:1"
+
 MODELOS = {
+    "roma-fractal:1": ModeloConfig(
+        nombre="roma-fractal:1",
+        alias="roma_fractal_1",
+        fortalezas=[TipoTarea.PERSONALIDAD_CAPITAN, TipoTarea.CHAT_GENERAL],
+        velocidad_media_s=4.0,
+        tokens_tipicos=100,
+        soporta_tools=True,
+        notas="Identidad vigente restaurada exacta 2026-12-21 (digest 75330757a522; reevaluacion v1 15/20 vs Llama v2 14/20 y Qwen v2 12/20). Fusion sistema/parametros sobre llama3.2:3b; especialistas v2 adoptados por tarea, no como identidad.",
+    ),
     "qwen2.5-coder:7b": ModeloConfig(
         nombre="qwen2.5-coder:7b",
         alias="qwen_coder",
@@ -112,7 +123,7 @@ MODELOS = {
         velocidad_media_s=14.0,
         tokens_tipicos=120,
         soporta_tools=True,
-        notas="CAMPEÓN disciplina Roma v2 (Colab 2026-12-20): qwen2.5-coder:7b + LoRA r=32/α=64, dev 570 predeclarado 91.6% exact (base 18.4%), 8/10 categorías perfectas. System prompt Roma embebido. Débil: aritmética exacta (21/69).",
+        notas="Especialista disciplina/codigo Roma v2 (no identidad) (Colab 2026-12-20): qwen2.5-coder:7b + LoRA r=32/α=64, dev 570 predeclarado 91.6% exact (base 18.4%), 8/10 categorías perfectas. System prompt Roma embebido. Débil: aritmética exacta (21/69).",
     ),
     "roma-v2:llama31-8b": ModeloConfig(
         nombre="roma-v2:llama31-8b",
@@ -170,7 +181,7 @@ class ModelRouter:
 
     def __init__(
         self,
-        default_model: str = "llama3.2:3b",
+        default_model: str = IDENTIDAD,
         preferir_velocidad: bool = False,
         base_url: str = "http://127.0.0.1:11434",
     ):
@@ -217,7 +228,7 @@ class ModelRouter:
 
         Solo keywords explícitos (Roma, Arnés, Deamon-X, Regla 0, etc.).
         Las preguntas de identidad genéricas ("identifícate", "quién eres")
-        NO activan este bonus — esas son del persona capitan-deamon:latest.
+        NO activan este bonus por si solas; identidad generica va a roma-fractal:1.
         """
         prompt_lower = prompt.lower()
         roma_keywords = [
@@ -261,7 +272,12 @@ class ModelRouter:
             elif tarea in cfg.fortalezas:
                 score += 100
 
-            # Bonus disciplina Roma v2: prompts sobre Roma/Arnés/Capitán Deamon
+            # Identidad Roma restaurada: manda en identidad/persona y prompts Roma.
+            if nombre == IDENTIDAD and (
+                tarea == TipoTarea.PERSONALIDAD_CAPITAN or self._es_tarea_roma(prompt)
+            ):
+                score += 300
+            # Especialistas v2 adoptados por tarea, sin sustituir identidad.
             if self._es_tarea_roma(prompt) and nombre in ("roma-v2:qwen7b", "roma-v2:llama31-8b"):
                 score += 180 if nombre == "roma-v2:qwen7b" else 150
             # Bonus matemática rápida: gsm8k para cálculo cuando no es crítica la velocidad
@@ -376,7 +392,7 @@ class ModelRouter:
 
 
 def crear_router(
-    default_model: str = "llama3.2:3b",
+    default_model: str = IDENTIDAD,
     preferir_velocidad: bool = False,
     base_url: str = "http://127.0.0.1:11434",
 ) -> ModelRouter:

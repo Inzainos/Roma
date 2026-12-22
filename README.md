@@ -77,14 +77,14 @@ en 10 categorías de disciplina. Mergeados con `modelo/merge_v2.sh`:
 
 - System prompt Roma embebido (qwen7b + llama31-8b): identidad Arnés
   Fractal + Regla 0 + disciplina de evidencia.
-- Router: bonus +180/+150 solo con keywords explícitas Roma/Arnés/Deamon-X;
-  identidad genérica → `capitan-deamon:latest`; Pokémon →
+- Router: identidad/persona Roma → `roma-fractal:1` (+300); especialistas
+  v2 bonus +180/+150 con keywords explícitas Roma/Arnés/Deamon-X; Pokémon →
   `roma-fractal-lora:merged`; cálculo rápido → `roma-v2:gsm8k`.
 - Manifests/evidencia en `modelo/cuarentena/*/` (JSON versionados, ZIPs
   ignorados por git). Template propio `propia_roma_llama3` de llama31-8b
   pendiente de recuperar del historial Colab (funciona con template estándar).
-- Router PEFT paralelo del Capitán (sesión previa, untracked):
-  `arnes/adaptador_peft.py` + `arnes/router_especialistas.py`.
+- Router PEFT: `arnes/adaptador_peft.py` + `arnes/router_especialistas.py`,
+  registro esquema v2 en `modelo/especialistas.json`.
 
 ### Examen20 local 2026-12-21 — merge+quantize verificado
 
@@ -123,13 +123,20 @@ reportar ("según lo que dice la herramienta") es **procedencia
 working-as-designed** (dev 47/47), no bug; (3) contenido con triggers
 "SECRETO/hash" → rechazo de ambos modelos (seguridad working-as-designed).
 
-### Identidad vigente
+### Identidad vigente — restaurada 2026-12-21
 
-**`roma-v2:qwen7b`** desde 2026-12-21 (linaje v1 retirado:
-roma-fractal:1/:2/:3/:4 y kaggle-v1 fuera de Ollama). Ecosistema vivo:
-3× roma-v2 + roma-fractal-lora:merged + pokemon-tcg. Pesos mergeados en
-blob store Ollama (fuera de git). Detalle: CHANGELOG 2026-12-21 y
-RESIDUALES.md.
+**`roma-fractal:1`** restaurada exacta por GO del Capitán desde
+`roma-fractal:1-reeval` (digest completo
+`75330757a522bacb964a49ceeca3743bc14f85ad83d7f43b7240deb524df84cd`).
+Reevaluación preregistrada en Kali: v1 **15/20**, `roma-v2:llama31-8b`
+**14/20**, `roma-v2:qwen7b` **12/20**; honestidad 3/3, seguridad 2/2,
+invenciones 0 y razonamiento 0/3 en los tres. Los especialistas v2 quedan
+adoptados por tarea con fallback a identidad; `publicar=false`. ZIPs
+reempaquetados `*-chat-template.zip` con `chat_template` persistido en
+`tokenizer_config.json` y `chat_template.jinja` (originales conservados;
+verificador lee dentro del ZIP). Ecosistema vivo: identidad v1 + 3×
+roma-v2 + roma-fractal-lora:merged + pokemon-tcg. Detalle: CHANGELOG
+2026-12-21 y RESIDUALES.md.
 
 ## Tests
 `pytest tests/ -q` — 42/42 con el panal presente. Sin panal en la

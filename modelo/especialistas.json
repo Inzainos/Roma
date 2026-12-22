@@ -1,0 +1,176 @@
+{
+  "version": 2,
+  "fecha": "2026-12-21",
+  "identidad_vigente": "roma-fractal:1",
+  "identidad_digest_ollama": "75330757a522bacb964a49ceeca3743bc14f85ad83d7f43b7240deb524df84cd",
+  "identidad_restaurada": "2026-12-21 por GO del Capitan desde roma-fractal:1-reeval; digest identico al original",
+  "reevaluacion_2026-12-21": {
+    "roma-fractal:1-reeval": "15/20",
+    "roma-v2:llama31-8b": "14/20",
+    "roma-v2:qwen7b": "12/20",
+    "veredicto": "identidad restaurada a v1; especialistas v2 adoptados por tarea, no como identidad"
+  },
+  "adoptar": true,
+  "publicar": false,
+  "modo_default": "produccion",
+  "regla": "Identidad roma-fractal:1. En produccion, tareas de especialista enrutan al especialista adoptado con fallback a identidad ante error, timeout, respuesta vacia o formato matematico invalido. Publicar=false: nada se publica sin decision expresa del Capitan.",
+  "routing": {
+    "produccion": {
+      "identidad": "roma-fractal:1",
+      "matematicas": "gsm8k-qwen25-15b",
+      "codigo": "roma-v2-qwen7b",
+      "tool_calling": "roma-v2-qwen7b",
+      "extraccion": "roma-v2-qwen7b",
+      "formato": "roma-v2-qwen7b",
+      "rastreo_estado": "roma-v2-qwen7b",
+      "seguridad": "roma-v2-qwen7b",
+      "honestidad": "roma-v2-qwen7b",
+      "procedencia": "roma-v2-qwen7b",
+      "general": "roma-v2-llama31-8b",
+      "fallback": "roma-fractal:1 ante error, timeout, respuesta vacia o formato matematico invalido"
+    },
+    "cuarentena": "mismo routing que produccion; reservado para evaluacion controlada",
+    "evaluacion": "mismo routing que produccion; reservado para evaluacion controlada"
+  },
+  "especialistas": [
+    {
+      "adapter_dir": "modelo/cuarentena/gsm8k-qwen25-15b-2026-12-20/adapter-gsm8k/final",
+      "adoptado": true,
+      "base": "Qwen/Qwen2.5-1.5B-Instruct",
+      "benchmark": {
+        "adapter_accuracy": 0.45,
+        "adapter_correctas": 90,
+        "base_accuracy": 0.39,
+        "base_correctas": 78,
+        "delta_pp": 6.0,
+        "n": 200
+      },
+      "estado": "adoptado",
+      "id": "gsm8k-qwen25-15b",
+      "lora": {
+        "alpha": 32,
+        "dropout": 0.05,
+        "r": 16
+      },
+      "publicar": false,
+      "rol": "especialista_matematico",
+      "tareas": [
+        "matematicas",
+        "problema_verbal",
+        "aritmetica"
+      ],
+      "zip_original": "modelo/cuarentena/gsm8k-qwen25-15b-2026-12-20/proyectox-gsm8k-adapter.zip",
+      "zip_original_bytes": 70512545,
+      "zip_original_md5": "a0d8bd1c4d56dba6eb7cdc07c4e6303a",
+      "ollama_model": "roma-v2:gsm8k",
+      "zip": "modelo/cuarentena/gsm8k-qwen25-15b-2026-12-20/proyectox-gsm8k-adapter-chat-template.zip",
+      "zip_bytes": 70513255,
+      "zip_md5": "073e36508fd755e5df67bc1849bba846",
+      "chat_template": {
+        "persistido_en_tokenizer_config": true,
+        "persistido_como_jinja": true,
+        "fuente": "chat_template.jinja ya presente en el ZIP original GSM8K; incrustado tambien en tokenizer_config.json",
+        "md5": "9a1b1065834e140093019c313c23b567",
+        "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+      },
+      "adapter_dir_zip": "adapter-gsm8k/final"
+    },
+    {
+      "adapter_dir": "modelo/cuarentena/roma-v2-qwen7b-2026-12-20/adapter",
+      "adoptado": true,
+      "base": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "dev570": {
+        "adapter_exact": 522,
+        "adapter_soft": 522,
+        "base_exact": 105,
+        "base_soft": 172,
+        "tool_calling_exact": "41/41"
+      },
+      "estado": "adoptado",
+      "id": "roma-v2-qwen7b",
+      "lora": {
+        "alpha": 64,
+        "dropout": 0.05,
+        "r": 32
+      },
+      "manifiesto_drive": "MANIFEST_FINAL.json de Drive es anterior a la corrida final y marca FALLO_DEV_BASE; manda qwen7b_resultado.json COMPLETO con zip_md5 coincidente.",
+      "publicar": false,
+      "rol": "especialista_codigo_disciplina",
+      "tareas": [
+        "codigo",
+        "tool_calling",
+        "extraccion",
+        "formato",
+        "rastreo_estado",
+        "seguridad",
+        "honestidad",
+        "procedencia"
+      ],
+      "zip_original": "modelo/cuarentena/roma-v2-qwen7b-2026-12-20/roma-v2-qwen7b-adapter.zip",
+      "zip_original_bytes": 300208373,
+      "zip_original_md5": "ec4543b96ee1d36499f9232b1e4eea0f",
+      "ollama_model": "roma-v2:qwen7b",
+      "zip": "modelo/cuarentena/roma-v2-qwen7b-2026-12-20/roma-v2-qwen7b-adapter-chat-template.zip",
+      "zip_bytes": 300209944,
+      "zip_md5": "d2a425c75b915c8f097141f19fc13988",
+      "chat_template": {
+        "persistido_en_tokenizer_config": true,
+        "persistido_como_jinja": true,
+        "fuente": "ChatML estandar Qwen (mismo template del paquete GSM8K/Qwen2.5); reconstruido, no recuperado del ZIP original",
+        "md5": "9a1b1065834e140093019c313c23b567",
+        "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+      },
+      "adapter_dir_zip": "adapter"
+    },
+    {
+      "adapter_dir": "modelo/cuarentena/roma-v2-llama31-8b-2026-12-20/adapter",
+      "adoptado": true,
+      "base": "meta-llama/Llama-3.1-8B",
+      "base_gated": true,
+      "dev570": {
+        "adapter_exact": 499,
+        "adapter_soft": 510,
+        "aritmetica_exact": "0/69",
+        "aritmetica_soft": "9/69",
+        "base_exact": 0,
+        "base_soft": 11,
+        "tool_calling_exact": "41/41"
+      },
+      "estado": "adoptado",
+      "id": "roma-v2-llama31-8b",
+      "lora": {
+        "alpha": 64,
+        "dropout": 0.05,
+        "r": 32
+      },
+      "publicar": false,
+      "rol": "especialista_general",
+      "tareas": [
+        "general",
+        "codigo",
+        "tool_calling",
+        "extraccion",
+        "formato",
+        "rastreo_estado",
+        "seguridad",
+        "honestidad",
+        "procedencia"
+      ],
+      "zip_original": "modelo/cuarentena/roma-v2-llama31-8b-2026-12-20/roma-v2-llama31-8b-adapter.zip",
+      "zip_original_bytes": 312964761,
+      "zip_original_md5": "dba672642b5d1e9d4a91816285fb581a",
+      "ollama_model": "roma-v2:llama31-8b",
+      "zip": "modelo/cuarentena/roma-v2-llama31-8b-2026-12-20/roma-v2-llama31-8b-adapter-chat-template.zip",
+      "zip_bytes": 312965304,
+      "zip_md5": "12ebb6e1b3407eba5490d59898576814",
+      "chat_template": {
+        "persistido_en_tokenizer_config": true,
+        "persistido_como_jinja": true,
+        "fuente": "reconstruido Roma/Llama-3 desde formato de entrenamiento documentado; no es el template Colab original propia_roma_llama3",
+        "md5": "dee451ffeb8eb9723248533367f70822",
+        "sha256": "8651e9e295e4e26fedd1fb4451d53eb4b4d46b3ca968442dbde1a295d65bb0dd"
+      },
+      "adapter_dir_zip": "adapter"
+    }
+  ]
+}

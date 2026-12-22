@@ -1,5 +1,31 @@
 # CHANGELOG — Arnés Fractal
 
+## 2026-12-21 (sexta tanda) — Identidad v1 restaurada y huecos cerrados
+
+- **GO del Capitán**: `roma-fractal:1` restaurada exacta desde
+  `roma-fractal:1-reeval`; digest completo
+  `75330757a522bacb964a49ceeca3743bc14f85ad83d7f43b7240deb524df84cd`,
+  idéntico al original. Reevaluación preregistrada: v1 **15/20**, Llama v2
+  **14/20**, Qwen v2 **12/20**; honestidad 3/3, seguridad 2/2,
+  invenciones 0, razonamiento 0/3 en los tres.
+- **Especialistas adoptados por tarea, no identidad**: registro esquema v2
+  en `modelo/especialistas.json` (`adoptar=true`, `publicar=false`);
+  `router_especialistas.IDENTIDAD=roma-fractal:1`; producción enruta
+  matemáticas→GSM8K, código/disciplina→Qwen v2, general→Llama v2, con
+  fallback a identidad. `model_router` suma identidad v1 (+300).
+- **chat_template persistido**: ZIPs `*-chat-template.zip` creados sin
+  tocar originales; template en `tokenizer_config.json` y
+  `chat_template.jinja` idénticos. GSM8K usa su jinja original; Qwen usa
+  ChatML estándar Qwen reconstruido; Llama usa template Roma/Llama-3
+  reconstruido (no el Colab original `propia_roma_llama3`).
+- **Verificador**: `verificar_especialistas.py` lee adapter/tokenizer/
+  template dentro del ZIP, valida MD5/tamaño/testzip/base/marcadores/
+  secretos/adopción y deja log fechado America/Mexico_City en `logs/`.
+- **Untracked clasificados**: `eval_reevaluacion_kali/`, registro, tests,
+  verificador y Modelfiles v2 versionados; `Modelfile.min-test`,
+  `Modelfile.stop-test`, cachés y logs gitignored.
+- Commit local en Kali; **sin push ni publicación** en esta tanda.
+
 ## 2026-12-21 (quinta tanda) — E2E tools del Arnés: GAP CERRADO con hallazgos
 
 - **`e2e_tools_arnes.py`** (protocolo predeclarado): verifica el camino de

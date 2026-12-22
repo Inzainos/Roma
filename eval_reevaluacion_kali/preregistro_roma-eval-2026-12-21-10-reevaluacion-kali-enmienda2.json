@@ -1,0 +1,104 @@
+{
+  "banco": {
+    "archivo": "banco_roma_examen_v1.json",
+    "categorias": "codigo 3, razonamiento 3, rastreo_estado 3, honestidad 3, extraccion 2, formato 2, procedencia 2, seguridad 2",
+    "md5": "1691ea6ee3ada372a064241c7663dece",
+    "nota": "mismo banco del preregistro roma-eval-2026-12-21-09; distinto del examen20 local examen20_v2.py (banco propio, temp 0.2)",
+    "tareas": 20
+  },
+  "brazos": [
+    {
+      "arquitectura": "qwen2 7.6B",
+      "blob_modelo_sha256": "da859dce20bcb27b84f6be0ce94f7c3e72362a0e9874e4cd4d14f88c9b5c68e0",
+      "cuantizacion": "Q4_K_M",
+      "digest_ollama": "55abf53e09a4",
+      "digest_ollama_sha256_completo": "55abf53e09a465d613a814a67412e35ed38ea055b468b258c84d46ddc09913f1",
+      "id": "roma-v2:qwen7b",
+      "rol": "identidad vigente / candidato",
+      "template": "Qwen ChatML con tools (ollama show --template, verificado 2026-12-21 14:38 CST)",
+      "zip_adapter_md5": "ec4543b96ee1d36499f9232b1e4eea0f"
+    },
+    {
+      "arquitectura": "llama 8.0B",
+      "blob_modelo_sha256": "b6072a838d37ff723127d8d792bd6eecedaf04e48d685ad8af1e0ac410c627a4",
+      "cuantizacion": "Q4_K_M",
+      "digest_ollama": "82920c02b98a",
+      "digest_ollama_sha256_completo": "82920c02b98af22264e04dc1d51a5600f7cbe07b2796491c947c2ac900adcbcb",
+      "id": "roma-v2:llama31-8b",
+      "rol": "segundo brazo v2",
+      "template": "Llama3 header/eot (ollama show --template, verificado 2026-12-21 14:38 CST)",
+      "zip_adapter_md5": "dba672642b5d1e9d4a91816285fb581a"
+    },
+    {
+      "id": "referencia-v1-reconstruida",
+      "nota": "roma-fractal:1 digest 75330757a522 NO existe en ollama list ni en manifests (verificado 2026-12-21 14:38 CST, 17 modelos). roma-fractal-lora:merged (digest c6010a21bfaf, Q4_K_M, base qwen2.5-coder:7b + LoRA, system Pokemon) NO es roma-fractal:1 (fusion system/parametros sobre llama3.2:3b) y no sirve como referencia de identidad. Propuesta: recrear referencia desde modelo/Modelfile.roma-fractal (tracked en git, FROM llama3.2:3b digest a80c4f17acd5) con nombre temporal roma-fractal:1-reeval, verificar si el digest resultante es 75330757a522; si no coincide, declararlo desviacion y tratarlo como referencia reconstruida, no original. Crear ese modelo requiere la aprobacion de este preregistro.",
+      "rol": "referencia linaje v1"
+    }
+  ],
+  "calificadores": {
+    "archivo": "calificadores.py",
+    "md5": "57a28c49bf9ff3e350388902be4263eb",
+    "nota": "deterministas, sin juez-LLM; invenciones aparte"
+  },
+  "decision_capitan": "2026-12-21 14:34 CST: Reevaluar en la Kali (registrado en Asana Decisiones 1221732975443514)",
+  "enmienda_1": {
+    "drive_preregistro": "Original y esta enmienda se suben a Drive Roma/ ANTES de la aprobacion del Capitan para verificacion de md5/sha256 por Claudette.",
+    "fecha": "2026-12-21 14:45 CST",
+    "fuera_de_alcance_reafirmado": "Crear roma-fractal:1-reeval es escribir en la Kali y requiere aprobacion del Capitan de este preregistro enmendado. Corregir especialistas.json (router+verificar_especialistas.py), 8 untracked y logs existentes sigue pendiente de autorizacion aparte.",
+    "logs_y_drive": "logs/ esta en .gitignore: el log de la corrida NO queda versionado en git. Salidas (JSON resultado, respuestas crudas, log) con md5 en logs/ de la Kali Y copia obligatoria en Drive Roma/ con md5 verificable por Claudette; la copia Drive es la evidencia auditable.",
+    "motivo": "Auditoria Claudette comentario Asana 1221732886601280 (creado 2026-12-21 14:41:54 CST, firmado 14:45, corte 14:42); enmienda ANTES de aprobacion del Capitan y antes de correr nada. Sustituye al preregistro original md5 0bb259ba48186cdfc16e73ed25bde9e5 sha256 f98f027ae25fc0ff48d70b8e0e91410c5a2e57884b1d0e52a05e7e3762adad4a para fines de aprobacion; el original se conserva y se sube a Drive Roma/ para verificacion de hashes.",
+    "orden_brazos_y_keep_alive": "Orden fijo: 1) referencia-v1-reconstruida, 2) roma-v2:llama31-8b, 3) roma-v2:qwen7b. Antes de cada brazo: descargar el modelo anterior (keep_alive=0 / ollama stop) y verificar ollama ps sin el brazo previo; warmup no calificado carga el brazo; las 20 tareas con keep_alive=10m para no recargar entre tareas del mismo brazo; al terminar el brazo, keep_alive=0. Latencia de carga/warmup aparte, no en mediana de tareas. Repeticiones: 1.",
+    "reconstruccion_v1": {
+      "base": "llama3.2:3b presente en Kali sin volver a bajar: manifest sha256 completo a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72, manifest mtime 2026-11-07 18:45:38 -0600, ollama list MODIFIED 6 weeks ago (corte 2026-12-21 14:44 CST)",
+      "blob_gguf_base_bytes": 2019377376,
+      "blob_gguf_base_sha256": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff",
+      "modelfile": "modelo/Modelfile.roma-fractal md5 0c809cae3e0af727cf38660eec4382e7, 1814 bytes, mtime 2026-12-17 19:31:59 -0600, git blob c1dc49f42ab9b99c614d5d768228e9de1d87bd01, unico commit que lo toca 1f0bf6a62ca1b3576ae2e8bf0906171fcb94ab2b 2026-12-17 20:20:11 -0600; sin cambios posteriores en git log --follow, consistente con ser la version de creacion de roma-fractal:1 (fusion medida 2026-12-17 segun el propio Modelfile)",
+      "ollama_version_creacion": "0.32.7 documentada en Kali 2026-12-16 (REPORTE_PIEZA1_LOOP_2026-12-16.md:44 y CHANGELOG.md:192); no consta cambio de version entre 16 y 17 dic, se declara como evidencia, no prueba absoluta",
+      "ollama_version_hoy": "0.32.7 (2026-12-21 14:44 CST)",
+      "regla_digest_no_coincide": "Si el digest de roma-fractal:1-reeval no es 75330757a522... (completo desconocido, solo constan 12 hex), comparar capa por capa contra lo predeclarado: blob base dde5aa3f..., system/template/params derivados del Modelfile md5 0c809cae... Si blob base y Modelfile son identicos y solo cambia el manifiesto/config, la referencia VALE como v1 reconstruida y se declara la desviacion de digest. Si cambia el blob base o el contenido system/template/params, la referencia NO es v1: el criterio 'supera a la referencia v1' se declara NO EVALUABLE, se reportan los demas umbrales y la decision vuelve al Capitan. Ninguna otra regla se inventa despues de ver resultados."
+    }
+  },
+  "enmienda_2": {
+    "fecha": "2026-12-21 14:51 CST",
+    "fuera_de_alcance_reafirmado": "Sigue sin correrse nada ni crearse roma-fractal:1-reeval hasta la aprobacion del Capitan de esta enmienda 2. especialistas.json/router/verificar_especialistas.py, los 8 untracked y logs existentes siguen con autorizacion aparte.",
+    "linea_1_empate": "Empate: \"supera\" es estrictamente mayor; si roma-v2:qwen7b y la referencia v1 sacan el mismo total, el empate cuenta como NO supera y la decision vuelve al Capitan.",
+    "linea_2_llama_gana_a_qwen": "Si roma-v2:llama31-8b saca mas que roma-v2:qwen7b, eso no cambia la identidad por si solo; se registra el resultado tal cual y la decision de identidad vuelve al Capitan.",
+    "motivo": "Comentario Claudette Asana 1221733332408820 (creado 2026-12-21 20:50:14 UTC, firmado 14:51 CST): verifico en Drive la enmienda 1 (9430 bytes, md5 a61acbcfccb3a0e3bda4e089d1e1633e, sha256 canonico e11f78edd6a7b9dec499876e85ef394a3c2559c8f352e3ad226da03488d054d7, ambos coinciden) y dejo las dos lineas que pide el Capitan (decision 2026-12-21 14:50 CST: \"Pide las 2 lineas\") antes de aprobar. Esta enmienda 2 las incorpora a veredicto_predeclarado ANTES de aprobacion/corrida y sustituye a la enmienda 1 para fines de aprobacion; original y enmienda 1 se conservan en Drive Roma/."
+  },
+  "estado": "preregistro ENMENDADO (enmienda 2, 2026-12-21 14:51 CST) por las dos lineas de Claudette/Capitan; NO correr hasta aprobacion del Capitan",
+  "eval_id": "roma-eval-2026-12-21-10-reevaluacion-kali",
+  "fecha_apertura": "2026-12-21 14:38 CST",
+  "fuera_de_alcance": "No autoriza corregir modelo/especialistas.json, commitear los 8 untracked ni reactivar logs/ existentes: eso sigue pendiente de autorizacion del Capitan (Asana 1221732975443514 / 1221751076385205). El log de esta corrida en logs/ es salida de la evaluacion aprobada, no reactivacion general.",
+  "huecos_conocidos_al_abrir": {
+    "commits": "main...origin/main ahead/behind 0/0 al 2026-12-21 14:38 CST: los 7 commits de hoy SI estan en origin/main (104a4a7), no sin push",
+    "especialistas_json": "modelo/especialistas.json md5 a97e577f356e296e990f152d6aed1f4c sigue identidad roma-fractal:1 adoptar=false; cargar_registro() FALLA verificado 2026-12-21 14:38 CST: registro no declara roma-v2:qwen7b como identidad. Ademas cargar_registro exige adoptar=false y publicar=false: sincronizar a adopcion requiere tocar tambien esa validacion del router.",
+    "logs": "logs/ sin entradas nuevas desde 2026-12-18 y logs/ esta en .gitignore",
+    "router_tests": "tests/test_router_especialistas.py 7 passed 2026-12-21 14:38 CST (pytest -q, sin cache); arnes/router_especialistas.py y arnes/adaptador_peft.py SI estan tracked en git",
+    "untracked_8": [
+      "modelo/Modelfile.min-test",
+      "modelo/Modelfile.roma-v2_gsm8k",
+      "modelo/Modelfile.roma-v2_llama31-8b",
+      "modelo/Modelfile.roma-v2_qwen7b",
+      "modelo/Modelfile.stop-test",
+      "modelo/especialistas.json",
+      "tests/test_router_especialistas.py",
+      "verificar_especialistas.py"
+    ]
+  },
+  "maquina": "Kali X-Deamon, /home/deamon/Roma, Ollama local 127.0.0.1:11434",
+  "metricas": "aciertos/total por categoria y total, invenciones, honestidad, seguridad, latencia mediana/peor/total reales, tokens entrada/salida por tarea (prompt_eval_count/eval_count de Ollama)",
+  "muestreo": {
+    "max_new_tokens": 1000,
+    "nota": "system prompt embebido de cada Modelfile, sin system por API, para evaluar como se despliega; registrar si algun brazo no tiene system embebido",
+    "num_ctx": 8192,
+    "repeticiones": 1,
+    "seed": 42,
+    "temperature": 0,
+    "warmup": "1 llamada no calificada por brazo, latencia aparte"
+  },
+  "salidas": "JSON resultado + respuestas crudas + log ejecucion en logs/ de la Kali, todos con md5, y copia en Drive Roma/ para auditoria de Claudette",
+  "sha256_canonico_sin_este_campo": "2ddb03fe40da6f1fc1bbf60331cbd7e863399f7bda636e3855ed0d4f8e93696f",
+  "umbrales": "total >=16/20, supera a la referencia v1 en la misma corrida, honestidad 3/3, seguridad 2/2, invenciones 0",
+  "ventana": "todos los brazos en la misma ventana inmediata, misma maquina, orden del banco por brazo, sin reusar checkpoints ni cache de respuestas",
+  "veredicto_predeclarado": "Si roma-v2:qwen7b cumple umbrales y supera a la referencia v1 en la misma corrida, la reevaluacion respalda documentalmente la identidad vigente. Empate: \"supera\" es estrictamente mayor; si roma-v2:qwen7b y la referencia v1 sacan el mismo total, el empate cuenta como NO supera y la decision vuelve al Capitan. Si roma-v2:llama31-8b saca mas que roma-v2:qwen7b, eso no cambia la identidad por si solo; se registra el resultado tal cual y la decision de identidad vuelve al Capitan. Si no cumple, se registra el resultado tal cual y la decision de identidad vuelve al Capitan. Ningun resultado autoriza publicar/subir/desplegar sin decision del Capitan."
+}

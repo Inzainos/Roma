@@ -17,17 +17,22 @@
 - Nada a GitHub, main ni publicación sin decisión del Capitán.
 - Quantum queda con su bot, no tocar.
 
-## Actualización 2026-12-21
-- **Identidad vigente: `roma-v2:qwen7b`** (roma-fractal:1/:2/:3/:4 y
-  kaggle-v1 RETIRADOS de Ollama por decisión del Capitán; `router_
-  especialistas.IDENTIDAD` actualizado a roma-v2:qwen7b).
-- **Ecosistema vivo en Ollama**: `roma-v2:qwen7b` (disciplina, examen20
-  95%), `roma-v2:llama31-8b` (alternativa, 95%), `roma-v2:gsm8k`
-  (matemática, GSM8K local 67%), `roma-fractal-lora:merged` (campeón
-  Pokémon TCG, 42%), `pokemon-tcg:latest` (respaldo Pokémon, 35%).
-- **Router** (`arnes/model_router.py`): Pokémon→lora:merged (+250),
-  disciplina Roma explícita→v2:qwen7b (+180/+150), identidad genérica→
-  capitan-deamon, cálculo→gsm8k. Validado E2E (`e2e_tools_arnes.py`):
+## Actualización 2026-12-21 — identidad restaurada
+- **Identidad vigente: `roma-fractal:1`**, restaurada exacta por GO del
+  Capitán desde `roma-fractal:1-reeval` (digest
+  `75330757a522bacb964a49ceeca3743bc14f85ad83d7f43b7240deb524df84cd`).
+  Reevaluación: v1 15/20, Llama v2 14/20, Qwen v2 12/20. Qwen/Llama/GSM8K
+  son especialistas adoptados por tarea, no identidad; `publicar=false`.
+- **Ecosistema vivo en Ollama**: `roma-fractal:1` (identidad),
+  `roma-v2:qwen7b` (código/disciplina), `roma-v2:llama31-8b` (general),
+  `roma-v2:gsm8k` (matemática), `roma-fractal-lora:merged` (Pokémon),
+  `pokemon-tcg:latest` (respaldo Pokémon).
+- **Router** (`arnes/model_router.py` + `arnes/router_especialistas.py`):
+  identidad/persona Roma→`roma-fractal:1` (+300), Pokémon→lora:merged
+  (+250), disciplina Roma explícita→v2:qwen7b (+180/+150), cálculo→gsm8k,
+  fallback a identidad. Registro esquema v2:
+  `modelo/especialistas.json`; verificador lee ZIPs y valida
+  `chat_template`. Validado E2E (`e2e_tools_arnes.py`):
   mecánica tools 12/12; el hedging de v2 al reportar contenido de
   herramientas es procedencia working-as-designed, NO bug; contenido
   con triggers "SECRETO"→rechazo (seguridad working-as-designed).
@@ -38,6 +43,8 @@
 - Evaluaciones: TODO lo adoptado certificado (CHANGELOG 2026-12-21,
   cinco tandas). JSONs de evidencia versionados.
 - Panal Kali primario sigue vigente; escrituras solo ahí.
+- Logs operativos fechados en `logs/` (gitignored): verificación de
+  especialistas y humo dejan JSON con hora America/Mexico_City.
 
 ## Actualización 2026-12-17
 - Fases 1 y 2 cerradas y revisadas; panal Kali primario, escrituras

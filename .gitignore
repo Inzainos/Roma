@@ -20,5 +20,10 @@ modelo/roma-fractal-lora/
 *.gguf
 *.zip
 
-# Logs de corrida (JSONL append-only local)
+# Logs de corrida (JSONL append-only local; evidencia fechada en logs/)
 logs/
+
+# Artefactos locales de prueba, no produccion
+modelo/Modelfile.min-test
+modelo/Modelfile.stop-test
+.pytest_cache/

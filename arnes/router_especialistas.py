@@ -1,10 +1,10 @@
-"""Routing por tarea para especialistas Roma en cuarentena.
+"""Routing por tarea para especialistas Roma adoptados.
 
-La identidad vigente es roma-v2:qwen7b (desde 2026-12-21; roma-fractal:1
-fue retirada de Ollama por decision del Capitan). En modo produccion este
-router nunca sustituye la identidad. En modo cuarentena/evaluacion puede
-llamar especialistas PEFT por tarea y cae a la identidad ante cualquier
-fallo.
+La identidad vigente es roma-fractal:1, restaurada exacta el 2026-12-21
+por GO del Capitan tras la reevaluacion en Kali (v1 15/20, Llama v2 14/20,
+Qwen v2 12/20). Los especialistas v2 quedan adoptados por tarea, no como
+identidad: en produccion enrutan matematicas/codigo/general y cualquier
+fallo cae a la identidad. Publicar sigue en false.
 """
 
 from __future__ import annotations
@@ -20,7 +20,8 @@ from typing import Callable, Optional
 
 from .loop import RespuestaModelo
 
-IDENTIDAD = "roma-v2:qwen7b"
+IDENTIDAD = "roma-fractal:1"
+IDENTIDAD_DIGEST = "75330757a522bacb964a49ceeca3743bc14f85ad83d7f43b7240deb524df84cd"
 ESPECIALISTA_MATEMATICO = "gsm8k-qwen25-15b"
 CANDIDATO_CODIGO = "roma-v2-qwen7b"
 CANDIDATO_GENERAL = "roma-v2-llama31-8b"
@@ -100,7 +101,7 @@ class RouterEspecialistas:
     """Adaptador compatible con Loop: enviar(mensajes, herramientas).
 
     `adaptadores` mapea id -> objeto con enviar(). La identidad debe estar
-    presente. `modo='produccion'` bloquea especialistas aunque existan.
+    presente. `modo='produccion'` usa especialistas adoptados con fallback a identidad.
     """
 
     def __init__(
@@ -135,7 +136,7 @@ class RouterEspecialistas:
                 "error": decision.error,
                 "md5_texto": hashlib.md5(texto.encode("utf-8")).hexdigest(),
                 "identidad_vigente": IDENTIDAD,
-                "adoptado": False,
+                "adoptado": True,
                 "publicar": False,
             })
 
@@ -160,11 +161,11 @@ class RouterEspecialistas:
         candidato = especialista_para(tarea)
         inicio = time.monotonic()
 
-        if self.modo == "produccion" or candidato == IDENTIDAD:
+        if candidato == IDENTIDAD:
             respuesta = self.adaptadores[IDENTIDAD].enviar(mensajes, herramientas)
             decision = DecisionRuta(
                 tarea=tarea, elegido=IDENTIDAD, modo=self.modo,
-                motivo="identidad vigente; especialista no adoptado",
+                motivo="identidad vigente restaurada",
                 latencia_s=time.monotonic() - inicio,
             )
             self.ultima_decision = decision
@@ -208,7 +209,7 @@ class RouterEspecialistas:
 
         decision = DecisionRuta(
             tarea=tarea, elegido=candidato, modo=self.modo,
-            motivo="routing por tarea en cuarentena; no adoptado",
+            motivo=f"routing por tarea en {self.modo}; especialista adoptado",
             latencia_s=time.monotonic() - inicio,
         )
         self.ultima_decision = decision
@@ -220,6 +221,15 @@ def cargar_registro(ruta: Path) -> dict:
     datos = json.loads(Path(ruta).read_text(encoding="utf-8"))
     if datos.get("identidad_vigente") != IDENTIDAD:
         raise ValueError(f"registro no declara {IDENTIDAD} como identidad")
-    if datos.get("adoptar") is not False or datos.get("publicar") is not False:
-        raise ValueError("registro debe mantener adoptar=false y publicar=false")
+    if datos.get("version", 0) < 2:
+        raise ValueError("registro debe ser esquema v2 o posterior")
+    if datos.get("identidad_digest_ollama") != IDENTIDAD_DIGEST:
+        raise ValueError("registro no declara el digest exacto de roma-fractal:1")
+    if datos.get("adoptar") is not True or datos.get("publicar") is not False:
+        raise ValueError("registro debe mantener adoptar=true y publicar=false")
+    for esp in datos.get("especialistas", []):
+        if esp.get("adoptado") is not True or esp.get("publicar") is not False:
+            raise ValueError(f"especialista {esp.get('id')} debe estar adoptado y no publicado")
+        if not esp.get("chat_template", {}).get("persistido_en_tokenizer_config"):
+            raise ValueError(f"especialista {esp.get('id')} sin chat_template persistido")
     return datos

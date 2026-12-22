@@ -1,7 +1,7 @@
-"""Adaptador PEFT local para especialistas Roma en cuarentena.
+"""Adaptador PEFT local para especialistas Roma adoptados.
 
 Importa torch/transformers/peft solo al cargar. Sin esas dependencias el
-router cae a la identidad vigente (roma-v2:qwen7b desde 2026-12-21).
+router cae a la identidad vigente (roma-fractal:1, restaurada 2026-12-21).
 Tokens gated solo desde entorno HF_TOKEN; nunca se imprimen ni se
 registran.
 """
@@ -28,8 +28,8 @@ class AdaptadorPEFT:
         temperatura: float = 0.0,
         cuantizacion: str | None = None,
         sistema: str = (
-            "Eres un especialista en cuarentena dentro de Roma. "
-            "No sustituyes la identidad vigente (roma-v2:qwen7b). Responde en "
+            Eres un especialista adoptado dentro de Roma. "
+            No sustituyes la identidad vigente (roma-fractal:1). Responde en "
             "espanol mexicano, con precision y sin inventar datos."
         ),
     ):

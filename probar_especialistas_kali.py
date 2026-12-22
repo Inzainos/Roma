@@ -1,7 +1,7 @@
-"""Prueba especialistas Roma en cuarentena sobre la Kali.
+"""Prueba especialistas Roma adoptados sobre la Kali.
 
-No toca produccion: identidad roma-v2:qwen7b vigente en Ollama (desde
-2026-12-21; roma-fractal:1 retirada por decision del Capitan).
+Identidad roma-fractal:1 restaurada exacta en Ollama el 2026-12-21
+por GO del Capitan; especialistas v2 adoptados por tarea.
 Bases distintas (Qwen2.5-1.5B / Qwen2.5-Coder-7B / Llama-3.1-8B) NO se
 promedian; se integran por routing por tarea con fallback a identidad.
 Qwen7B/Llama8B no se cargan aqui: NF4 ~3.9-4.5 GB > VRAM libre con la

@@ -4,9 +4,10 @@
 
 | Modelo Ollama | Origen | Rol |
 |---------------|--------|-----|
-| `roma-v2:qwen7b` | Quarentena 2026-12-20, merge local | **Identidad vigente** — disciplina 95% |
-| `roma-v2:llama31-8b` | Cuarentena 2026-12-20, merge local | Alternativa disciplina 95% |
-| `roma-v2:gsm8k` | Cuarentena 2026-12-20, merge local | Matemática GSM8K 67% local |
+| `roma-fractal:1` | Fusión sistema/parámetros llama3.2:3b, restaurada exacta 2026-12-21 | **Identidad vigente** — reevaluación 15/20, digest `75330757a522…` |
+| `roma-v2:qwen7b` | Cuarentena 2026-12-20, merge local | Especialista código/disciplina adoptado |
+| `roma-v2:llama31-8b` | Cuarentena 2026-12-20, merge local | Especialista general adoptado |
+| `roma-v2:gsm8k` | Cuarentena 2026-12-20, merge local | Especialista matemática GSM8K adoptado |
 | `roma-fractal-lora:merged` | Colab 2026-12-19, merge local | Campeón Pokémon TCG 42% |
 | `pokemon-tcg:latest` | externo | Respaldo Pokémon 35% |
 
@@ -24,20 +25,27 @@ los archivos locales grandes están fuera de git (.gitignore).
   BF16=False, max_memory 14GiB+2GiB)
 - `llama.cpp/` — build local (llama-export-lora + llama-quantize compilados)
 
-## Cuarentena (`cuarentena/`)
+## Especialistas adoptados (`cuarentena/`, nombre histórico)
 
-Paquetes 2026-12-20 con MD5 verificados contra manifests (JSONs
-versionados en git; los ZIPs ~650MB fuera de git):
+Paquetes 2026-12-20 adoptados por tarea el 2026-12-21; identidad
+`roma-fractal:1`, `publicar=false`. Registro esquema v2:
+`modelo/especialistas.json`. ZIPs originales conservados y versiones
+`*-chat-template.zip` con `chat_template` persistido en
+`tokenizer_config.json` + `chat_template.jinja` (reempaquetado:
+`modelo/reempaquetar_especialistas_chat_template.py`; verificación:
+`python3 verificar_especialistas.py`, lee dentro del ZIP y deja log
+fechado en `logs/`). MD5 verificados contra registro (JSONs versionados
+en git; los ZIPs ~650MB fuera de git):
 - `roma-v2-qwen7b-2026-12-20/` — dev 522/570 (91.6%)
 - `roma-v2-llama31-8b-2026-12-20/` — dev 499/570 (87.5%)
 - `gsm8k-qwen25-15b-2026-12-20/` — benchmark 45% vs base 39% (Colab,
   protocolo truncado; local con protocolo completo: 67%)
 
-## Linaje v1 (histórico, RETIRADO de Ollama)
+## Linaje v1
 
-- `Modelfile.roma-fractal` (v1 fusión llama3.2:3b) y adaptadores
-  QLoRA v2-v4 (calificados 10/20 y 7/20, NO adoptados) — borrados en
-  limpieza 2026-12-21 (~61GB liberados).
+- `Modelfile.roma-fractal` (v1 fusión llama3.2:3b): identidad restaurada
+  exacta el 2026-12-21 desde `roma-fractal:1-reeval`. Adaptadores QLoRA
+  :2–:4 (calificados 10/20 y 7/20, NO adoptados) siguen retirados.
 - `dataset_roma*.jsonl` + `entrenar_roma.py` — pipeline v1 histórico
   (el dataset chico causó la degradación; v2 usó rank halves + protocolo
   predeclarado y funcionó).

@@ -32,7 +32,14 @@
   no es regresión — es varianza muestreada + disciplina de procedencia.
 - **Runtime models sin suite formal** (`llama3.2:3b`, `qwen2.5-coder:7b`,
   etc.): solo spot-checks. Son runtime, no artefactos adoptados.
-- **`router_especialistas.py` + `adaptador_peft.py`** (sesión previa del
-  Capitán): versionados desde 2026-12-21 (IDENTIDAD actualizada a
-  roma-v2:qwen7b). El router PEFT carga adapters de cuarentena directo
-  (torch); convive con la ruta merge-Ollama.
+- ~~Huecos especialistas/router/logs/untracked/chat_template~~ →
+  **CERRADOS 2026-12-21 por GO del Capitán**: identidad
+  `roma-fractal:1` restaurada exacta; registro esquema v2
+  (`adoptar=true`, `publicar=false`); router producción enruta
+  especialistas adoptados con fallback a identidad; verificador lee
+  dentro de ZIP y valida `chat_template`; ZIPs `*-chat-template.zip`
+  creados conservando originales; untracked clasificados (eval, registro,
+  tests, verificador y Modelfiles v2 versionados; min/stop-test y cachés
+  gitignored); logs fechados en `logs/`. Residual honesto: templates
+  Qwen/Llama son reconstrucciones estándar/documentadas, no el template
+  Colab original `propia_roma_llama3`.
