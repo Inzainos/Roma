@@ -2,7 +2,8 @@
 
 La identidad vigente es roma-fractal:1, restaurada exacta el 2026-12-21
 por GO del Capitan tras la reevaluacion en Kali (v1 15/20, Llama v2 14/20,
-Qwen v2 12/20). Los especialistas v2 quedan adoptados por tarea, no como
+Qwen v2 12/20); ese mismo dia, por GO del Capitan, su SYSTEM perdio "hash"
+(solo cambia la capa system; digest nuevo en IDENTIDAD_DIGEST). Los especialistas v2 quedan adoptados por tarea, no como
 identidad: en produccion enrutan matematicas/codigo/general y cualquier
 fallo cae a la identidad. Publicar sigue en false.
 """
@@ -21,7 +22,7 @@ from typing import Callable, Optional
 from .loop import RespuestaModelo
 
 IDENTIDAD = "roma-fractal:1"
-IDENTIDAD_DIGEST = "75330757a522bacb964a49ceeca3743bc14f85ad83d7f43b7240deb524df84cd"
+IDENTIDAD_DIGEST = "2ddb239aa64405cb2c3d25ad1787bec17ba0ca35524bb9fcd1f4a497fe748636"  # SYSTEM sin "hash" (2026-12-21); original 75330757a522
 ESPECIALISTA_MATEMATICO = "gsm8k-qwen25-15b"
 CANDIDATO_CODIGO = "roma-v2-qwen7b"
 CANDIDATO_GENERAL = "roma-v2-llama31-8b"

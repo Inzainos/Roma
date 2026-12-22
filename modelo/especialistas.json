@@ -2,7 +2,9 @@
   "version": 2,
   "fecha": "2026-12-21",
   "identidad_vigente": "roma-fractal:1",
-  "identidad_digest_ollama": "75330757a522bacb964a49ceeca3743bc14f85ad83d7f43b7240deb524df84cd",
+  "identidad_digest_ollama": "2ddb239aa64405cb2c3d25ad1787bec17ba0ca35524bb9fcd1f4a497fe748636",
+  "identidad_digest_original": "75330757a522bacb964a49ceeca3743bc14f85ad83d7f43b7240deb524df84cd",
+  "identidad_system_sin_hash": "2026-12-21 por GO del Capitan: SYSTEM de roma-fractal:1 sin 'hash' (modelo/system_roma_fractal_1.txt, Modelfile.roma-fractal-1); solo cambia la capa system. Original conservado en roma-fractal:1-reeval y roma-fractal:1-respaldo-20261221.",
   "identidad_restaurada": "2026-12-21 por GO del Capitan desde roma-fractal:1-reeval; digest identico al original",
   "reevaluacion_2026-12-21": {
     "roma-fractal:1-reeval": "15/20",

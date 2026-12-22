@@ -52,7 +52,7 @@ MODELOS = {
         velocidad_media_s=4.0,
         tokens_tipicos=100,
         soporta_tools=True,
-        notas="Identidad vigente restaurada exacta 2026-12-21 (digest 75330757a522; reevaluacion v1 15/20 vs Llama v2 14/20 y Qwen v2 12/20). Fusion sistema/parametros sobre llama3.2:3b; especialistas v2 adoptados por tarea, no como identidad.",
+        notas="Identidad vigente 2026-12-21: pesos/params de la restaurada (75330757a522), SYSTEM sin hash (digest 2ddb239aa644; reevaluacion v1 15/20 vs Llama v2 14/20 y Qwen v2 12/20). Fusion sistema/parametros sobre llama3.2:3b; especialistas v2 adoptados por tarea, no como identidad.",
     ),
     "qwen2.5-coder:7b": ModeloConfig(
         nombre="qwen2.5-coder:7b",

@@ -19,8 +19,14 @@
 
 ## Actualización 2026-12-21 — identidad restaurada
 - **Identidad vigente: `roma-fractal:1`**, restaurada exacta por GO del
-  Capitán desde `roma-fractal:1-reeval` (digest
-  `75330757a522bacb964a49ceeca3743bc14f85ad83d7f43b7240deb524df84cd`).
+  Capitán desde `roma-fractal:1-reeval` (digest original
+  `75330757a522bacb964a49ceeca3743bc14f85ad83d7f43b7240deb524df84cd`) y,
+  por GO del Capitán el mismo día, con SYSTEM sin "hash" (solo cambia la
+  capa system): digest vigente `2ddb239aa644…` (completo en
+  `modelo/especialistas.json`). Fuente: `modelo/Modelfile.roma-fractal-1` +
+  `modelo/system_roma_fractal_1.txt`. Original en `roma-fractal:1-reeval` y
+  `roma-fractal:1-respaldo-20261221`; `Modelfile.roma-fractal` es evidencia
+  preregistrada, no se edita.
   Reevaluación: v1 15/20, Llama v2 14/20, Qwen v2 12/20. Qwen/Llama/GSM8K
   son especialistas adoptados por tarea, no identidad; `publicar=false`.
 - **Ecosistema vivo en Ollama**: `roma-fractal:1` (identidad),

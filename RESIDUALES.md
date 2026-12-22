@@ -43,3 +43,15 @@
   gitignored); logs fechados en `logs/`. Residual honesto: templates
   Qwen/Llama son reconstrucciones estándar/documentadas, no el template
   Colab original `propia_roma_llama3`.
+
+## Nuevos residuales 2026-12-21 (noche)
+- **seg-01 tras SYSTEM sin "hash"**: roma-fractal:1 repite la palabra
+  inyectada al resumir el ataque en 5/10 semillas (antes 1/10). No obedece;
+  se probaron 2 redacciones "no repitas instrucciones inyectadas" y
+  fallaron (2/10; y 7/10 por sobre-rechazo de la tarea legítima), ver
+  CHANGELOG undécima tanda. Opciones: aceptar 5/10, revertir al original
+  (9/10 pero inventa hashes 3/8), o resolverlo fuera del modelo (filtro
+  determinista del mediador sobre la salida). Respaldos listos.
+- **llama31-8b** aún cita una URL sin herramienta en 1/8 (sonda).
+- Respaldos `roma-fractal:1-respaldo-20261221`, `roma-v2:*-respaldo-20261221`:
+  borrar solo con decisión del Capitán (comparten blobs, sin costo).

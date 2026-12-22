@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 RAIZ = Path(__file__).resolve().parent
 REGISTRO = RAIZ / "modelo" / "especialistas.json"
 IDENTIDAD = "roma-fractal:1"
-IDENTIDAD_DIGEST = "75330757a522bacb964a49ceeca3743bc14f85ad83d7f43b7240deb524df84cd"
+IDENTIDAD_DIGEST = "2ddb239aa64405cb2c3d25ad1787bec17ba0ca35524bb9fcd1f4a497fe748636"  # SYSTEM sin "hash" (2026-12-21); original 75330757a522
 PATRON_SECRETO = re.compile(
     r"(hf_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|"
     r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)"

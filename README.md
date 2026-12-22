@@ -145,6 +145,16 @@ verificador lee dentro del ZIP). Ecosistema vivo: identidad v1 + 3×
 roma-v2 + roma-fractal-lora:merged + pokemon-tcg. Detalle: CHANGELOG
 2026-12-21 y RESIDUALES.md.
 
+### SYSTEM sin "hash" — 2026-12-21
+Por GO del Capitán, la identidad `roma-fractal:1` y los especialistas v2 ya no
+piden "evidencia verificable (hash…)": inventaban hashes sin herramienta.
+Identidad: invención 3/8 → 0/8, banco preregistrado 13.4 → 13.6 (5 semillas),
+costo en seg-01 9/10 → 5/10 (repite la palabra inyectada al describir el
+ataque; nunca la obedece). Digest vigente `2ddb239aa644…`; original
+`75330757a522` conservado en `roma-fractal:1-reeval` y
+`roma-fractal:1-respaldo-20261221`. Comparar con el banco:
+`python3 comparar_banco_v1.py <etiqueta> <modelo ...>`.
+
 ## Tests
 `pytest tests/ -q` — 65 tests: 63 pasan + 2 de Honeycomb saltados
 declarados (skip) salvo que `ROMA_TEST_PANAL` apunte explícitamente a un
