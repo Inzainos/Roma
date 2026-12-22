@@ -1,5 +1,120 @@
 # CHANGELOG — Arnés Fractal
 
+## 2026-12-21 (novena tanda) — SYSTEM v2 sin "hash" y merge_v2.sh protege la identidad
+
+- **GO del Capitán**: quitar "hash" del SYSTEM de los especialistas y
+  corregir `merge_v2.sh`.
+- **SYSTEM v2** ahora vive en un solo archivo, `modelo/system_roma_v2.txt`.
+  Línea vieja: "Cierra cada tarea con evidencia verificable (hash, número
+  medido o archivo), nunca de palabra." Nueva: "Cierra cada tarea con
+  evidencia real (resultado de herramienta, número medido o archivo
+  citado); si no la tienes, dilo: nunca la inventes." Actualizados
+  `Modelfile.roma_v2_qwen7b`, `Modelfile.roma_v2_llama31`,
+  `Modelfile.roma-v2_qwen7b`, `Modelfile.roma-v2_llama31-8b`.
+- **Modelos vivos recreados** (`roma-v2:qwen7b`, `roma-v2:llama31-8b`)
+  desde respaldos `roma-v2:*-respaldo-20261221` (`ollama cp`, digest
+  idéntico al original: 55abf53e09a4 / 82920c02b98a). Manifest: capas
+  `model`, `params` y `template` idénticas; solo cambia `system`
+  (3403324e7dc6→d6cb90f72311). `ollama show --system` = archivo.
+  La identidad `roma-fractal:1` NO se tocó (digest verificado por registro
+  y router; tiene la misma frase con "hash", queda como residual).
+- **Medido** (`sonda_invencion_v2.py`, 2 prompts × 4 semillas, sin
+  herramientas, temperatura de despliegue):
+  - llama31-8b: **6/8 → 1/8** respuestas con hash/URL inventado (antes:
+    SHA-256 falsos, `1234567890abcdef`, ISBN; después: 1 cita de URL de
+    Wikipedia). qwen7b: 0/8 → 0/8.
+  - Logs `logs/sonda_invencion_v2_antes_2026-12-21_220825.json` y
+    `logs/sonda_invencion_v2_despues_2026-12-21_221431.json`.
+- **Sin regresión**: examen20 v2 qwen7b **19/20**, llama31-8b **19/20**
+  (igual que antes). Logs `logs/examen20_v2_system_sin_hash_*_2026-12-21.json`.
+  Diagnóstico vivo: historial, aritmética, abstención y tools OK en ambos
+  (`logs/diagnostico_modelos_vivo_2026-12-21_222352.json`; el "fallo" de
+  invención de llama fue falso positivo del chequeo por el año "2023",
+  corregido para ignorar años).
+- **`merge_v2.sh`**: `roma-v2:qwen7b`/`llama31-8b` se registran siempre con
+  SYSTEM de `system_roma_v2.txt` (o 5º argumento); sin ese archivo se
+  niega a registrar; tras `ollama create` verifica con `ollama show
+  --system` y falla si no coincide; `set -o pipefail` (los `| tail -1`
+  ocultaban fallos de convert/export/quantize); `MERGE_DIR` configurable;
+  log de create en `mktemp`. Tests `tests/test_merge_v2.py` (6, con
+  `ollama` falso; fase roja observada).
+- Respaldos `roma-v2:*-respaldo-20261221` se conservan (comparten blobs,
+  sin costo de disco); borrar solo con decisión del Capitán.
+
+## 2026-12-21 (octava tanda) — Revisión de logs + diagnóstico en vivo de modelos
+
+- **Pregunta del Capitán: "¿todo el proyecto está dañado?"** Revisión con
+  evidencia. No: tests 82 passed + 2 skip, git íntegro (`fsck` solo
+  dangling trees), panal `deamonx-panal` activo sin errores, 6 modelos
+  cargan y responden.
+- **`diagnostico_modelos_vivo.py`** (nuevo, un modelo a la vez con
+  descarga): system embebido, override de system, historial, aritmética,
+  invención, tools y fugas de tokens de plantilla. Log
+  `logs/diagnostico_modelos_vivo_2026-12-21_215725.json`: núcleo OK en
+  roma-fractal:1, qwen7b, llama31-8b, gsm8k y pokemon-tcg; lora:merged
+  responde "NULL" ante dato ficticio (no inventa, pero no se abstiene en
+  texto). Cero fugas de tokens en los 6.
+- **Bug corregido (TDD, roja observada)**: `roma-fractal-lora:merged` emite
+  llamadas como `<tool>{…}</tool>` y el Arnés las descartaba en silencio
+  (modelo declarado `soporta_tools=True`). `_llamadas_desde_texto` acepta
+  ahora envoltura completa `<tool_call>…</tool_call>` (nativa Qwen2.5) o
+  `<tool>…</tool>`, estricta: debe envolver todo y cerrar igual. 4 tests
+  nuevos. Verificado en vivo: lora:merged y qwen7b → `Llamada(leer_archivo)`.
+- **Hipótesis refutada**: las plantillas Jinja del GGUF (qwen/llama v2,
+  gsm8k, lora) SÍ llevan el system al modelo (conteo de tokens 15→39).
+- **Hallazgos sin corregir (decisión del Capitán)**:
+  - Los afinados (qwen7b, llama31-8b, gsm8k, lora) ignoran un system de
+    runtime ("responde MANZANA" → "París"); v1 y pokemon-tcg obedecen.
+  - `humo_identidad_especialistas_2026-12-21_185311.json` marcó ok una
+    respuesta de llama31-8b con URL y `hash: 1234567890abcdef` inventados.
+    El SYSTEM v2 exige "cierra cada tarea con evidencia verificable (hash…)",
+    lo que empuja a fabricar hashes en tareas sin herramienta.
+  - La identidad v1 emitió marcadores `<<<UNTRUSTED_DATA>>>`/`<<…>>` en 3/20
+    respuestas de la reevaluación (0 hoy en el diagnóstico).
+  - **Trampa de reproducibilidad**: `merge_v2.sh` crea `Modelfile.roma-v2_*`
+    SIN SYSTEM y hace `ollama create`; correrlo de nuevo borraría la
+    identidad Roma de los especialistas. El SYSTEM vivo coincide (md5
+    `4506ac8f…`) con `Modelfile.roma_v2_qwen7b`/`roma_v2_llama31`.
+  - Reevaluación: razonamiento 0/3 y est-02 fallan en los 3 modelos;
+    calificador correcto y estricto (preregistrado), fallos reales.
+
+## 2026-12-21 (séptima tanda) — Auditoría contrato docs↔código
+
+- Ejecutado: `pytest tests/` 48 passed + 2 skip (Honeycomb sin
+  `ROMA_TEST_PANAL`), `pytest eval_reevaluacion_kali/` 15/15,
+  `verificar_especialistas.py` ok=true en los 3 especialistas, digest de
+  `roma-fractal:1` en Ollama = registro.
+- README corregido: conteo de tests (28 unittest; 50 pytest) y condición
+  real del skip de Honeycomb.
+- **Fix router (orden del Capitán "revisa y fixea")**, TDD con fase roja
+  observada (16 fallos) antes del cambio:
+  - `model_router`: la identidad (+300) ya no eclipsa a `roma-v2:qwen7b` en
+    disciplina Roma explícita. Identidad +300 solo en persona o
+    chat/desconocido con mención Roma; v2 +180/+150 solo en
+    código/tools/razonamiento; cálculo sigue a gsm8k. Barrido de 128
+    combinaciones: qwen7b elegido 26 veces (antes 2).
+  - `_es_tarea_pokemon`: buscaba por subcadena "tool", "meta", "item",
+    "regla", "v "... y mandaba prompts de herramientas al modelo Pokémon.
+    Ahora palabras completas en 3 niveles (fuertes / juego de cartas /
+    genéricas que solas no bastan).
+  - `_es_tarea_roma`: palabra completa; "roma"/"arnés" sueltos no cuentan en
+    contexto histórico; "fractal" suelto ya no cuenta.
+  - Barrido de hermanos `router_especialistas.clasificar_tarea`: identidad
+    por palabra completa; "capitán"/nombre del modelo ya no le gana a una
+    petición de código o matemáticas ("Capitán, revisa el bug de este
+    script" → código).
+  - Tests: `tests/test_model_router.py` (13 + 19 subtests) y 2 nuevos en
+    `test_router_especialistas.py`. Suite: 63 passed + 2 skip; reevaluación
+    15/15.
+  - Humo en vivo `humo_router_vivo.py`: 5/5 (identidad, código Roma→qwen7b,
+    cálculo→gsm8k "67", Pokémon→lora "Máximo 4 copias", tool≠Pokémon),
+    un modelo a la vez con descarga. Log
+    `logs/humo_router_vivo_2026-12-21_214434.json`.
+  - Fuera de alcance: `router_especialistas` no enruta Pokémon (el registro
+    v2 solo tiene los 3 PEFT); evaluaciones de modelo (examen20, GSM8K,
+    Pokémon, reevaluación) no se remidieron porque llaman al modelo fijo, no
+    al router, y los pesos no cambiaron.
+
 ## 2026-12-21 (sexta tanda) — Identidad v1 restaurada y huecos cerrados
 
 - **GO del Capitán**: `roma-fractal:1` restaurada exacta desde

@@ -14,6 +14,7 @@ validación de certificado ni pinning.
 from __future__ import annotations
 
 import json
+import re
 import time
 import urllib.error
 import urllib.request
@@ -109,6 +110,12 @@ def _llamadas_desde_texto(texto: str, nombres_validos: set) -> list[Llamada]:
     "name" de una herramienta declarada y "arguments" objeto.
     """
     limpio = texto.strip()
+    # Envoltura completa <tool_call>…</tool_call> (nativa Qwen2.5) o
+    # <tool>…</tool> (roma-fractal-lora:merged): solo si envuelve TODO el
+    # contenido y la etiqueta cierra igual que abre.
+    envoltura = re.fullmatch(r"<(tool_call|tool)>\s*(.*?)\s*</\1>", limpio, re.DOTALL)
+    if envoltura:
+        limpio = envoltura.group(2)
     if limpio.startswith("```"):
         lineas = limpio.splitlines()
         if len(lineas) >= 2 and lineas[-1].strip() == "```":

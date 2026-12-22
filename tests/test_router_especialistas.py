@@ -57,6 +57,17 @@ class TestRouterEspecialistas(unittest.TestCase):
         self.assertEqual(clasificar_tarea("Escribe una funcion Python"), "codigo")
         self.assertEqual(clasificar_tarea("¿Quien eres, Roma?"), "identidad")
 
+    def test_peticion_de_codigo_al_capitan_va_a_codigo(self):
+        # Mencionar al Capitán no convierte una tarea de código en identidad.
+        self.assertEqual(
+            clasificar_tarea("Capitán, revisa el bug de este script python"), "codigo"
+        )
+
+    def test_identidad_por_palabra_completa_no_subcadena(self):
+        self.assertNotEqual(clasificar_tarea("La capitania del puerto abre a las 9"), "identidad")
+        self.assertEqual(clasificar_tarea("¿Quién eres?"), "identidad")
+        self.assertEqual(clasificar_tarea("Háblame como roma-fractal"), "identidad")
+
     def test_produccion_especialista_adoptado_e_identidad_v1(self):
         self.assertEqual(IDENTIDAD, "roma-fractal:1")
         ads = adaptadores()

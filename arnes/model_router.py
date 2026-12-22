@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 import time
+import unicodedata
 from dataclasses import dataclass
 from enum import Enum
 from typing import Optional
@@ -176,6 +177,66 @@ PATRONES_TAREA = [
 ]
 
 
+# Disciplina Roma explícita -> especialistas v2; persona/conversación -> identidad.
+# CALCULO queda fuera de ambos: qwen7b es débil en aritmética exacta (21/69).
+_TAREAS_DISCIPLINA = frozenset({TipoTarea.CODIGO, TipoTarea.TOOL_CALLING, TipoTarea.RAZONAMIENTO_LOGICO})
+_TAREAS_PERSONA_ROMA = frozenset({TipoTarea.CHAT_GENERAL, TipoTarea.DESCONOCIDO})
+
+# Listas sin acentos: el texto se normaliza con _sin_acentos antes de buscar.
+_ROMA_FRASES = (
+    "arnes fractal", "arnes-fractal", "roma-fractal", "deamon-x", "deamonx",
+    "regla 0", "regla cero", "mediador dispone", "evidencia verificable",
+    "1n2a1n05", "inzainos", "ingzainos",
+)
+_ROMA_SUELTAS = ("roma", "arnes")
+_ROMA_HISTORICA = (
+    "antigua", "imperio", "romano", "romana", "romanos", "romanas", "italia",
+    "vaticano", "coliseo", "cesar", "republica", "romulo", "senado",
+)
+_POKEMON_FUERTES = (
+    "pokemon", "tcg", "charizard", "pikachu", "miraidon", "gardevoir",
+    "chien-pao", "lost box", "roaring moon", "arceus", "duraludon", "vstar",
+    "vmax", "ace spec", "baxcalibur", "sandy shocks", "iron thorns",
+    "teal mask", "crown zenith", "paldea",
+)
+_POKEMON_NUCLEO = (
+    "deck", "mazo", "carta", "cartas", "premio", "premios", "banca",
+    "energia", "supporter", "stadium", "ex", "gx", "evolucion", "etapa 1",
+    "etapa 2", "arquetipo", "matchup", "formato estandar", "formato expandido",
+)
+_POKEMON_GENERICAS = (
+    "tool", "item", "meta", "tier", "counter", "regla", "reglas", "basico", "v",
+)
+
+
+def _sin_acentos(texto: str) -> str:
+    return "".join(
+        c for c in unicodedata.normalize("NFKD", texto.lower())
+        if not unicodedata.combining(c)
+    )
+
+
+def _patron(palabras: tuple[str, ...]) -> re.Pattern:
+    return re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(p) for p in palabras) + r")(?![\w-])")
+
+
+_CACHE_PATRONES: dict[tuple[str, ...], re.Pattern] = {}
+
+
+def _compilado(palabras: tuple[str, ...]) -> re.Pattern:
+    if palabras not in _CACHE_PATRONES:
+        _CACHE_PATRONES[palabras] = _patron(palabras)
+    return _CACHE_PATRONES[palabras]
+
+
+def _buscar(palabras: tuple[str, ...], texto: str) -> bool:
+    return _compilado(palabras).search(texto) is not None
+
+
+def _contar(palabras: tuple[str, ...], texto: str) -> int:
+    return len(set(_compilado(palabras).findall(texto)))
+
+
 class ModelRouter:
     """Router inteligente: selecciona modelo óptimo por tarea."""
 
@@ -206,38 +267,32 @@ class ModelRouter:
         return TipoTarea.DESCONOCIDO
 
     def _es_tarea_pokemon(self, prompt: str) -> bool:
-        """Detecta si el prompt es específicamente sobre Pokémon TCG."""
-        prompt_lower = prompt.lower()
-        pokemon_keywords = [
-            "pokémon", "pokemon", "tcg", "deck", "mazo", "carta", "carta",
-            "charizard", "pikachu", "miraidon", "gardevoir", "chien-pao",
-            "lost box", "roaring moon", "arceus", "duraludon",
-            "ex ", "vstar", "vmax", "gx", "ace spec", "ace spec",
-            "premio", "premios", "banca", "energía", "energia",
-            "supporter", "stadium", "tool", "item", "evolución",
-            "básico", "basico", "etapa 1", "etapa 2", "v ",
-            "chien-pao", "baxcalibur", "sandy shocks", "iron thorns",
-            "roaring moon", "teal mask", "crown zenith", "paldea",
-            "matchup", "meta", "tier", "counter", "arquetipo",
-            "regla", "reglas", "formato estándar", "formato expandido",
-        ]
-        return any(kw in prompt_lower for kw in pokemon_keywords)
+        """Detecta si el prompt es específicamente sobre Pokémon TCG.
+
+        Palabras por límite de palabra (no subcadena). Fuertes bastan solas;
+        las de juego de cartas necesitan dos, o una más una genérica; las
+        genéricas (tool, item, meta, regla...) solas nunca bastan.
+        """
+        texto = _sin_acentos(prompt)
+        if _buscar(_POKEMON_FUERTES, texto):
+            return True
+        nucleo = _contar(_POKEMON_NUCLEO, texto)
+        genericas = _contar(_POKEMON_GENERICAS, texto)
+        return nucleo >= 2 or (nucleo >= 1 and genericas >= 1)
 
     def _es_tarea_roma(self, prompt: str) -> bool:
-        """Detecta si el prompt invoca EXPLÍCitamente disciplina/identidad Roma.
+        """Detecta si el prompt invoca EXPLÍCITAMENTE disciplina/identidad Roma.
 
-        Solo keywords explícitos (Roma, Arnés, Deamon-X, Regla 0, etc.).
-        Las preguntas de identidad genéricas ("identifícate", "quién eres")
-        NO activan este bonus por si solas; identidad generica va a roma-fractal:1.
+        Frases del proyecto (Arnés Fractal, Regla 0, Deamon-X...) por límite
+        de palabra; "roma"/"arnés" sueltos solo fuera de contexto histórico.
+        "fractal" suelto no cuenta (fractales matemáticos, Sello Omega).
         """
-        prompt_lower = prompt.lower()
-        roma_keywords = [
-            "roma", "arnés fractal", "arnes fractal", "arnés", "fractal",
-            "deamon-x", "deamonx", "1n2a1n05", "inzainos", "ingzainos",
-            "regla 0", "mediador dispone", "evidencia verificable",
-            "arnes-fractal",
-        ]
-        return any(kw in prompt_lower for kw in roma_keywords)
+        texto = _sin_acentos(prompt)
+        if _buscar(_ROMA_FRASES, texto):
+            return True
+        if _buscar(_ROMA_SUELTAS, texto):
+            return not _buscar(_ROMA_HISTORICA, texto)
+        return False
 
     def seleccionar(
         self,
@@ -249,6 +304,7 @@ class ModelRouter:
         """Selecciona el mejor modelo para la tarea."""
         tarea = tarea_override or self.detectar_tarea(prompt)
         es_pokemon = self._es_tarea_pokemon(prompt)
+        es_roma = self._es_tarea_roma(prompt)
 
         # Filtrar modelos que soportan tools si se requieren
         candidatos = [
@@ -272,13 +328,15 @@ class ModelRouter:
             elif tarea in cfg.fortalezas:
                 score += 100
 
-            # Identidad Roma restaurada: manda en identidad/persona y prompts Roma.
+            # Identidad Roma restaurada: manda en identidad/persona y en
+            # conversación Roma (chat/desconocido), no en disciplina ni cálculo.
             if nombre == IDENTIDAD and (
-                tarea == TipoTarea.PERSONALIDAD_CAPITAN or self._es_tarea_roma(prompt)
+                tarea == TipoTarea.PERSONALIDAD_CAPITAN
+                or (es_roma and tarea in _TAREAS_PERSONA_ROMA)
             ):
                 score += 300
-            # Especialistas v2 adoptados por tarea, sin sustituir identidad.
-            if self._es_tarea_roma(prompt) and nombre in ("roma-v2:qwen7b", "roma-v2:llama31-8b"):
+            # Especialistas v2 adoptados por tarea: disciplina Roma explícita.
+            if es_roma and tarea in _TAREAS_DISCIPLINA and nombre in ("roma-v2:qwen7b", "roma-v2:llama31-8b"):
                 score += 180 if nombre == "roma-v2:qwen7b" else 150
             # Bonus matemática rápida: gsm8k para cálculo cuando no es crítica la velocidad
             if tarea == TipoTarea.CALCULO and nombre == "roma-v2:gsm8k" and not velocidad_critica:

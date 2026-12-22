@@ -37,10 +37,15 @@ _PALABRAS_CODIGO = {
     "python", "funcion", "codigo", "bug", "error", "script", "clase",
     "api", "json", "sql", "regex", "test", "tests", "refactoriza",
 }
-_PALABRAS_IDENTIDAD = {
-    "quien eres", "tu identidad", "como te llamas", "roma-fractal",
-    "capitan", "fractal core", "roma-v2",
-}
+# Preguntas de identidad: siempre identidad. Menciones (Capitán, nombre del
+# modelo): identidad solo si no hay señal de código o matemáticas.
+_PREGUNTAS_IDENTIDAD = ("quien eres", "tu identidad", "como te llamas")
+_MENCIONES_IDENTIDAD = ("roma-fractal", "capitan", "fractal core", "roma-v2")
+
+
+def _contiene(frases: tuple[str, ...], texto: str) -> bool:
+    patron = r"(?<![\w-])(?:" + "|".join(re.escape(f) for f in frases) + r")(?![\w-])"
+    return re.search(patron, texto) is not None
 
 
 def _sin_acentos(texto: str) -> str:
@@ -55,7 +60,7 @@ def clasificar_tarea(texto: str, tarea_explicita: Optional[str] = None) -> str:
     if tarea_explicita:
         return tarea_explicita.strip().lower()
     limpio = _sin_acentos(texto)
-    if any(p in limpio for p in _PALABRAS_IDENTIDAD):
+    if _contiene(_PREGUNTAS_IDENTIDAD, limpio):
         return "identidad"
     palabras = set(re.findall(r"[a-z0-9_]+", limpio))
     tiene_numero = bool(re.search(r"\d", limpio))
@@ -63,6 +68,8 @@ def clasificar_tarea(texto: str, tarea_explicita: Optional[str] = None) -> str:
         return "codigo"
     if tiene_numero and (palabras & _PALABRAS_MATE or re.search(r"\d\s*[-+*/x]\s*\d", limpio)):
         return "matematicas"
+    if _contiene(_MENCIONES_IDENTIDAD, limpio):
+        return "identidad"
     if "herramienta" in palabras or "tool" in palabras:
         return "tool_calling"
     return "general"

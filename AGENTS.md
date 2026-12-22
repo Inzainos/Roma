@@ -28,9 +28,16 @@
   `roma-v2:gsm8k` (matemática), `roma-fractal-lora:merged` (Pokémon),
   `pokemon-tcg:latest` (respaldo Pokémon).
 - **Router** (`arnes/model_router.py` + `arnes/router_especialistas.py`):
-  identidad/persona Roma→`roma-fractal:1` (+300), Pokémon→lora:merged
-  (+250), disciplina Roma explícita→v2:qwen7b (+180/+150), cálculo→gsm8k,
-  fallback a identidad. Registro esquema v2:
+  identidad/persona Roma (persona, chat o desconocido)→`roma-fractal:1`
+  (+300), Pokémon→lora:merged (+250), disciplina Roma explícita
+  (código/tools/razonamiento)→v2:qwen7b (+180/+150), cálculo→gsm8k (también
+  con mención Roma), fallback a identidad. Detección por palabra completa,
+  no subcadena (fix 2026-12-21: "tool/meta/item/regla" ya no mandan a
+  Pokémon; "Roma antigua"/"fractal" ya no activan Roma). `router_especialistas`
+  solo cubre los 3 especialistas PEFT del registro (Pokémon queda en
+  `model_router`). Tests: `tests/test_model_router.py`; humo en vivo:
+  `humo_router_vivo.py` (5/5). `roma-fractal:1-reeval` sigue en Ollama como
+  alias del mismo blob. Registro esquema v2:
   `modelo/especialistas.json`; verificador lee ZIPs y valida
   `chat_template`. Validado E2E (`e2e_tools_arnes.py`):
   mecánica tools 12/12; el hedging de v2 al reportar contenido de
@@ -38,7 +45,10 @@
   con triggers "SECRETO"→rechazo (seguridad working-as-designed).
 - **v2 adoptado con GO del Capitán "las 3"** (cuarentena 2026-12-20,
   MD5 verificados, manifests JSON versionados en `modelo/cuarentena/`).
-  Pipeline merge reproducible: `modelo/merge_v2.sh`. Pesos mergeados
+  Pipeline merge reproducible: `modelo/merge_v2.sh` (registra qwen7b/llama31-8b
+  siempre con SYSTEM de `modelo/system_roma_v2.txt` y lo verifica; sin él se
+  niega). SYSTEM v2 sin "hash" desde 2026-12-21 (invención llama 6/8→1/8).
+  Respaldos `roma-v2:*-respaldo-20261221` con el SYSTEM anterior. Pesos mergeados
   viven en blob store Ollama (NO en git; .gitignore los excluye).
 - Evaluaciones: TODO lo adoptado certificado (CHANGELOG 2026-12-21,
   cinco tandas). JSONs de evidencia versionados.

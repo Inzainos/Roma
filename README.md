@@ -28,7 +28,7 @@ Orden de armado: 1 Loop + adaptador Ollama + 1 herramienta + log.
 ## Pruebas
 
 ```bash
-python3 -m unittest discover -s tests -v   # 20 tests, adaptador falso
+python3 -m unittest discover -s tests -v   # 43 tests unittest, adaptador falso (suite completa: pytest, ver Tests)
 python3 humo_ollama.py qwen2.5-coder:7b    # humo en vivo contra Ollama
 ```
 
@@ -76,10 +76,17 @@ en 10 categorías de disciplina. Mergeados con `modelo/merge_v2.sh`:
 | `roma-v2:gsm8k` | Qwen2.5-1.5B | r=16/α=32 | GSM8K 45% | Matemática rápida paso-a-paso |
 
 - System prompt Roma embebido (qwen7b + llama31-8b): identidad Arnés
-  Fractal + Regla 0 + disciplina de evidencia.
-- Router: identidad/persona Roma → `roma-fractal:1` (+300); especialistas
-  v2 bonus +180/+150 con keywords explícitas Roma/Arnés/Deamon-X; Pokémon →
-  `roma-fractal-lora:merged`; cálculo rápido → `roma-v2:gsm8k`.
+  Fractal + Regla 0 + disciplina de evidencia. Fuente única:
+  `modelo/system_roma_v2.txt` (sin "hash" desde 2026-12-21: pedía hashes y
+  llama31-8b los inventaba). `merge_v2.sh` lo embebe y verifica.
+- Diagnóstico en vivo: `python3 diagnostico_modelos_vivo.py [modelo ...]`;
+  sonda de invención: `python3 sonda_invencion_v2.py <etiqueta> <modelo ...>`.
+- Router: identidad/persona Roma (persona, chat) → `roma-fractal:1` (+300);
+  disciplina Roma explícita (código/tools/razonamiento) → v2:qwen7b (+180) /
+  llama31-8b (+150); Pokémon → `roma-fractal-lora:merged`; cálculo →
+  `roma-v2:gsm8k` aunque mencione Roma (qwen7b débil en aritmética exacta).
+  Palabras clave por palabra completa, no subcadena. Humo en vivo:
+  `python3 humo_router_vivo.py` (log en `logs/humo_router_vivo_*.json`).
 - Manifests/evidencia en `modelo/cuarentena/*/` (JSON versionados, ZIPs
   ignorados por git). Template propio `propia_roma_llama3` de llama31-8b
   pendiente de recuperar del historial Colab (funciona con template estándar).
@@ -139,6 +146,7 @@ roma-v2 + roma-fractal-lora:merged + pokemon-tcg. Detalle: CHANGELOG
 2026-12-21 y RESIDUALES.md.
 
 ## Tests
-`pytest tests/ -q` — 42/42 con el panal presente. Sin panal en la
-máquina, los 2 tests de Honeycomb se saltan declarados (skip), no
-fallan: el panal primario vive en la Kali.
+`pytest tests/ -q` — 65 tests: 63 pasan + 2 de Honeycomb saltados
+declarados (skip) salvo que `ROMA_TEST_PANAL` apunte explícitamente a un
+panal de prueba (R-M3: nunca escribir el respaldo congelado).
+`pytest eval_reevaluacion_kali/ -q` — 15/15. Medido 2026-12-21 en Kali.
