@@ -1,5 +1,27 @@
 # CHANGELOG — Arnés Fractal
 
+## 2026-12-21 (decimosexta tanda) — Plan de entrenamiento, Task 1: train_lora.py corregido
+
+- **Orden del Capitán**: empezar la Task 1 del plan
+  (`docs/superpowers/plans/2026-12-22-plan-entrenamiento-roma.md`) mientras
+  corre el barrido de parámetros.
+- `modelo/train_lora.py` reescrito (TDD, `tests/test_train_lora.py`, 10):
+  - Pérdida solo en la respuesta del asistente (`tokenizar_ejemplo` +
+    `etiquetas_solo_respuesta`); antes entrenaba también system/prompt.
+  - **Bug: no aprendía a parar.** Con `pad = eos`, `DataCollatorForLanguageModeling`
+    enmascaraba el EOS como relleno. Nuevo `rellenar` ignora relleno por
+    posición. Encaja con "no emitía EOS" (2026-12-19).
+  - **Bug: nunca corría.** Redefinía `load_dataset` y se llamaba a sí misma.
+  - `eval_strategy`; `--seeds 13,42,1234` → `<output>/seed-<n>`; defaults
+    r=32, α=64, lr 1e-4, 2 épocas; importes pesados dentro de la función.
+  - Falla en voz alta si la plantilla no deja el prompt como prefijo;
+    descarta y cuenta ejemplos truncados sin respuesta.
+- Guías RunPod (`RUNPOD_INSTRUCTIONS.md`, `runpod_deploy.sh`,
+  `runpod_onliner.txt`) pasaban r=64/α=128/lr 2e-4/3 épocas a mano;
+  alineadas al plan.
+- Pendiente (Task 4): verificar la máscara con el tokenizer real en Colab
+  (transformers no está en la Kali). Suite 111 passed + 2 skip.
+
 ## 2026-12-21 (decimoquinta tanda) — Reevaluación con los modelos vigentes
 
 - **Orden del Capitán**: correr la reevaluación con `roma-fractal:1`

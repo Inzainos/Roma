@@ -55,13 +55,13 @@ nohup python3 train_lora.py \
   --model Qwen/Qwen2.5-Coder-7B-Instruct \
   --data ./finetune_dataset \
   --output ./roma-fractal-lora \
-  --epochs 3 \
+  --epochs 2 \
   --batch 1 \
   --grad_accum 16 \
-  --lr 2e-4 \
+  --lr 1e-4 \
   --max_seq 2048 \
-  --lora_r 64 \
-  --lora_alpha 128 \
+  --lora_r 32 \
+  --lora_alpha 64 \
   --bf16 \
   --gradient_checkpointing \
   > training.log 2>&1 &
@@ -149,7 +149,7 @@ ollama run roma-fractal-lora:q4_k_m "Calcula 17+25*2 y explica paso a paso."
 | `CUDA out of memory` | Reduce `--max_seq 1024`, `--batch 1`, `--grad_accum 32` |
 | `bitsandbytes not found` | `pip install bitsandbytes --index-url https://download.pytorch.org/whl/cu121` |
 | `No space left on device` | `df -h`, limpia `/tmp`, reduce `--save_steps` |
-| `Loss NaN` | Reduce `--lr 1e-4`, añade `--warmup_ratio 0.1` |
+| `Loss NaN` | Reduce `--lr 5e-5`, añade `--warmup_ratio 0.1` |
 | `Training muy lento` | Verifica `--bf16` (requiere GPU Ampere+), `--gradient_checkpointing` |
 
 ---

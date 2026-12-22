@@ -22,13 +22,13 @@ nohup python3 train_lora.py \
   --model Qwen/Qwen2.5-Coder-7B-Instruct \
   --data ./finetune_dataset \
   --output ./roma-fractal-lora \
-  --epochs 3 \
+  --epochs 2 \
   --batch 1 \
   --grad_accum 16 \
-  --lr 2e-4 \
+  --lr 1e-4 \
   --max_seq 2048 \
-  --lora_r 64 \
-  --lora_alpha 128 \
+  --lora_r 32 \
+  --lora_alpha 64 \
   --bf16 \
   --gradient_checkpointing \
   > training.log 2>&1 &

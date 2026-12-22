@@ -58,9 +58,10 @@ Común a todos: los afinados ignoran un system de runtime; respuestas "solo el n
 **Interfaces:**
 - Produces: `etiquetas_solo_respuesta(ids: list[int], inicio_respuesta: int) -> list[int]` (−100 antes de `inicio_respuesta`); CLI `--seeds 13,42,1234` (una corrida por semilla, salida `<output>/seed-<n>`); defaults `--lora_r 32 --lora_alpha 64 --lr 1e-4 --epochs 2`.
 
-- [ ] Test: `etiquetas_solo_respuesta([5,6,7,8], 2) == [-100,-100,7,8]`; índice 0 → igual a ids; índice ≥ len → todo −100.
-- [ ] Test: `parse_args([])` da r=32, α=64, lr=1e-4, epochs=2, seeds=[42].
-- [ ] Verificar fallo; implementar (reemplazar `DataCollatorForLanguageModeling` por etiquetas enmascaradas; `eval_strategy` en vez de `evaluation_strategy`); verificar verde; commit.
+- [x] Test: `etiquetas_solo_respuesta([5,6,7,8], 2) == [-100,-100,7,8]`; índice 0 → igual a ids; índice ≥ len → todo −100.
+- [x] Test: `parse_args([])` da r=32, α=64, lr=1e-4, epochs=2, seeds=[42].
+- [x] Verificar fallo; implementar (reemplazar `DataCollatorForLanguageModeling` por etiquetas enmascaradas; `eval_strategy` en vez de `evaluation_strategy`); verificar verde; commit.
+- [x] Hallados al implementar (2026-12-21): (a) el script redefinía `load_dataset` y se llamaba a sí mismo → nunca corría; (b) con pad = eos el colador viejo enmascaraba el EOS → el modelo no aprendía a parar (encaja con "no emitía EOS" del 2026-12-19). Ambos con test. Además: `tokenizar_ejemplo` falla en voz alta si la plantilla no deja el prompt como prefijo; ejemplos truncados sin respuesta se descartan y se cuentan; guías RunPod alineadas a r=32/α=64/lr 1e-4/2 épocas.
 
 ### Task 2: Dataset dirigido v5 (generador determinista)
 
@@ -92,6 +93,7 @@ Mezcla (n=3000, semilla 20261222): razonamiento con respuesta solo-número 25%, 
 **Files:** Modify `modelo/train_lora_colab.ipynb` (usa Task 1 y Task 2); manifiestos en `modelo/cuarentena/roma-v3-<base>-<fecha>/MANIFEST.json`.
 
 - [ ] `roma-v3:qwen7b`: base `Qwen/Qwen2.5-Coder-7B-Instruct`, QLoRA r=32/α=64, lr 1e-4, 2 épocas, semillas de entrenamiento 13, 42, 1234.
+- [ ] Antes de entrenar, en Colab con el tokenizer real: `tokenizar_ejemplo` sobre 5 ejemplos de train v5; imprimir el texto decodificado de los tokens con etiqueta ≠ −100 y verificar que es exactamente la respuesta + fin de turno (los tests usan tokenizer falso; transformers no está en la Kali).
 - [ ] Elegir semilla por dev_v3 (media), nunca por banco/examen20. Registrar las 3 en el MANIFEST.
 - [ ] `roma-v3:llama31-8b`: igual, solo si qwen v3 mejora dev_v3 ≥ 5 puntos sobre v2 (gated: requiere token HF; decisión del Capitán).
 - [ ] Identidad (llama3.2:3b): NO reentrenar salvo GO del Capitán con licencia Meta aceptada y dataset ≥ 1500 ejemplos de identidad+disciplina; si se aprueba, mismo protocolo.
