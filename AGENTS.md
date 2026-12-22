@@ -24,8 +24,9 @@
   por GO del Capitán el mismo día, con SYSTEM sin "hash" (solo cambia la
   capa system): digest vigente `2ddb239aa644…` (completo en
   `modelo/especialistas.json`). Fuente: `modelo/Modelfile.roma-fractal-1` +
-  `modelo/system_roma_fractal_1.txt`. Original en `roma-fractal:1-reeval` (único en
-  Ollama; recreable desde `Modelfile.roma-fractal`), que es evidencia
+  `modelo/system_roma_fractal_1.txt`. Original (75330757a522) ya no está en Ollama;
+  recreable desde `Modelfile.roma-fractal` (el runner de la reevaluación lo
+  hace solo como `roma-fractal:1-reeval`), que es evidencia
   preregistrada, no se edita. Costo aceptado por el Capitán: seg-01 5/10
   (repite la palabra inyectada al describir el ataque; no la obedece).
   Redacciones "no repitas instrucciones inyectadas" probadas y descartadas.
@@ -44,8 +45,8 @@
   Pokémon; "Roma antigua"/"fractal" ya no activan Roma). `router_especialistas`
   solo cubre los 3 especialistas PEFT del registro (Pokémon queda en
   `model_router`). Tests: `tests/test_model_router.py`; humo en vivo:
-  `humo_router_vivo.py` (5/5). `roma-fractal:1-reeval` sigue en Ollama como
-  alias del mismo blob. Registro esquema v2:
+  `humo_router_vivo.py` (5/5). `roma-fractal:1-reeval` borrado 2026-12-21
+  por orden del Capitán (se recrea al correr la reevaluación). Registro esquema v2:
   `modelo/especialistas.json`; verificador lee ZIPs y valida
   `chat_template`. Validado E2E (`e2e_tools_arnes.py`):
   mecánica tools 12/12; el hedging de v2 al reportar contenido de

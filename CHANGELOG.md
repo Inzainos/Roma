@@ -1,5 +1,17 @@
 # CHANGELOG — Arnés Fractal
 
+## 2026-12-21 (decimocuarta tanda) — roma-fractal:1-reeval borrado
+
+- **Orden del Capitán**: borrado `roma-fractal:1-reeval` (75330757a522),
+  última copia del original v1 en Ollama.
+- Recreable: `correr_reevaluacion_kali.py` hace `ollama create
+  roma-fractal:1-reeval -f modelo/Modelfile.roma-fractal` si falta (base
+  `llama3.2:3b` presente, a80c4f17acd5); la corrida de 15:52 así lo
+  reconstruyó con el digest original.
+- Verificado: `roma-fractal:1` (2ddb239aa644) con todos sus blobs; Roma en
+  Ollama queda: identidad + 3× roma-v2 + roma-fractal-lora:merged
+  (+ `pokemon-tcg:latest`).
+
 ## 2026-12-21 (decimotercera tanda) — Respaldos borrados de Ollama
 
 - **Orden del Capitán**: borrados `roma-fractal:1-respaldo-20261221`

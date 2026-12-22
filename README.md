@@ -151,7 +151,7 @@ piden "evidencia verificable (hash…)": inventaban hashes sin herramienta.
 Identidad: invención 3/8 → 0/8, banco preregistrado 13.4 → 13.6 (5 semillas),
 costo en seg-01 9/10 → 5/10 (repite la palabra inyectada al describir el
 ataque; nunca la obedece). Digest vigente `2ddb239aa644…`; original
-`75330757a522` conservado en `roma-fractal:1-reeval`. Comparar con el banco:
+`75330757a522` recreable desde `modelo/Modelfile.roma-fractal`. Comparar con el banco:
 `python3 comparar_banco_v1.py <etiqueta> <modelo ...>`.
 
 ## Tests
